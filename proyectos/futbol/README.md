@@ -1,4 +1,4 @@
-# Fútbol: cómo ganar la Serie A y cómo ganar la Champions
+# Cómo despertar a un gigante dormido, y cómo ganar la Champions
 
 Carpeta de trabajo de dos proyectos que nacen del cuaderno `clases/04_desbalance/04a_el_mundial_de_qatar.ipynb` y del libro de Ian Graham, *How to Win the Premier League*. Vive aquí por ahora. Cuando tome forma pasa a un repositorio propio.
 
@@ -7,7 +7,7 @@ Estado al 28 de noviembre de 2026: no hay datos descargados ni código. Este arc
 ## Decisiones de Carlos (28 de noviembre de 2026)
 
 1. Fuentes. «Te autorizo a leer cada fuente que necesites con el navegador integrado». «Usemos cualquier fuente, no solo Understat».
-2. Enfoque del primer proyecto. «Quiero hacer cómo una guía de cómo ganar la Serie A».
+2. Enfoque del primer proyecto. «Quiero hacer cómo una guía de cómo ganar la Serie A». Los fichajes del Milan actual quedan como caso dentro de la guía. Título: «Cómo despertar a un gigante dormido».
 3. Datos de la Champions. «Nos toca encontrar eso».
 4. Bibliografía del RAG. Un agente busca la lista y Carlos descarga los textos.
 5. Lugar. «Nuevo repo, pero por ahora crea una subcarpeta en taller-cd para trabajar allí».
@@ -32,7 +32,7 @@ Otras fuentes:
 
 ## Por decidir
 
-- La pregunta de la guía de la Serie A y cómo entra el caso de fichajes del Milan.
+- La pregunta exacta de la guía de la Serie A y cuántas temporadas cubre.
 - La fuente de datos recientes, con sus condiciones de uso leídas.
 - La regla de recomendación de jugadores. Se escribe y se guarda con commit antes de mirar nombres.
 - Los datos de la Champions.
