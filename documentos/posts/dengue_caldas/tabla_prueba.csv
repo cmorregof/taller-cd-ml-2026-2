@@ -1,0 +1,19 @@
+familia,modelo,mape_val,mae_val_2,mae_1,mae_2,mae_4,mae_8,dif_ingenuo,ic_bajo,ic_alto
+ingenuo,ingenuo,71.389,3.788,5.337,6.641,9.713,14.113,0.0,0.0,0.0
+vecinos,vecinos (cambio),57.008,3.451,5.499,6.75,10.732,17.13,0.109,-0.497,1.054
+bosque,bosque (cambio),60.345,3.401,5.497,7.109,10.917,17.43,0.469,-0.375,1.716
+árboles extra,árboles extra (cambio),58.588,3.372,5.465,7.212,10.75,16.687,0.571,-0.401,1.927
+árbol,árbol (cambio),61.408,3.532,5.659,7.274,10.539,16.11,0.633,-0.243,1.794
+AdaBoost,AdaBoost (cambio),59.809,3.503,5.402,7.285,9.65,14.491,0.644,-0.081,1.641
+vectores de soporte,vectores de soporte (cambio),63.554,3.23,5.603,7.388,10.257,17.495,0.747,-0.405,2.538
+ridge de núcleo,ridge de núcleo (cambio),61.842,3.279,5.592,7.433,11.486,17.768,0.793,-0.246,2.386
+boosting,boosting (cambio),63.886,3.411,5.509,7.502,11.07,16.898,0.862,-0.266,2.582
+boosting clásico,boosting clásico (cambio),63.739,3.375,5.681,7.52,11.544,16.392,0.879,-0.309,2.663
+red neuronal,red neuronal (cambio),62.561,3.338,5.14,8.035,12.649,18.311,1.394,0.279,3.09
+SIR,"SIR (ventana 16, 1/gamma = 2 sem)",63.578,3.613,6.424,8.153,13.128,25.767,1.513,-0.013,3.795
+lasso,lasso (cambio),62.57,3.402,6.733,8.312,11.478,16.428,1.671,0.013,4.108
+red elástica,red elástica (cambio),62.576,3.397,6.886,8.487,11.61,16.482,1.846,0.11,4.357
+ridge bayesiana,ridge bayesiana (cambio),62.574,3.403,7.046,8.648,11.71,16.482,2.007,0.193,4.61
+ridge,ridge (cambio),62.706,3.409,7.109,8.739,11.813,16.585,2.099,0.24,4.75
+Huber,Huber (nivel),63.206,3.438,7.082,8.876,12.126,16.821,2.235,0.307,5.014
+ingenuo estacional,ingenuo estacional,107.947,6.615,25.327,25.563,26.01,27.021,18.922,8.843,32.457
