@@ -68,7 +68,7 @@ fig, ax = c._lienzo("DOS OFICIOS", "El que remata y el que crea\ncasi nunca son 
 for linea, color in (("defensa", GRIS), ("mediocampista", MORADO), ("delantero", AZUL)):
     f = m[m.linea == linea]; ax.scatter(f.xg_90, f.crea_90, s=70, color=color, alpha=0.6, lw=0, label=linea.capitalize() + "s")
 for nombre, dx, dy, ha in (("Kylian Mbappé Lottin", -10, 10, "right"), ("Antoine Griezmann", 10, 2, "left"), ("Lionel Andrés Messi Cuccittini", 10, 4, "left"),
-                           ("Raphael Dias Belloli", 10, 4, "left"), ("Theo Bernard François Hernández", -10, 10, "right"), ("Olivier Giroud", -8, 10, "right")):
+                           ("Raphael Dias Belloli", 10, 4, "left"), ("Theo Bernard François Hernández", 2, 12, "center"), ("Olivier Giroud", -8, 10, "right")):
     f = m.set_index("jugador").loc[nombre]
     ax.scatter([f.xg_90], [f.crea_90], s=130, color=ROJO, zorder=3)
     ax.annotate(CORTO[nombre], (f.xg_90, f.crea_90), xytext=(dx, dy), textcoords="offset points", fontsize=18, family=c.SERIF, weight="bold", color=TINTA, ha=ha)

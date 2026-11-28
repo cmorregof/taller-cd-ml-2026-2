@@ -149,3 +149,33 @@ Si trabajan en vigilancia en salud en Caldas, ¿qué municipio miran primero cua
 #CienciaDeDatos #Epidemiología #Dengue #Caldas #Estadística
 
 Notas: carrusel `carrusel_dengue_caldas.pdf` (8 láminas, `herramientas/posts/laminas_dengue_caldas.py` y `portada.py dengue_caldas`); cifras de `herramientas/posts/dengue_caldas/` (`analisis.py`, `r0.py`). Fuente: conjuntos 4hyg-wa9d y wns8-p38i del INS en datos.gov.co.
+
+---
+
+## Por programar · Need a goal? Who do you sign? (Mundial de Qatar, en inglés)
+
+Document title on LinkedIn: **Need a goal? Who do you sign?**
+
+A team that struggles to create chances usually goes shopping for a scorer. I used the 2022 World Cup to ask whether that is the right player to look for.
+
+I built an expected goals model on the 1,430 non-penalty shots of the tournament, from StatsBomb's open data. Then I split each player's chances in two: the ones a teammate set up with a key pass, and the ones that came with no pass before the shot.
+
+Almost three in four shots started with a pass. The players with the most chances depended on it even more. Mbappé, Giroud, Lautaro Martínez and En-Nesyri were served about nine out of ten of theirs. Messi was the exception, with close to half of his chances coming without a key pass.
+
+So I counted the other job. For each player I added the chances he created, either with a key pass or with a shot nobody set up for him. The top creator of the World Cup was Antoine Griezmann. He played in midfield, scored no goals, and created 3.3 expected goals, as much as Messi. Among defenders, the leaders were full-backs.
+
+The finisher and the creator are rarely the same player. A team that creates little and signs a finisher still has nobody to feed him.
+
+Then I looked at January 2023. Five Premier League teams in the bottom half for chance creation signed 32 players in that window. Nine had been at the World Cup. Six of those nine had played under 200 minutes in Qatar, so the tournament could say almost nothing about them.
+
+Some caveats. This does not say those signings were bad. Seven matches are far too few to judge a player, and my definition of creating stops at the last pass. The numbers are enough to show two different jobs and too small to rank anyone.
+
+The idea comes from Ian Graham's "How to Win the Premier League", which my graduate students in Statistics read alongside the notebook. Code and data: https://github.com/cmorregof/taller-cd-ml-2026-2
+
+If you work in recruitment, how do you tell a creator from a player who was simply well served?
+
+Este trabajo sale del Taller de Ciencia de Datos de la Especialización en Estadística de la Universidad Nacional de Colombia, sede Manizales. El cuaderno está en español.
+
+#FootballAnalytics #ExpectedGoals #DataScience #Recruitment #StatsBomb
+
+Notas: carrusel `carousel_who_to_sign.pdf` (8 láminas, `herramientas/posts/laminas_qatar_en.py` y `portada.py qatar_en`); versión en español en `carrusel_a_quien_fichar.pdf`. Cifras de `herramientas/posts/qatar/ocasiones.py` y `documentos/posts/qatar/jugadores.csv`. Fichajes en `documentos/posts/qatar/fichajes_enero_2023_premier.csv`. POR VERIFICAR antes de publicar: el puesto de los cinco equipos en creación de ocasiones (sumas sobre FBref hechas por un agente) y la lista de fichajes (leída en premierleague.com por un agente).

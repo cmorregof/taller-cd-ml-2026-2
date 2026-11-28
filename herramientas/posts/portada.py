@@ -75,6 +75,11 @@ PORTADAS = {
                   lineas=["¿A quién fichar", "si urge un gol?"],
                   bajada=["Lo que el Mundial dice de quien remata", "la ocasión y de quien la crea"],
                   firma="Carlos Manuel Orrego Franco", fuente="Datos: StatsBomb Open Data", desliza="Desliza  →", velo=590, bajar=190, desplazar=-999),
+    "qatar_en": dict(foto="documentos/posts/fotos/qatar_pase.png", salida="documentos/posts/qatar/en/01.png",
+                  etiqueta="2022 WORLD CUP", contexto="1,430 shots, 64 matches",
+                  lineas=["Need a goal?", "Who do you sign?"],
+                  bajada=["What the World Cup says about the player", "who takes the chance and the one who makes it"],
+                  firma="Carlos Manuel Orrego Franco", fuente="Data: StatsBomb Open Data", desliza="Swipe  →", velo=590, bajar=190, desplazar=-999),
 }
 
 if __name__ == '__main__':
