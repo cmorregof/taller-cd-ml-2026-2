@@ -87,3 +87,33 @@ My graduate students in Statistics at Universidad Nacional de Colombia, Manizale
 If you work in energy, what moved the price in October 2024?
 
 #DataScience #Forecasting #Energy #Colombia #MachineLearning
+
+---
+
+## Sáb 28 nov · ¿Quién pronostica mejor el dengue?
+
+Título del documento en LinkedIn: **¿Quién pronostica mejor el dengue?**
+
+Puse a competir un modelo de epidemias contra el aprendizaje automático para pronosticar el dengue de Bucaramanga. A dos semanas, ninguno le ganó con certeza a repetir el último dato.
+
+Tomé las fichas de dengue que la Alcaldía de Bucaramanga publica en datos.gov.co y conté los casos por semana, de 2015 a 2025. En 2024 la ciudad tuvo cuatro de cada diez casos de esos once años, con un pico de 454 en una sola semana.
+
+La pregunta fue sencilla: ¿cuántos casos habrá en dos semanas? Tres métodos la respondieron cada semana, con lo conocido hasta ese día. El primero repite el último dato. El segundo es aprendizaje automático, que busca patrones en las semanas anteriores. El tercero es un modelo SIR, tres ecuaciones diferenciales que describen cómo la gente se contagia, se recupera y deja de ser susceptible.
+
+Los tres se equivocan casi lo mismo, por unos 21 casos por semana, cerca de uno de cada cinco. Medí la diferencia de cada modelo frente a repetir el último dato, con su margen de incertidumbre. Todos los márgenes incluyen el cero, así que la ventaja de cualquiera puede ser azar.
+
+El mecanismo se nota en otra parte. Cuando la epidemia baja, los métodos sin mecanismo anuncian unos 13 casos de más, porque van detrás de la curva. El SIR casi no se pasa, porque sabe que una epidemia se agota.
+
+El SIR entrega además números que se pueden leer. Al comienzo de 2024 los casos se duplicaban cada siete semanas. Si entre un caso y los que contagia pasan 16 días, como midió un estudio en Tailandia, cada cinco enfermos dejaban unos seis nuevos.
+
+Ese último número depende de un supuesto. La curva de casos fija la velocidad de la epidemia, pero no dice cuánto dura el relevo entre un caso y el siguiente. Con 16 días, el R0 es 1,23. Cuando dejo que el modelo escoja solo, prefiere un relevo de 13 semanas, que no tiene sentido biológico, y el R0 sube a 2,6. El optimizador siempre devuelve un número, y hay que mirar la verosimilitud completa para saber si ese número significa algo.
+
+Una salvedad. Usé la serie ya consolidada, y en tiempo real las últimas semanas llegan incompletas.
+
+Sale del Taller de Ciencia de Datos de la Especialización en Estadística de la Universidad Nacional, sede Manizales. El cuaderno, con Runge-Kutta y máxima verosimilitud paso a paso: https://colab.research.google.com/github/cmorregof/taller-cd-ml-2026-2/blob/main/posts/a_proposito_de_un_modelo_de_matematica_aplicada.ipynb
+
+Si trabajan en vigilancia en salud, ¿con cuántas semanas de anticipación les sirve un pronóstico?
+
+#CienciaDeDatos #Epidemiología #Dengue #Estadística #Colombia
+
+Notas: carrusel `carrusel_quien_pronostica_el_dengue.pdf` (8 láminas, `herramientas/posts/laminas_dengue.py`); cifras de `herramientas/posts/dengue/` y del cuaderno `posts/a_proposito_de_un_modelo_de_matematica_aplicada.ipynb`. El relevo de 15 a 17 días es de Aldstadt y colaboradores (2012), doi 10.1111/j.1365-3156.2012.03040.x.
