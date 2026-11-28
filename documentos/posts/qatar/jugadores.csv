@@ -1,430 +1,682 @@
-jugador,equipo,remates,goles,xg,xg_propio,xg_servido,remates_propios,partidos,parte_propia
-Kylian Mbappé Lottin,France,29,6,3.22,0.256,2.964,6,7,0.079
-Olivier Giroud,France,17,4,3.166,0.348,2.818,2,5,0.11
-Lionel Andrés Messi Cuccittini,Argentina,27,3,2.368,1.048,1.319,8,7,0.443
-Lautaro Javier Martínez,Argentina,14,0,2.193,0.168,2.025,1,6,0.076
-Julián Álvarez,Argentina,11,4,1.992,0.719,1.273,3,5,0.361
-Breel-Donald Embolo,Switzerland,6,2,1.978,0.546,1.431,1,3,0.276
-Youssef En-Nesyri,Morocco,11,2,1.793,0.154,1.639,1,4,0.086
-Marcus Rashford,England,11,3,1.669,0.298,1.371,3,5,0.179
-Niclas Füllkrug,Germany,8,2,1.663,0.136,1.527,1,3,0.082
-Romelu Lukaku Menama,Belgium,5,0,1.646,1.08,0.567,3,1,0.656
-Robert Lewandowski,Poland,10,1,1.623,0.734,0.888,5,3,0.453
-Neymar da Silva Santos Junior,Brazil,11,1,1.508,0.495,1.013,4,3,0.328
-Jamal Musiala,Germany,11,0,1.425,0.277,1.149,2,3,0.194
-Christian Pulisic,United States,9,1,1.418,0.0,1.418,0,3,0.0
-Aleksandar Mitrović,Serbia,10,2,1.397,0.297,1.1,2,2,0.213
-Andrej Kramarić,Croatia,10,2,1.353,0.278,1.074,1,4,0.206
-Gonçalo Matias Ramos,Portugal,7,3,1.348,0.441,0.907,2,2,0.327
-Richarlison de Andrade,Brazil,8,3,1.342,0.613,0.73,2,4,0.456
-Ivan Perišić,Croatia,16,1,1.307,0.36,0.947,6,6,0.275
-Phil Foden,England,5,1,1.209,0.523,0.686,2,1,0.433
-Gue-Sung Cho,South Korea,8,2,1.197,0.0,1.197,0,3,0.0
-Memphis Depay,Netherlands,10,1,1.175,0.578,0.597,3,3,0.492
-Cristiano Ronaldo dos Santos Aveiro,Portugal,10,0,1.17,0.23,0.941,3,5,0.196
-Henry Josué Martín Mex,Mexico,4,1,1.165,0.0,1.165,0,2,0.0
-Ismaïla Sarr,Senegal,9,0,1.158,0.581,0.576,2,4,0.502
-Kai Havertz,Germany,5,2,1.129,0.077,1.052,1,1,0.068
-Enner Remberto Valencia Lastra,Ecuador,8,2,1.104,0.622,0.483,3,3,0.563
-Bruno Guimarães Rodriguez Moura,Brazil,5,0,1.101,0.035,1.066,1,2,0.032
-Kieffer Roberto Francisco Moore,Wales,6,0,1.085,0.0,1.085,0,3,0.0
-Álvaro Borja Morata Martín,Spain,8,3,1.066,0.21,0.856,2,4,0.197
-Bukayo Saka,England,7,3,1.065,0.151,0.914,1,4,0.142
-Mehdi Taremi,Iran,5,1,1.062,0.0,1.062,0,3,0.0
-Jonathan David,Canada,8,0,1.039,0.273,0.765,2,2,0.263
-Boulaye Dia,Senegal,8,1,1.036,0.256,0.78,1,4,0.247
-Daniel Olmo Carvajal,Spain,12,1,1.015,0.341,0.674,2,4,0.336
-Randal Kolo Muani,France,4,1,0.966,0.56,0.406,1,3,0.579
-Tajon Buchanan,Canada,5,0,0.958,0.0,0.958,0,3,0.0
-Vinícius José Paixão de Oliveira Júnior,Brazil,9,1,0.921,0.503,0.418,5,4,0.546
-Giorgian Daniel De Arrascaeta Benedetti,Uruguay,3,2,0.903,0.423,0.48,1,2,0.468
-Harry Kane,England,10,1,0.881,0.138,0.742,1,4,0.157
-Salem Mohammed Al Dawsari,Saudi Arabia,6,2,0.869,0.382,0.487,2,3,0.439
-Kasper Dolberg,Denmark,4,0,0.868,0.15,0.718,1,2,0.173
-João Félix Sequeira,Portugal,11,1,0.853,0.021,0.833,1,4,0.024
-Adrien Rabiot,France,9,1,0.847,0.157,0.689,2,5,0.186
-Manuel Obafemi Akanji,Switzerland,4,1,0.844,0.525,0.319,1,4,0.622
-Haji Wright,United States,7,1,0.829,0.169,0.66,1,4,0.204
-Michy Batshuayi Tunga,Belgium,6,1,0.813,0.025,0.788,1,2,0.031
-Young-Gwon Kim,South Korea,2,1,0.797,0.797,0.0,2,2,1.0
-Harry Maguire,England,6,0,0.794,0.143,0.651,1,4,0.18
-Antonio Rüdiger,Germany,6,0,0.788,0.0,0.788,0,3,0.0
-Alexis Mac Allister,Argentina,7,1,0.772,0.012,0.759,1,3,0.016
-Hee-Chan Hwang,South Korea,6,1,0.751,0.068,0.683,2,2,0.091
-Serge Gnabry,Germany,12,1,0.751,0.34,0.411,4,3,0.453
-Sardar Azmoun,Iran,5,0,0.743,0.304,0.438,1,2,0.41
-Raphael Dias Belloli,Brazil,8,0,0.737,0.432,0.305,4,3,0.586
-Lucas Tolentino Coelho de Lima,Brazil,4,1,0.732,0.357,0.376,1,2,0.487
-Dušan Vlahović,Serbia,3,1,0.723,0.584,0.139,2,1,0.808
-Youssef Msakni,Tunisia,9,0,0.699,0.072,0.626,1,2,0.104
-Nicolás Alejandro Tagliafico,Argentina,3,0,0.699,0.479,0.22,2,3,0.685
-Cody Mathès Gakpo,Netherlands,5,3,0.697,0.0,0.697,0,4,0.0
-Marko Livaja,Croatia,6,1,0.696,0.025,0.671,1,4,0.036
-Mohamed Salisu,Ghana,2,1,0.694,0.626,0.068,1,2,0.902
-Nikola Vlašić,Croatia,5,0,0.694,0.232,0.462,2,4,0.335
-Andreas Evald Cornelius,Denmark,5,0,0.68,0.286,0.394,1,3,0.42
-Daley Blind,Netherlands,5,1,0.68,0.369,0.31,2,3,0.544
-Timothy Weah,United States,5,1,0.656,0.229,0.427,2,3,0.349
-Marco Asensio Willemsen,Spain,10,1,0.654,0.0,0.654,0,4,0.0
-John Stones,England,4,0,0.642,0.36,0.282,1,3,0.561
-Jude Bellingham,England,5,1,0.633,0.153,0.48,1,3,0.242
-Ángel Fabián Di María Hernández,Argentina,7,1,0.632,0.11,0.522,2,3,0.174
-Michael Steveen Estrada Martínez,Ecuador,3,0,0.631,0.139,0.492,1,2,0.22
-Weston McKennie,United States,5,0,0.624,0.043,0.581,1,2,0.068
-Raphaël Varane,France,3,0,0.61,0.0,0.61,0,3,0.0
-Issam Jebali,Tunisia,3,0,0.609,0.043,0.566,1,1,0.07
-Gabriel Fernando de Jesus,Brazil,2,0,0.603,0.474,0.129,1,1,0.786
-Carlos Soler Barragán,Spain,4,1,0.588,0.306,0.283,2,2,0.519
-Frenkie de Jong,Netherlands,2,1,0.579,0.563,0.016,1,1,0.973
-Abdelkarim Hassan Al Haj Fadlalla,Qatar,6,0,0.573,0.319,0.254,1,3,0.557
-Almoez Ali Zainalabiddin Abdulla,Qatar,3,0,0.569,0.0,0.569,0,2,0.0
-Jean-Charles Castelletto,Cameroon,1,1,0.568,0.568,0.0,1,1,1.0
-Daichi Kamada,Japan,6,0,0.561,0.265,0.296,3,4,0.472
-Yannick Ferreira Carrasco,Belgium,4,0,0.561,0.031,0.53,1,1,0.055
-Walid Cheddira,Morocco,2,0,0.56,0.0,0.56,0,1,0.0
-Remo Freuler,Switzerland,3,1,0.558,0.266,0.291,1,2,0.477
-Wahbi Khazri,Tunisia,5,1,0.555,0.055,0.5,2,2,0.099
-Ousmane Dembélé,France,8,0,0.552,0.103,0.449,2,5,0.186
-Mohammed Kudus,Ghana,8,2,0.547,0.131,0.416,2,3,0.24
-Mitchell Thomas Duke,Australia,7,1,0.547,0.148,0.399,2,3,0.27
-Rodrigo Javier De Paul,Argentina,7,0,0.542,0.404,0.138,3,5,0.745
-Takuma Asano,Japan,8,1,0.538,0.054,0.483,1,3,0.101
-Andreas Christensen,Denmark,2,1,0.53,0.241,0.289,1,2,0.454
-Rodrigo Bentancur Colmán,Uruguay,3,0,0.53,0.38,0.15,1,2,0.717
-Vincent Paté Aboubakar,Cameroon,6,2,0.529,0.0,0.529,0,2,0.0
-Joshua Sargent,United States,4,0,0.528,0.0,0.528,0,2,0.0
-Lovro Majer,Croatia,4,1,0.528,0.0,0.528,0,4,0.0
-Antoine Griezmann,France,6,0,0.526,0.035,0.49,1,3,0.067
-Gabriel Teodoro Martinelli Silva,Brazil,4,0,0.517,0.054,0.463,1,1,0.104
-Jakub Kamiński,Poland,4,0,0.516,0.374,0.141,2,2,0.726
-Famara Diedhiou,Senegal,3,1,0.503,0.0,0.503,0,1,0.0
-Heung-Min Son,South Korea,9,0,0.5,0.05,0.45,1,4,0.1
-Abderrazak Hamdallah,Morocco,2,0,0.498,0.314,0.184,1,2,0.631
-Yeltsin Ignacio Tejeda Valverde,Costa Rica,2,1,0.497,0.464,0.033,1,1,0.933
-Orbelín Pineda Alvarado,Mexico,4,0,0.497,0.14,0.356,1,1,0.282
-Ernesto Alexis Vega Rojas,Mexico,9,0,0.492,0.14,0.353,4,3,0.283
-Rodrygo Silva de Goes,Brazil,6,0,0.485,0.034,0.451,1,3,0.071
-Ferrán Torres García,Spain,3,1,0.484,0.23,0.254,1,2,0.475
-Mohammed Kanoo,Saudi Arabia,6,0,0.483,0.175,0.308,2,2,0.362
-Moisés Isaac Caicedo Corozo,Ecuador,3,1,0.481,0.481,0.0,3,2,1.0
-Ismaeel Mohammad Mohammad,Qatar,2,0,0.479,0.031,0.448,1,2,0.064
-Idrissa Gana Gueye,Senegal,4,0,0.476,0.0,0.476,0,3,0.0
-Dejan Lovren,Croatia,4,0,0.474,0.238,0.235,1,2,0.503
-André Ayew Pelé,Ghana,1,1,0.47,0.47,0.0,1,1,1.0
-Ao Tanaka,Japan,1,1,0.47,0.0,0.47,0,1,0.0
-Romain Saïss,Morocco,1,1,0.465,0.0,0.465,0,1,0.0
-Piotr Zieliński,Poland,3,1,0.464,0.3,0.165,2,2,0.646
-Ricardo Jorge Luz Horta,Portugal,3,1,0.463,0.06,0.403,1,1,0.13
-Nahuel Molina Lucero,Argentina,2,1,0.452,0.0,0.452,0,2,0.0
-Pedro Guilherme Abreu dos Santos,Brazil,4,0,0.447,0.0,0.447,0,2,0.0
-Denzel Dumfries,Netherlands,2,1,0.444,0.0,0.444,0,2,0.0
-Mislav Oršić,Croatia,9,1,0.443,0.027,0.416,1,4,0.06
-Ben Davies,Wales,3,0,0.442,0.0,0.442,0,2,0.0
-Leon Goretzka,Germany,4,0,0.433,0.023,0.409,1,3,0.054
-İlkay Gündoğan,Germany,5,0,0.432,0.113,0.319,1,1,0.262
-Carlos Uriel Antuna Romero,Mexico,2,0,0.429,0.0,0.429,0,2,0.0
-Ritsu Doan,Japan,4,2,0.425,0.355,0.069,1,4,0.837
-Jean-Eric Maxim Choupo-Moting,Cameroon,3,1,0.424,0.21,0.215,2,2,0.494
-Jackson Irvine,Australia,3,0,0.424,0.0,0.424,0,3,0.0
-Theo Bernard François Hernández,France,5,1,0.416,0.331,0.085,4,3,0.795
-Sofiane Boufal,Morocco,7,0,0.414,0.235,0.179,2,6,0.568
-Sultan Abdullah Salim Al Ghannam,Saudi Arabia,2,0,0.407,0.34,0.067,1,1,0.835
-Mario Pašalić,Croatia,3,0,0.4,0.269,0.132,1,2,0.671
-Frederico Rodrigues Santos,Brazil,3,0,0.4,0.165,0.234,1,2,0.414
-Wout Weghorst,Netherlands,2,2,0.397,0.0,0.397,0,1,0.0
-Keysher Fuller Spence,Costa Rica,3,1,0.396,0.215,0.182,1,2,0.542
-Sergino Dest,United States,6,0,0.396,0.0,0.396,0,4,0.0
-Luis Alberto Suárez Díaz,Uruguay,2,0,0.396,0.0,0.396,0,2,0.0
-Davy Klaassen,Netherlands,2,1,0.394,0.348,0.047,1,2,0.882
-Nicolas Alexis Julio N'Koulou Ndoubena,Cameroon,3,0,0.394,0.0,0.394,0,2,0.0
-Juan Pablo Vargas Campos,Costa Rica,1,0,0.392,0.392,0.0,1,1,1.0
-Xherdan Shaqiri,Switzerland,4,1,0.391,0.057,0.334,1,2,0.147
-Steven Bergwijn,Netherlands,2,0,0.39,0.0,0.39,0,2,0.0
-Bruno Miguel Borges Fernandes,Portugal,7,1,0.386,0.0,0.386,0,2,0.0
-Daizen Maeda,Japan,2,1,0.384,0.26,0.123,1,2,0.679
-Ramin Rezaeian,Iran,2,1,0.383,0.0,0.383,0,1,0.0
-Osman Bukari,Ghana,3,1,0.38,0.348,0.032,2,2,0.916
-Andreas Skov Olsen,Denmark,4,0,0.38,0.0,0.38,0,1,0.0
-Jesper Lindstrøm,Denmark,3,0,0.379,0.0,0.379,0,2,0.0
-Hakim Ziyech,Morocco,10,1,0.378,0.154,0.224,2,6,0.407
-Marcelo Brozović,Croatia,4,0,0.376,0.0,0.376,0,3,0.0
-Jack Grealish,England,1,1,0.376,0.0,0.376,0,1,0.0
-Gleison Bremer Silva Nascimento,Brazil,1,0,0.371,0.0,0.371,0,1,0.0
-Cheikh Ahmadou Bamba Mbacke Dieng,Senegal,4,1,0.369,0.041,0.328,1,3,0.11
-Pervis Josué Estupiñán Tenorio,Ecuador,2,0,0.367,0.297,0.069,1,1,0.811
-Jonas Hofmann,Germany,1,0,0.359,0.0,0.359,0,1,0.0
-Zakaria Aboukhlal,Morocco,3,1,0.359,0.167,0.192,1,3,0.466
-Naïm Sliti,Tunisia,1,0,0.357,0.0,0.357,0,1,0.0
-Alistair Johnston,Canada,2,0,0.354,0.3,0.054,1,2,0.847
-Aziz Eraltay Behich,Australia,2,0,0.352,0.023,0.329,1,2,0.064
-Kléper Laveran Lima Ferreira,Portugal,3,1,0.349,0.0,0.349,0,2,0.0
-Dries Mertens,Belgium,3,0,0.347,0.0,0.347,0,2,0.0
-Jordan Brian Henderson,England,2,1,0.345,0.024,0.32,1,2,0.07
-Thomas Müller,Germany,3,0,0.343,0.0,0.343,0,1,0.0
-Garang Kuol,Australia,1,0,0.343,0.0,0.343,0,1,0.0
-Thiago Emiliano da Silva,Brazil,2,0,0.342,0.0,0.342,0,2,0.0
-Tim Ream,United States,1,0,0.341,0.341,0.0,1,1,1.0
-Aurélien Djani Tchouaméni,France,6,1,0.336,0.013,0.323,1,5,0.04
-Ibrahima Konaté,France,2,0,0.334,0.0,0.334,0,1,0.0
-Achraf Dari,Morocco,1,1,0.333,0.333,0.0,1,1,1.0
-Kevin De Bruyne,Belgium,7,0,0.333,0.054,0.279,1,3,0.163
-Amadou Onana,Belgium,2,0,0.332,0.0,0.332,0,1,0.0
-Carlos Henrique Casimiro,Brazil,9,1,0.33,0.112,0.218,3,4,0.34
-Junya Ito,Japan,2,0,0.324,0.0,0.324,0,2,0.0
-Kamil Glik,Poland,3,0,0.323,0.0,0.323,0,2,0.0
-Cyle Larin,Canada,3,0,0.319,0.0,0.319,0,1,0.0
-Mohamed Dräger,Tunisia,4,0,0.318,0.0,0.318,0,2,0.0
-Edinson Roberto Cavani Gómez,Uruguay,3,0,0.313,0.0,0.313,0,2,0.0
-Ruben Vargas,Switzerland,3,0,0.313,0.009,0.305,1,3,0.028
-Héctor Alfredo Moreno Herrera,Mexico,1,0,0.306,0.0,0.306,0,1,0.0
-Ko Itakura,Japan,3,0,0.305,0.0,0.305,0,3,0.0
-Thomas Teye Partey,Ghana,2,0,0.305,0.0,0.305,0,2,0.0
-Hiroki Sakai,Japan,1,0,0.302,0.302,0.0,1,1,1.0
-Pierre Kunde Malong,Cameroon,5,0,0.298,0.142,0.156,2,2,0.475
-Sebastián Coates Nión,Uruguay,1,0,0.294,0.0,0.294,0,1,0.0
-Ui-Jo Hwang,South Korea,1,0,0.289,0.0,0.289,0,1,0.0
-Joshua Kimmich,Germany,7,0,0.289,0.114,0.175,3,3,0.394
-Kalidou Koulibaly,Senegal,1,1,0.288,0.288,0.0,1,1,1.0
-Jin-Su Kim,South Korea,3,0,0.28,0.192,0.088,2,1,0.685
-Raphaël Adelino José Guerreiro,Portugal,3,1,0.277,0.02,0.257,1,2,0.073
-Mason Mount,England,4,0,0.274,0.1,0.173,2,3,0.367
-Craig Goodwin,Australia,2,1,0.27,0.033,0.237,1,2,0.123
-Shogo Taniguchi,Japan,2,0,0.269,0.0,0.269,0,1,0.0
-Luka Modrić,Croatia,6,0,0.269,0.065,0.204,1,5,0.243
-Granit Xhaka,Switzerland,6,0,0.264,0.133,0.131,2,3,0.503
-Saleh Khalid Al Shehri,Saudi Arabia,3,1,0.256,0.026,0.23,1,3,0.102
-Jakub Piotr Kiwior,Poland,1,0,0.252,0.0,0.252,0,1,0.0
-Éder Gabriel Militão,Brazil,5,0,0.248,0.076,0.171,1,3,0.308
-Federico Santiago Valverde Dipetta,Uruguay,7,0,0.244,0.043,0.201,3,3,0.178
-José María Giménez de Vargas,Uruguay,3,0,0.24,0.0,0.24,0,3,0.0
-Martin Braithwaite Christensen,Denmark,1,0,0.237,0.0,0.237,0,1,0.0
-Vincent Janssen,Netherlands,2,0,0.236,0.142,0.094,1,1,0.6
-Mateo Kovačić,Croatia,3,0,0.234,0.015,0.219,1,3,0.065
-Alphonso Davies,Canada,3,1,0.232,0.018,0.215,1,2,0.075
-Alireza Jahanbakhsh,Iran,3,0,0.226,0.0,0.226,0,2,0.0
-Yahia Attiyat allah,Morocco,2,0,0.225,0.19,0.035,1,2,0.844
-Lisandro Martínez,Argentina,1,0,0.222,0.0,0.222,0,1,0.0
-Karl Brillant Toko Ekambi,Cameroon,2,0,0.221,0.191,0.03,1,2,0.865
-Enzo Fernandez,Argentina,8,1,0.221,0.0,0.221,0,6,0.0
-Yunus Dimoara Musah,United States,4,0,0.219,0.064,0.155,2,3,0.291
-Min Jae Kim,South Korea,2,0,0.215,0.0,0.215,0,2,0.0
-Raheem Sterling,England,1,1,0.214,0.0,0.214,0,1,0.0
-Djibril Sow,Switzerland,2,0,0.211,0.186,0.025,1,1,0.88
-Nico Elvedi,Switzerland,1,0,0.21,0.0,0.21,0,1,0.0
-Antony Matheus dos Santos,Brazil,6,0,0.209,0.0,0.209,0,4,0.0
-Dylan Daniel Mahmoud Bronn,Tunisia,1,0,0.208,0.208,0.0,1,1,1.0
-Felix Eduardo Torres Caicedo,Ecuador,1,0,0.207,0.0,0.207,0,1,0.0
-César Jasib Montes Castro,Mexico,1,0,0.207,0.0,0.207,0,1,0.0
-Mathew Leckie,Australia,1,1,0.202,0.0,0.202,0,1,0.0
-Virgil van Dijk,Netherlands,3,0,0.201,0.0,0.201,0,2,0.0
-Darwin Gabriel Núñez Ribeiro,Uruguay,3,0,0.2,0.0,0.2,0,3,0.0
-Azzedine Ounahi,Morocco,6,0,0.198,0.055,0.142,2,3,0.28
-Antoine Semenyo,Ghana,1,0,0.198,0.198,0.0,1,1,1.0
-Saman Ghoddos,Iran,1,0,0.197,0.0,0.197,0,1,0.0
-Youssouf Fofana,France,4,0,0.194,0.056,0.138,2,3,0.289
-Christian Fassnacht,Switzerland,1,0,0.193,0.0,0.193,0,1,0.0
-Kingsley Coman,France,1,0,0.192,0.0,0.192,0,1,0.0
-Rafael Alexandre Conceição Leão,Portugal,5,2,0.187,0.0,0.187,0,4,0.0
-Wataru Endo,Japan,6,0,0.181,0.109,0.072,4,2,0.603
-Selim Amallah,Morocco,2,0,0.178,0.0,0.178,0,2,0.0
-Sergej Milinković-Savić,Serbia,3,1,0.178,0.114,0.064,1,1,0.638
-Iñaki Williams Arthuer,Ghana,2,0,0.178,0.0,0.178,0,2,0.0
-Luis Gerardo Chávez Magallón,Mexico,10,1,0.171,0.078,0.093,6,2,0.457
-Morteza Pouraliganji,Iran,2,0,0.171,0.03,0.14,1,2,0.178
-Atiba Hutchinson,Canada,2,0,0.17,0.0,0.17,0,2,0.0
-Aïssa Bilal Laïdouni,Tunisia,2,0,0.17,0.17,0.0,2,2,1.0
-Mohammed Muntari,Qatar,3,1,0.17,0.0,0.17,0,2,0.0
-Nayef Aguerd,Morocco,1,0,0.169,0.0,0.169,0,1,0.0
-Noussair Mazraoui,Morocco,4,0,0.168,0.139,0.029,3,3,0.829
-Jackson Gabriel Porozo Vernaza,Ecuador,1,0,0.168,0.0,0.168,0,1,0.0
-Mohammed Al Burayk,Saudi Arabia,2,0,0.165,0.152,0.013,1,1,0.921
-Christian Dannemann Eriksen,Denmark,4,0,0.163,0.067,0.096,3,3,0.412
-Abdelhamid Sabiri,Morocco,3,0,0.157,0.01,0.148,1,2,0.06
-Strahinja Pavlović,Serbia,2,1,0.157,0.0,0.157,0,2,0.0
-Takumi Minamino,Japan,2,0,0.154,0.046,0.108,1,2,0.297
-Sergio Busquets i Burgos,Spain,2,0,0.152,0.019,0.132,1,2,0.128
-Mathias Jensen,Denmark,2,0,0.151,0.0,0.151,0,2,0.0
-Ellyes Joris Skhiri,Tunisia,2,0,0.149,0.149,0.0,2,1,1.0
-Abdulelah Saad Hameed Al-Malki,Saudi Arabia,2,0,0.146,0.146,0.0,2,1,1.0
-Fabian Lukas Schär,Switzerland,2,0,0.144,0.047,0.097,1,2,0.327
-Krépin Diatta,Senegal,3,0,0.141,0.033,0.108,1,2,0.234
-Joško Gvardiol,Croatia,2,1,0.141,0.041,0.099,1,2,0.294
-Kendall Jamaal Waston Manley,Costa Rica,1,0,0.14,0.0,0.14,0,1,0.0
-Luka Jović,Serbia,2,0,0.14,0.0,0.14,0,1,0.0
-Ali Al Hassan,Saudi Arabia,1,0,0.139,0.0,0.139,0,1,0.0
-Romario Andrés Ibarra Mina,Ecuador,2,0,0.138,0.035,0.103,1,1,0.254
-Otávio Edmilson da Silva Monteiro,Portugal,3,0,0.136,0.021,0.115,1,2,0.157
-Steven Berghuis,Netherlands,5,0,0.135,0.031,0.104,1,3,0.229
-Abdessamad Ezzalzouli,Morocco,1,0,0.134,0.134,0.0,1,1,1.0
-Gonzalo Jordy Plata Jiménez,Ecuador,2,0,0.133,0.039,0.095,1,2,0.291
-Brennan Johnson,Wales,3,0,0.133,0.061,0.072,1,3,0.46
-Pablo Sarabia García,Spain,1,0,0.13,0.0,0.13,0,1,0.0
-Hirving Rodrigo Lozano Bahena,Mexico,6,0,0.129,0.053,0.076,3,3,0.413
-Thomas Meunier,Belgium,3,0,0.126,0.116,0.01,2,3,0.92
-Jules Koundé,France,4,0,0.126,0.0,0.126,0,3,0.0
-Marcus Thuram,France,1,0,0.126,0.0,0.126,0,1,0.0
-Jan Vertonghen,Belgium,2,0,0.126,0.0,0.126,0,2,0.0
-Anis Ben Slimane,Tunisia,1,0,0.124,0.0,0.124,0,1,0.0
-Achraf Hakimi Mouh,Morocco,4,0,0.123,0.026,0.097,1,4,0.211
-Yuki Soma,Japan,3,0,0.121,0.068,0.053,2,1,0.563
-Ahmad Nourollahi,Iran,5,0,0.121,0.121,0.0,5,2,1.0
-Leroy Sané,Germany,3,0,0.12,0.017,0.103,1,1,0.145
-Joachim Andersen,Denmark,4,0,0.119,0.013,0.106,1,3,0.112
-Kang-In Lee,South Korea,5,0,0.119,0.067,0.052,3,3,0.56
-Stephen Antunes Eustáquio,Canada,3,0,0.119,0.027,0.091,1,1,0.229
-Ehsan Hajsafi,Iran,1,0,0.118,0.0,0.118,0,1,0.0
-Bernardo Mota Veiga de Carvalho e Silva,Portugal,1,0,0.118,0.0,0.118,0,1,0.0
-Nikola Milenković,Serbia,3,0,0.117,0.014,0.103,1,3,0.123
-Bryan Mbeumo,Cameroon,2,0,0.117,0.0,0.117,0,2,0.0
-Firas Tariq Nasser Al Albirakan,Saudi Arabia,2,0,0.117,0.0,0.117,0,2,0.0
-Pape Gueye,Senegal,4,0,0.115,0.08,0.035,2,3,0.692
-Pathé Ismaël Ciss,Senegal,1,0,0.115,0.0,0.115,0,1,0.0
-Iliman Ndiaye,Senegal,2,0,0.114,0.114,0.0,2,1,1.0
-In-Beom Hwang,South Korea,6,0,0.113,0.026,0.087,2,4,0.23
-Abdou Diallo,Senegal,1,0,0.11,0.0,0.11,0,1,0.0
-Daniel Alves da Silva,Brazil,3,0,0.11,0.054,0.056,2,2,0.489
-João Pedro Cavaco Cancelo,Portugal,2,0,0.107,0.0,0.107,0,1,0.0
-Germán Alejandro Pezzella,Argentina,1,0,0.106,0.0,0.106,0,1,0.0
-Krystian Bielik,Poland,2,0,0.106,0.0,0.106,0,2,0.0
-Rúben Santos Gato Alves Dias,Portugal,1,0,0.105,0.0,0.105,0,1,0.0
-Yassine Meriah,Tunisia,1,0,0.103,0.0,0.103,0,1,0.0
-William Silva de Carvalho,Portugal,1,0,0.103,0.0,0.103,0,1,0.0
-Arkadiusz Milik,Poland,1,0,0.1,0.0,0.1,0,1,0.0
-Kevin José Rodríguez Cortez,Ecuador,1,0,0.099,0.0,0.099,0,1,0.0
-Jawad El Yamiq,Morocco,1,0,0.099,0.099,0.0,1,1,1.0
-Haris Seferović,Switzerland,1,0,0.098,0.0,0.098,0,1,0.0
-Christopher Wooh,Cameroon,1,0,0.095,0.0,0.095,0,1,0.0
-Nampalys Mendy,Senegal,2,0,0.093,0.05,0.043,1,1,0.539
-Pedro Miguel Correia,Qatar,2,0,0.093,0.0,0.093,0,2,0.0
-Angelo Smit Preciado Quiñónez,Ecuador,4,0,0.093,0.024,0.068,2,2,0.263
-Marcos Javier Acuña,Argentina,2,0,0.092,0.021,0.071,1,1,0.233
-Facundo Pellistri Rebollo,Uruguay,1,0,0.092,0.0,0.092,0,1,0.0
-Aymeric Laporte,Spain,1,0,0.091,0.0,0.091,0,1,0.0
-Mario Götze,Germany,1,0,0.091,0.091,0.0,1,1,1.0
-Brenden Aaronson,United States,1,0,0.091,0.0,0.091,0,1,0.0
-Silvan Widmer,Switzerland,1,0,0.09,0.0,0.09,0,1,0.0
-Mathías Olivera Miramontes,Uruguay,2,0,0.09,0.0,0.09,0,1,0.0
-Jesús Daniel Gallardo Vasconcelos,Mexico,1,0,0.089,0.0,0.089,0,1,0.0
-Jeremy Leonel Sarmiento Morante,Ecuador,1,0,0.087,0.0,0.087,0,1,0.0
-Bruno Petković,Croatia,1,1,0.087,0.0,0.087,0,1,0.0
-Luke Shaw,England,3,0,0.086,0.043,0.043,2,2,0.496
-Niklas Süle,Germany,1,0,0.086,0.086,0.0,1,1,1.0
-Richie Laryea,Canada,2,0,0.086,0.0,0.086,0,1,0.0
-Teun Koopmeiners,Netherlands,2,0,0.085,0.0,0.085,0,2,0.0
-Denis Lemi Zakaria Lako Lado,Switzerland,1,0,0.084,0.0,0.084,0,1,0.0
-Alexander Hartmann Bah,Denmark,2,0,0.084,0.046,0.038,1,1,0.551
-Saeid Ezatolahi Afagh,Iran,3,0,0.083,0.0,0.083,0,3,0.0
-Hidemasa Morita,Japan,3,0,0.083,0.056,0.027,2,2,0.673
-Harry Souttar,Australia,1,0,0.083,0.0,0.083,0,1,0.0
-Pape Matar Sarr,Senegal,4,0,0.082,0.056,0.025,2,1,0.69
-Walker Zimmerman,United States,1,0,0.081,0.081,0.0,1,1,1.0
-Alejandro Balde Martínez,Spain,1,0,0.079,0.079,0.0,1,1,1.0
-Marcos Llorente Moreno,Spain,1,0,0.078,0.078,0.0,1,1,1.0
-Abdulelah Al Amri,Saudi Arabia,1,0,0.077,0.0,0.077,0,1,0.0
-Jordan Ayew,Ghana,1,0,0.076,0.0,0.076,0,1,0.0
-Ante Budimir,Croatia,1,0,0.076,0.076,0.0,1,1,1.0
-Matías Vecino Falero,Uruguay,1,0,0.076,0.0,0.076,0,1,0.0
-Giovanni Reyna,United States,2,0,0.076,0.0,0.076,0,1,0.0
-Youssouf Sabaly,Senegal,2,0,0.068,0.022,0.046,1,1,0.319
-Kamaldeen Sulemana,Ghana,1,0,0.067,0.0,0.067,0,1,0.0
-Sang-Ho Na,South Korea,1,0,0.067,0.0,0.067,0,1,0.0
-David Junior Hoilett,Canada,4,0,0.067,0.044,0.023,3,2,0.652
-Nawaf Shaker Al Abid,Saudi Arabia,2,0,0.066,0.066,0.0,2,2,1.0
-Dušan Tadić,Serbia,1,0,0.064,0.0,0.064,0,1,0.0
-Mehdi Torabi,Iran,2,0,0.063,0.0,0.063,0,2,0.0
-Fran Karačić,Australia,3,0,0.063,0.063,0.0,3,1,1.0
-Maximiliano Gómez González,Uruguay,2,0,0.061,0.0,0.061,0,2,0.0
-Riley McGree,Australia,3,0,0.061,0.016,0.045,1,2,0.268
-Luuk de Jong,Netherlands,1,0,0.061,0.0,0.061,0,1,0.0
-Rúben Diogo Da Silva Neves,Portugal,2,0,0.061,0.061,0.0,2,2,1.0
-Jorge Eduardo Sánchez Ramos,Mexico,1,0,0.06,0.0,0.06,0,1,0.0
-Keanu Baccus,Australia,1,0,0.06,0.0,0.06,0,1,0.0
-Leander Dendoncker,Belgium,1,0,0.059,0.0,0.059,0,1,0.0
-Marcos Aoás Corrêa,Brazil,1,0,0.058,0.0,0.058,0,1,0.0
-Nemanja Radonjić,Serbia,2,0,0.057,0.043,0.014,1,2,0.755
-André-Frank Zambo Anguissa,Cameroon,1,0,0.056,0.0,0.056,0,1,0.0
-Abdulrahman Al-Obood,Saudi Arabia,1,0,0.056,0.0,0.056,0,1,0.0
-Martin Hongla Yma II,Cameroon,1,0,0.055,0.0,0.055,0,1,0.0
-Krzysztof Piątek,Poland,1,0,0.054,0.0,0.054,0,1,0.0
-Philip Foden,England,1,0,0.052,0.0,0.052,0,1,0.0
-Pierre-Emile Højbjerg,Denmark,2,0,0.051,0.0,0.051,0,2,0.0
-Georges-Kévin Nkoudou Mbida,Cameroon,1,0,0.051,0.051,0.0,1,1,1.0
-Nicolás Hernán Otamendi,Argentina,1,0,0.05,0.0,0.05,0,1,0.0
-Exequiel Alejandro Palacios,Argentina,1,0,0.05,0.05,0.0,1,1,1.0
-Axel Disasi,France,1,0,0.048,0.0,0.048,0,1,0.0
-Akram Hassan Afif,Qatar,2,0,0.047,0.02,0.028,1,2,0.413
-Hassan Khalid Al Heidos,Qatar,1,0,0.046,0.046,0.0,1,1,1.0
-Roozbeh Cheshmi,Iran,1,1,0.045,0.045,0.0,1,1,1.0
-Filip Mladenović,Serbia,1,0,0.045,0.0,0.045,0,1,0.0
-Diego Roberto Godín Leal,Uruguay,1,0,0.044,0.0,0.044,0,1,0.0
-Eden Hazard,Belgium,1,0,0.043,0.0,0.043,0,1,0.0
-Joakim Mæhle,Denmark,2,0,0.042,0.011,0.031,1,2,0.266
-José Diogo Dalot Teixeira,Portugal,1,0,0.041,0.0,0.041,0,1,0.0
-Josip Stanišić,Croatia,1,0,0.038,0.038,0.0,1,1,1.0
-Saud Abdullah Abdul Hamid,Saudi Arabia,1,0,0.037,0.0,0.037,0,1,0.0
-Przemysław Frankowski,Poland,1,0,0.037,0.0,0.037,0,1,0.0
-Pablo Martín Páez Gavira,Spain,1,1,0.037,0.0,0.037,0,1,0.0
-Woo-Yeong Jeong,South Korea,1,0,0.037,0.037,0.0,1,1,1.0
-Alex Sandro Lobo Silva,Brazil,1,0,0.035,0.0,0.035,0,1,0.0
-Filip Kostić,Serbia,1,0,0.035,0.035,0.0,1,1,1.0
-Kaoru Mitoma,Japan,1,0,0.034,0.0,0.034,0,1,0.0
-Kyung-Won Kwon,South Korea,1,0,0.034,0.0,0.034,0,1,0.0
-Vitor Machado Ferreira,Portugal,2,0,0.032,0.032,0.0,2,1,1.0
-Danilo Luiz da Silva,Brazil,2,0,0.032,0.011,0.021,1,2,0.349
-Neco Williams,Wales,3,0,0.032,0.019,0.013,2,1,0.588
-Noah Okafor,Switzerland,1,0,0.031,0.0,0.031,0,1,0.0
-Borna Sosa,Croatia,2,0,0.031,0.021,0.01,1,1,0.669
-Joe Allen,Wales,2,0,0.031,0.0,0.031,0,1,0.0
-Alejandro Darío Gómez,Argentina,2,0,0.03,0.0,0.03,0,2,0.0
-Aaron Mooy,Australia,1,0,0.029,0.0,0.029,0,1,0.0
-Gareth Frank Bale,Wales,1,0,0.029,0.0,0.029,0,1,0.0
-Tariq Lamptey,Ghana,1,0,0.028,0.028,0.0,1,1,1.0
-Michał Skóraś,Poland,1,0,0.028,0.0,0.028,0,1,0.0
-Harry Wilson,Wales,2,0,0.028,0.019,0.009,1,2,0.682
-Borna Barišić,Croatia,1,0,0.028,0.028,0.0,1,1,1.0
-Karim Ansarifard,Iran,1,0,0.026,0.0,0.026,0,1,0.0
-Jules Olivier Ntcham,Cameroon,1,0,0.025,0.0,0.025,0,1,0.0
-Diego Nicolás De La Cruz Arcosa,Uruguay,1,0,0.025,0.025,0.0,1,1,1.0
-Matheus Luiz Nunes,Portugal,1,0,0.024,0.0,0.024,0,1,0.0
-Kieran Trippier,England,1,0,0.024,0.024,0.0,1,1,1.0
-Saša Lukić,Serbia,1,0,0.023,0.023,0.0,1,1,1.0
-Rogelio Gabriel Funes Mori,Mexico,1,0,0.023,0.0,0.023,0,1,0.0
-Marko Grujić,Serbia,1,0,0.023,0.0,0.023,0,1,0.0
-Rodrigo Hernández Cascante,Spain,1,0,0.023,0.0,0.023,0,1,0.0
-Taha Yassine Khenissi,Tunisia,1,0,0.022,0.022,0.0,1,1,1.0
-Ajdin Hrustic,Australia,1,0,0.022,0.022,0.0,1,1,1.0
-Leandro Daniel Paredes,Argentina,1,0,0.021,0.0,0.021,0,1,0.0
-Tyler Adams,United States,1,0,0.02,0.02,0.0,1,1,1.0
-Edimilson Fernandes,Switzerland,1,0,0.02,0.0,0.02,0,1,0.0
-Joel Nathaniel Campbell Samuels,Costa Rica,1,0,0.02,0.0,0.02,0,1,0.0
-Rubin Colwill,Wales,1,0,0.02,0.02,0.0,1,1,1.0
-Ferjani Sassi,Tunisia,1,0,0.019,0.0,0.019,0,1,0.0
-Ngoran Suiru Fai Collins,Cameroon,1,0,0.018,0.0,0.018,0,1,0.0
-José Adoni Cifuentes Charcopa,Ecuador,1,0,0.017,0.0,0.017,0,1,0.0
-Gonzalo Ariel Montiel,Argentina,1,0,0.017,0.017,0.0,1,1,1.0
-Josip Juranović,Croatia,1,0,0.017,0.017,0.0,1,1,1.0
-Ethan Ampadu,Wales,1,0,0.017,0.017,0.0,1,1,1.0
-Alidu Seidu,Ghana,1,0,0.017,0.017,0.0,1,1,1.0
-Abdulaziz Hatem Mohammed Abdullah,Qatar,1,0,0.016,0.0,0.016,0,1,0.0
-Darko Lazović,Serbia,1,0,0.016,0.016,0.0,1,1,1.0
-Axel Witsel,Belgium,1,0,0.016,0.0,0.016,0,1,0.0
-Jordi Alba Ramos,Spain,2,0,0.016,0.007,0.009,1,2,0.455
-Jewison Bennette,Costa Rica,1,0,0.016,0.0,0.016,0,1,0.0
-Mark Anthony Kaye,Canada,1,0,0.015,0.0,0.015,0,1,0.0
-Salis Abdul Samed,Ghana,1,0,0.015,0.015,0.0,1,1,1.0
-Francisco Javier Calvo Quesada,Costa Rica,1,0,0.015,0.015,0.0,1,1,1.0
-Woo-Young Jung,South Korea,1,0,0.014,0.0,0.014,0,1,0.0
-Ali Gholizadeh,Iran,1,0,0.014,0.014,0.0,1,1,1.0
-Jonathan Osorio,Canada,1,0,0.013,0.0,0.013,0,1,0.0
-Andrija Živković,Serbia,1,0,0.013,0.0,0.013,0,1,0.0
-Ismail Jakobs,Senegal,1,0,0.011,0.011,0.0,1,1,1.0
-Jae-Sung Lee,South Korea,1,0,0.011,0.011,0.0,1,1,1.0
-Gerson Torres Barrantes,Costa Rica,1,0,0.011,0.011,0.0,1,1,1.0
-Seung-Ho Paik,South Korea,1,1,0.01,0.01,0.0,1,1,1.0
-Aaron Ramsey,Wales,1,0,0.009,0.0,0.009,0,1,0.0
-Matty Cash,Poland,1,0,0.009,0.0,0.009,0,1,0.0
-João Maria Lobo Alves Palhinha Gonçalves,Portugal,1,0,0.009,0.009,0.0,1,1,1.0
-Grzegorz Krychowiak,Poland,1,0,0.006,0.0,0.006,0,1,0.0
-Montassar Omar Talbi,Tunisia,1,0,0.006,0.006,0.0,1,1,1.0
-Sofyan Amrabat,Morocco,1,0,0.005,0.005,0.0,1,1,1.0
-Edson Omar Álvarez Velázquez,Mexico,1,0,0.003,0.003,0.0,1,1,1.0
+jugador,equipo,minutos,linea,remates,goles,xg,xg_sin_pase,pases_de_remate,asistencias,xg_servido_a_otros,crea,recibe,xg_90,crea_90,recibe_90,xg_servido_a_otros_90
+Antoine Griezmann,France,586.05,mediocampista,6.0,0.0,0.526,0.035,20.0,3.0,3.283,3.318,0.49,0.081,0.51,0.075,0.504
+Lionel Andrés Messi Cuccittini,Argentina,733.767,delantero,27.0,3.0,2.368,1.048,19.0,3.0,2.254,3.302,1.319,0.29,0.405,0.162,0.276
+Raphael Dias Belloli,Brazil,330.45,delantero,8.0,0.0,0.737,0.432,8.0,0.0,1.653,2.085,0.305,0.201,0.568,0.083,0.45
+Serge Gnabry,Germany,273.333,delantero,12.0,1.0,0.751,0.34,6.0,1.0,1.348,1.688,0.411,0.247,0.556,0.135,0.444
+Theo Bernard François Hernández,France,548.5,defensa,5.0,1.0,0.416,0.331,12.0,2.0,1.295,1.626,0.085,0.068,0.267,0.014,0.213
+Harry Kane,England,421.133,delantero,10.0,1.0,0.881,0.138,5.0,3.0,1.373,1.511,0.742,0.188,0.323,0.159,0.293
+Ousmane Dembélé,France,448.0,delantero,8.0,0.0,0.552,0.103,12.0,2.0,1.398,1.501,0.449,0.111,0.302,0.09,0.281
+Leroy Sané,Germany,126.817,delantero,3.0,0.0,0.12,0.017,5.0,1.0,1.374,1.392,0.103,0.085,0.988,0.073,0.975
+Vinícius José Paixão de Oliveira Júnior,Brazil,306.583,delantero,9.0,1.0,0.921,0.503,8.0,2.0,0.694,1.197,0.418,0.27,0.351,0.123,0.204
+Kylian Mbappé Lottin,France,653.583,delantero,29.0,6.0,3.22,0.256,11.0,2.0,0.925,1.181,2.964,0.443,0.163,0.408,0.127
+Luka Modrić,Croatia,672.667,mediocampista,6.0,0.0,0.269,0.065,6.0,0.0,1.076,1.141,0.204,0.036,0.153,0.027,0.144
+Lucas Tolentino Coelho de Lima,Brazil,413.9,mediocampista,4.0,1.0,0.732,0.357,6.0,1.0,0.782,1.139,0.376,0.159,0.248,0.082,0.17
+Christian Dannemann Eriksen,Denmark,290.8,mediocampista,4.0,0.0,0.163,0.067,9.0,0.0,1.07,1.137,0.096,0.05,0.352,0.03,0.331
+Enner Remberto Valencia Lastra,Ecuador,261.267,delantero,8.0,2.0,1.104,0.622,3.0,0.0,0.51,1.131,0.483,0.38,0.39,0.166,0.176
+Kevin De Bruyne,Belgium,284.267,delantero,7.0,0.0,0.333,0.054,8.0,0.0,1.072,1.126,0.279,0.105,0.357,0.088,0.339
+Joshua Kimmich,Germany,294.0,mediocampista,7.0,0.0,0.289,0.114,8.0,0.0,1.012,1.126,0.175,0.088,0.345,0.054,0.31
+Ángel Fabián Di María Hernández,Argentina,304.817,mediocampista,7.0,1.0,0.632,0.11,11.0,1.0,1.004,1.114,0.522,0.187,0.329,0.154,0.297
+Jamal Musiala,Germany,274.067,mediocampista,11.0,0.0,1.425,0.277,7.0,0.0,0.822,1.099,1.149,0.468,0.361,0.377,0.27
+Romelu Lukaku Menama,Belgium,63.517,delantero,5.0,0.0,1.646,1.08,1.0,0.0,0.019,1.099,0.567,2.333,1.557,0.803,0.027
+Christian Pulisic,United States,333.967,delantero,9.0,1.0,1.418,0.0,9.0,2.0,1.08,1.08,1.418,0.382,0.291,0.382,0.291
+Richarlison de Andrade,Brazil,328.25,delantero,8.0,3.0,1.342,0.613,5.0,0.0,0.464,1.076,0.73,0.368,0.295,0.2,0.127
+Ismaïla Sarr,Senegal,365.2,delantero,9.0,0.0,1.158,0.581,6.0,0.0,0.494,1.076,0.576,0.285,0.265,0.142,0.122
+Hirving Rodrigo Lozano Bahena,Mexico,267.317,delantero,6.0,0.0,0.129,0.053,8.0,0.0,1.012,1.065,0.076,0.044,0.359,0.026,0.341
+Xherdan Shaqiri,Switzerland,232.35,delantero,4.0,1.0,0.391,0.057,4.0,1.0,1.0,1.058,0.334,0.152,0.41,0.129,0.387
+Marcos Aoás Corrêa,Brazil,455.017,defensa,1.0,0.0,0.058,0.0,5.0,0.0,1.057,1.057,0.058,0.011,0.209,0.011,0.209
+Thorgan Hazard,Belgium,109.95,delantero,0.0,0.0,0.0,0.0,5.0,0.0,1.057,1.057,0.0,0.0,0.865,0.0,0.865
+Robert Lewandowski,Poland,389.75,delantero,10.0,1.0,1.623,0.734,5.0,1.0,0.308,1.043,0.888,0.375,0.241,0.205,0.071
+Bruno Miguel Borges Fernandes,Portugal,384.95,delantero,7.0,1.0,0.386,0.0,9.0,3.0,1.041,1.041,0.386,0.09,0.243,0.09,0.243
+Ivan Perišić,Croatia,747.683,delantero,16.0,1.0,1.307,0.36,9.0,3.0,0.674,1.033,0.947,0.157,0.124,0.114,0.081
+Piotr Zieliński,Poland,344.417,mediocampista,3.0,1.0,0.464,0.3,7.0,0.0,0.729,1.029,0.165,0.121,0.269,0.043,0.19
+Heung-Min Son,South Korea,389.65,delantero,9.0,0.0,0.5,0.05,6.0,1.0,0.972,1.022,0.45,0.116,0.236,0.104,0.224
+Timothy Weah,United States,317.883,delantero,5.0,1.0,0.656,0.229,6.0,0.0,0.786,1.015,0.427,0.186,0.287,0.121,0.223
+Young-Gwon Kim,South Korea,371.533,defensa,2.0,1.0,0.797,0.797,2.0,0.0,0.204,1.002,0.0,0.193,0.243,0.0,0.049
+Craig Goodwin,Australia,241.7,mediocampista,2.0,1.0,0.27,0.033,5.0,0.0,0.953,0.987,0.237,0.101,0.367,0.088,0.355
+Memphis Depay,Netherlands,315.583,delantero,10.0,1.0,1.175,0.578,3.0,0.0,0.406,0.984,0.597,0.335,0.281,0.17,0.116
+Mateo Kovačić,Croatia,649.917,mediocampista,3.0,0.0,0.234,0.015,9.0,0.0,0.945,0.961,0.219,0.032,0.133,0.03,0.131
+Hakim Ziyech,Morocco,661.5,delantero,10.0,1.0,0.378,0.154,7.0,1.0,0.788,0.942,0.224,0.051,0.128,0.03,0.107
+Frenkie de Jong,Netherlands,499.45,mediocampista,2.0,1.0,0.579,0.563,4.0,1.0,0.373,0.937,0.016,0.104,0.169,0.003,0.067
+Aurélien Djani Tchouaméni,France,661.667,mediocampista,6.0,1.0,0.336,0.013,6.0,0.0,0.918,0.932,0.323,0.046,0.127,0.044,0.125
+Daley Blind,Netherlands,452.483,defensa,5.0,1.0,0.68,0.369,2.0,1.0,0.546,0.915,0.31,0.135,0.182,0.062,0.109
+Bukayo Saka,England,291.317,delantero,7.0,3.0,1.065,0.151,5.0,0.0,0.764,0.915,0.914,0.329,0.283,0.282,0.236
+Luke Shaw,England,457.167,defensa,3.0,0.0,0.086,0.043,8.0,1.0,0.871,0.914,0.043,0.017,0.18,0.009,0.171
+Giorgian Daniel De Arrascaeta Benedetti,Uruguay,118.1,mediocampista,3.0,2.0,0.903,0.423,3.0,0.0,0.463,0.886,0.48,0.688,0.675,0.366,0.353
+Yahia Attiyat allah,Morocco,312.933,defensa,2.0,0.0,0.225,0.19,4.0,1.0,0.674,0.864,0.035,0.065,0.249,0.01,0.194
+César Jasib Montes Castro,Mexico,291.233,defensa,1.0,0.0,0.207,0.0,2.0,1.0,0.862,0.862,0.207,0.064,0.266,0.064,0.266
+Youssef Msakni,Tunisia,176.067,delantero,9.0,0.0,0.699,0.072,4.0,0.0,0.788,0.861,0.626,0.357,0.44,0.32,0.403
+Neymar da Silva Santos Junior,Brazil,281.483,mediocampista,11.0,1.0,1.508,0.495,4.0,0.0,0.358,0.853,1.013,0.482,0.273,0.324,0.114
+Ruben Vargas,Switzerland,286.95,delantero,3.0,0.0,0.313,0.009,6.0,1.0,0.844,0.852,0.305,0.098,0.267,0.096,0.265
+Enzo Fernandez,Argentina,601.117,mediocampista,8.0,1.0,0.221,0.0,6.0,1.0,0.845,0.845,0.221,0.033,0.126,0.033,0.126
+Sergino Dest,United States,307.567,defensa,6.0,0.0,0.396,0.0,3.0,1.0,0.83,0.83,0.396,0.116,0.243,0.116,0.243
+Philip Foden,England,148.917,delantero,1.0,0.0,0.052,0.0,4.0,1.0,0.829,0.829,0.052,0.031,0.501,0.031,0.501
+Jakub Kamiński,Poland,253.633,mediocampista,4.0,0.0,0.516,0.374,2.0,0.0,0.446,0.82,0.141,0.183,0.291,0.05,0.158
+Daniel Olmo Carvajal,Spain,388.25,delantero,12.0,1.0,1.015,0.341,4.0,1.0,0.478,0.819,0.674,0.235,0.19,0.156,0.111
+Jean-Charles Castelletto,Cameroon,192.45,defensa,1.0,1.0,0.568,0.568,1.0,1.0,0.244,0.812,0.0,0.266,0.38,0.0,0.114
+Mislav Oršić,Croatia,187.317,delantero,9.0,1.0,0.443,0.027,5.0,2.0,0.758,0.785,0.416,0.213,0.377,0.2,0.364
+Julián Álvarez,Argentina,485.233,delantero,11.0,4.0,1.992,0.719,2.0,0.0,0.062,0.781,1.273,0.369,0.145,0.236,0.011
+Pervis Josué Estupiñán Tenorio,Ecuador,287.267,defensa,2.0,0.0,0.367,0.297,4.0,0.0,0.483,0.78,0.069,0.115,0.244,0.022,0.151
+Luis Gerardo Chávez Magallón,Mexico,291.5,mediocampista,10.0,1.0,0.171,0.078,4.0,0.0,0.697,0.775,0.093,0.053,0.239,0.029,0.215
+Silvan Widmer,Switzerland,281.85,defensa,1.0,0.0,0.09,0.0,2.0,1.0,0.762,0.762,0.09,0.029,0.243,0.029,0.243
+Gonçalo Matias Ramos,Portugal,171.883,delantero,7.0,3.0,1.348,0.441,2.0,1.0,0.313,0.754,0.907,0.706,0.395,0.475,0.164
+Wataru Endo,Japan,326.017,mediocampista,6.0,0.0,0.181,0.109,4.0,0.0,0.631,0.74,0.072,0.05,0.204,0.02,0.174
+Rodrigo Javier De Paul,Argentina,634.567,mediocampista,7.0,0.0,0.542,0.404,7.0,0.0,0.328,0.732,0.138,0.077,0.104,0.02,0.047
+Hassan Khalid Al Heidos,Qatar,209.083,mediocampista,1.0,0.0,0.046,0.046,2.0,0.0,0.683,0.729,0.0,0.02,0.314,0.0,0.294
+Davy Klaassen,Netherlands,201.367,mediocampista,2.0,1.0,0.394,0.348,3.0,2.0,0.375,0.723,0.047,0.176,0.323,0.021,0.168
+Alexis Mac Allister,Argentina,552.35,mediocampista,7.0,1.0,0.772,0.012,8.0,1.0,0.692,0.705,0.759,0.126,0.115,0.124,0.113
+Salem Mohammed Al Dawsari,Saudi Arabia,298.55,mediocampista,6.0,2.0,0.869,0.382,6.0,0.0,0.322,0.703,0.487,0.262,0.212,0.147,0.097
+Otávio Edmilson da Silva Monteiro,Portugal,197.367,mediocampista,3.0,0.0,0.136,0.021,4.0,0.0,0.674,0.696,0.115,0.062,0.317,0.052,0.308
+Jin-Su Kim,South Korea,340.05,defensa,3.0,0.0,0.28,0.192,5.0,1.0,0.497,0.689,0.088,0.074,0.182,0.023,0.132
+Nicolás Alejandro Tagliafico,Argentina,357.65,defensa,3.0,0.0,0.699,0.479,2.0,0.0,0.193,0.671,0.22,0.176,0.169,0.055,0.048
+Abdelhamid Sabiri,Morocco,155.867,mediocampista,3.0,0.0,0.157,0.01,3.0,1.0,0.661,0.671,0.148,0.091,0.387,0.085,0.382
+Aïssa Bilal Laïdouni,Tunisia,257.233,mediocampista,2.0,0.0,0.17,0.17,4.0,1.0,0.477,0.647,0.0,0.059,0.226,0.0,0.167
+Phil Foden,England,126.617,delantero,5.0,1.0,1.209,0.523,2.0,0.0,0.121,0.644,0.686,0.859,0.458,0.487,0.086
+Breel-Donald Embolo,Switzerland,330.15,delantero,6.0,2.0,1.978,0.546,2.0,0.0,0.094,0.64,1.431,0.539,0.175,0.39,0.026
+Gabriel Fernando de Jesus,Brazil,105.617,delantero,2.0,0.0,0.603,0.474,4.0,0.0,0.165,0.639,0.129,0.513,0.545,0.11,0.141
+Andrija Živković,Serbia,212.083,defensa,1.0,0.0,0.013,0.0,4.0,2.0,0.633,0.633,0.013,0.006,0.269,0.006,0.269
+Andrej Kramarić,Croatia,477.833,delantero,10.0,2.0,1.353,0.278,5.0,0.0,0.352,0.631,1.074,0.255,0.119,0.202,0.066
+Callum Wilson,England,64.817,delantero,0.0,0.0,0.0,0.0,3.0,1.0,0.628,0.628,0.0,0.0,0.872,0.0,0.872
+Dušan Tadić,Serbia,270.933,mediocampista,1.0,0.0,0.064,0.0,9.0,2.0,0.628,0.628,0.064,0.021,0.209,0.021,0.209
+Mohamed Salisu,Ghana,301.2,defensa,2.0,1.0,0.694,0.626,0.0,0.0,0.0,0.626,0.068,0.208,0.187,0.02,0.0
+Manuel Obafemi Akanji,Switzerland,386.583,defensa,4.0,1.0,0.844,0.525,1.0,0.0,0.097,0.622,0.319,0.196,0.145,0.074,0.023
+Yeltsin Ignacio Tejeda Valverde,Costa Rica,286.633,mediocampista,2.0,1.0,0.497,0.464,1.0,1.0,0.152,0.616,0.033,0.156,0.193,0.01,0.048
+Harry Wilson,Wales,166.95,mediocampista,2.0,0.0,0.028,0.019,3.0,0.0,0.592,0.611,0.009,0.015,0.329,0.005,0.319
+Kaoru Mitoma,Japan,186.117,defensa,1.0,0.0,0.034,0.0,3.0,1.0,0.609,0.609,0.034,0.017,0.295,0.017,0.295
+Youssouf Sabaly,Senegal,387.283,defensa,2.0,0.0,0.068,0.022,8.0,0.0,0.587,0.609,0.046,0.016,0.142,0.011,0.137
+Mehdi Taremi,Iran,305.1,delantero,5.0,1.0,1.062,0.0,7.0,1.0,0.604,0.604,1.062,0.313,0.178,0.313,0.178
+Raphaël Adelino José Guerreiro,Portugal,303.617,defensa,3.0,1.0,0.277,0.02,6.0,2.0,0.583,0.603,0.257,0.082,0.179,0.076,0.173
+Adrien Rabiot,France,529.25,mediocampista,9.0,1.0,0.847,0.157,2.0,1.0,0.441,0.599,0.689,0.144,0.102,0.117,0.075
+Karl Brillant Toko Ekambi,Cameroon,177.383,delantero,2.0,0.0,0.221,0.191,3.0,0.0,0.401,0.592,0.03,0.112,0.3,0.015,0.203
+Richie Laryea,Canada,163.45,defensa,2.0,0.0,0.086,0.0,4.0,0.0,0.592,0.592,0.086,0.047,0.326,0.047,0.326
+Ismail Jakobs,Senegal,296.483,defensa,1.0,0.0,0.011,0.011,5.0,1.0,0.578,0.59,0.0,0.003,0.179,0.0,0.176
+Jordi Alba Ramos,Spain,270.7,defensa,2.0,0.0,0.016,0.007,5.0,2.0,0.578,0.585,0.009,0.005,0.194,0.003,0.192
+Dušan Vlahović,Serbia,86.067,delantero,3.0,1.0,0.723,0.584,0.0,0.0,0.0,0.584,0.139,0.756,0.61,0.145,0.0
+Nahuel Molina Lucero,Argentina,648.7,defensa,2.0,1.0,0.452,0.0,3.0,1.0,0.584,0.584,0.452,0.063,0.081,0.063,0.081
+Abdessamad Ezzalzouli,Morocco,52.7,mediocampista,1.0,0.0,0.134,0.134,2.0,0.0,0.45,0.583,0.0,0.228,0.996,0.0,0.768
+Jude Bellingham,England,441.767,mediocampista,5.0,1.0,0.633,0.153,4.0,1.0,0.425,0.578,0.48,0.129,0.118,0.098,0.087
+Olivier Giroud,France,432.617,delantero,17.0,4.0,3.166,0.348,2.0,0.0,0.228,0.577,2.818,0.659,0.12,0.586,0.047
+Sofiane Boufal,Morocco,476.533,delantero,7.0,0.0,0.414,0.235,4.0,0.0,0.336,0.571,0.179,0.078,0.108,0.034,0.063
+Alistair Johnston,Canada,284.967,defensa,2.0,0.0,0.354,0.3,4.0,0.0,0.269,0.569,0.054,0.112,0.18,0.017,0.085
+Niclas Füllkrug,Germany,92.583,delantero,8.0,2.0,1.663,0.136,2.0,1.0,0.427,0.563,1.527,1.616,0.547,1.484,0.415
+Randal Kolo Muani,France,204.117,delantero,4.0,1.0,0.966,0.56,0.0,0.0,0.0,0.56,0.406,0.426,0.247,0.179,0.0
+Cody Mathès Gakpo,Netherlands,536.267,mediocampista,5.0,3.0,0.697,0.0,10.0,0.0,0.558,0.558,0.697,0.117,0.094,0.117,0.094
+Morteza Pouraliganji,Iran,305.1,defensa,2.0,0.0,0.171,0.03,2.0,0.0,0.518,0.548,0.14,0.05,0.162,0.041,0.153
+Mario Pašalić,Croatia,291.167,delantero,3.0,0.0,0.4,0.269,1.0,0.0,0.279,0.547,0.132,0.124,0.169,0.041,0.086
+Mathias Jensen,Denmark,92.117,mediocampista,2.0,0.0,0.151,0.0,4.0,0.0,0.545,0.545,0.151,0.147,0.533,0.147,0.533
+Cyle Larin,Canada,142.433,delantero,3.0,0.0,0.319,0.0,2.0,0.0,0.535,0.535,0.319,0.202,0.338,0.202,0.338
+Ritsu Doan,Japan,231.867,delantero,4.0,2.0,0.425,0.355,2.0,0.0,0.176,0.532,0.069,0.165,0.206,0.027,0.068
+Akram Hassan Afif,Qatar,287.4,delantero,2.0,0.0,0.047,0.02,5.0,0.0,0.511,0.53,0.028,0.015,0.166,0.009,0.16
+Tajon Buchanan,Canada,270.083,mediocampista,5.0,0.0,0.958,0.0,4.0,1.0,0.528,0.528,0.958,0.319,0.176,0.319,0.176
+Riley McGree,Australia,266.617,delantero,3.0,0.0,0.061,0.016,4.0,1.0,0.511,0.527,0.045,0.021,0.178,0.015,0.172
+Jordan Ayew,Ghana,146.55,delantero,1.0,0.0,0.076,0.0,3.0,1.0,0.516,0.516,0.076,0.047,0.317,0.047,0.317
+Marcos Javier Acuña,Argentina,359.067,defensa,2.0,0.0,0.092,0.021,5.0,0.0,0.49,0.511,0.071,0.023,0.128,0.018,0.123
+Bernardo Mota Veiga de Carvalho e Silva,Portugal,382.1,mediocampista,1.0,0.0,0.118,0.0,5.0,0.0,0.51,0.51,0.118,0.028,0.12,0.028,0.12
+David Junior Hoilett,Canada,167.4,mediocampista,4.0,0.0,0.067,0.044,4.0,0.0,0.457,0.501,0.023,0.036,0.269,0.013,0.246
+Thomas Müller,Germany,201.717,delantero,3.0,0.0,0.343,0.0,6.0,0.0,0.497,0.497,0.343,0.153,0.222,0.153,0.222
+Jordan Brian Henderson,England,280.233,mediocampista,2.0,1.0,0.345,0.024,4.0,0.0,0.457,0.481,0.32,0.111,0.155,0.103,0.147
+Moisés Isaac Caicedo Corozo,Ecuador,282.567,mediocampista,3.0,1.0,0.481,0.481,0.0,0.0,0.0,0.481,0.0,0.153,0.153,0.0,0.0
+Carlos Soler Barragán,Spain,102.05,mediocampista,4.0,1.0,0.588,0.306,2.0,0.0,0.175,0.481,0.283,0.519,0.424,0.249,0.155
+Sultan Abdullah Salim Al Ghannam,Saudi Arabia,146.2,defensa,2.0,0.0,0.407,0.34,1.0,0.0,0.139,0.479,0.067,0.25,0.295,0.041,0.086
+David Raum,Germany,250.3,defensa,0.0,0.0,0.0,0.0,8.0,1.0,0.478,0.478,0.0,0.0,0.172,0.0,0.172
+Thiago Emiliano da Silva,Brazil,409.067,defensa,2.0,0.0,0.342,0.0,4.0,1.0,0.474,0.474,0.342,0.075,0.104,0.075,0.104
+André Ayew Pelé,Ghana,199.15,mediocampista,1.0,1.0,0.47,0.47,0.0,0.0,0.0,0.47,0.0,0.212,0.212,0.0,0.0
+José Diogo Dalot Teixeira,Portugal,269.783,defensa,1.0,0.0,0.041,0.0,4.0,1.0,0.466,0.466,0.041,0.014,0.155,0.014,0.155
+Mathías Olivera Miramontes,Uruguay,263.633,defensa,2.0,0.0,0.09,0.0,6.0,0.0,0.465,0.465,0.09,0.031,0.159,0.031,0.159
+Borna Sosa,Croatia,440.467,defensa,2.0,0.0,0.031,0.021,2.0,0.0,0.441,0.461,0.01,0.006,0.094,0.002,0.09
+John Stones,England,464.883,defensa,4.0,0.0,0.642,0.36,1.0,0.0,0.096,0.456,0.282,0.124,0.088,0.055,0.019
+Rodrigo Bentancur Colmán,Uruguay,231.667,mediocampista,3.0,0.0,0.53,0.38,2.0,0.0,0.072,0.452,0.15,0.206,0.176,0.058,0.028
+Frederico Rodrigues Santos,Brazil,151.467,mediocampista,3.0,0.0,0.4,0.165,4.0,0.0,0.282,0.447,0.234,0.238,0.266,0.139,0.168
+João Félix Sequeira,Portugal,340.233,delantero,11.0,1.0,0.853,0.021,3.0,2.0,0.424,0.444,0.833,0.226,0.118,0.22,0.112
+Mikkel Damsgaard,Denmark,162.567,delantero,0.0,0.0,0.0,0.0,3.0,0.0,0.441,0.441,0.0,0.0,0.244,0.0,0.244
+César Azpilicueta Tanco,Spain,143.067,defensa,0.0,0.0,0.0,0.0,4.0,1.0,0.439,0.439,0.0,0.0,0.276,0.0,0.276
+Federico Santiago Valverde Dipetta,Uruguay,298.083,mediocampista,7.0,0.0,0.244,0.043,4.0,0.0,0.388,0.432,0.201,0.074,0.13,0.061,0.117
+Hattan Babhir,Saudi Arabia,12.65,delantero,0.0,0.0,0.0,0.0,1.0,1.0,0.428,0.428,0.0,0.0,3.042,0.0,3.042
+Rodrygo Silva de Goes,Brazil,157.25,mediocampista,6.0,0.0,0.485,0.034,5.0,1.0,0.388,0.423,0.451,0.278,0.242,0.258,0.222
+Pedro González López,Spain,372.4,mediocampista,0.0,0.0,0.0,0.0,5.0,0.0,0.419,0.419,0.0,0.0,0.101,0.0,0.101
+Osman Bukari,Ghana,79.617,mediocampista,3.0,1.0,0.38,0.348,1.0,0.0,0.067,0.415,0.032,0.429,0.469,0.036,0.076
+Pape Gueye,Senegal,173.067,mediocampista,4.0,0.0,0.115,0.08,2.0,0.0,0.334,0.414,0.035,0.06,0.215,0.018,0.174
+Azzedine Ounahi,Morocco,627.917,mediocampista,6.0,0.0,0.198,0.055,6.0,0.0,0.348,0.403,0.142,0.028,0.058,0.02,0.05
+Ramin Rezaeian,Iran,202.017,defensa,2.0,1.0,0.383,0.0,3.0,0.0,0.4,0.4,0.383,0.171,0.178,0.171,0.178
+Sardar Azmoun,Iran,189.683,delantero,5.0,0.0,0.743,0.304,1.0,0.0,0.095,0.399,0.438,0.352,0.189,0.208,0.045
+Juan Pablo Vargas Campos,Costa Rica,100.033,defensa,1.0,0.0,0.392,0.392,0.0,0.0,0.0,0.392,0.0,0.352,0.352,0.0,0.0
+Josip Juranović,Croatia,624.133,defensa,1.0,0.0,0.017,0.017,7.0,1.0,0.373,0.39,0.0,0.002,0.056,0.0,0.054
+Kasper Dolberg,Denmark,126.5,delantero,4.0,0.0,0.868,0.15,1.0,0.0,0.237,0.387,0.718,0.618,0.275,0.511,0.169
+Abdelkarim Hassan Al Haj Fadlalla,Qatar,287.4,defensa,6.0,0.0,0.573,0.319,1.0,0.0,0.064,0.383,0.254,0.18,0.12,0.08,0.02
+Achraf Hakimi Mouh,Morocco,660.8,defensa,4.0,0.0,0.123,0.026,7.0,1.0,0.357,0.383,0.097,0.017,0.052,0.013,0.049
+Taha Yassine Khenissi,Tunisia,41.15,delantero,1.0,0.0,0.022,0.022,1.0,0.0,0.357,0.379,0.0,0.049,0.83,0.0,0.781
+Cristiano Ronaldo dos Santos Aveiro,Portugal,302.8,delantero,10.0,0.0,1.17,0.23,4.0,0.0,0.148,0.378,0.941,0.348,0.112,0.28,0.044
+Moon-Hwan Kim,South Korea,389.65,defensa,0.0,0.0,0.0,0.0,2.0,0.0,0.378,0.378,0.0,0.0,0.087,0.0,0.087
+Tyler Adams,United States,391.2,mediocampista,1.0,0.0,0.02,0.02,2.0,0.0,0.356,0.376,0.0,0.005,0.087,0.0,0.082
+Kang-In Lee,South Korea,170.05,mediocampista,5.0,0.0,0.119,0.067,4.0,1.0,0.307,0.373,0.052,0.063,0.198,0.028,0.162
+Anass Zaroury,Morocco,32.867,delantero,0.0,0.0,0.0,0.0,1.0,0.0,0.373,0.373,0.0,0.0,1.02,0.0,1.02
+Teun Koopmeiners,Netherlands,242.017,mediocampista,2.0,0.0,0.085,0.0,2.0,1.0,0.372,0.372,0.085,0.032,0.138,0.032,0.138
+Andreas Evald Cornelius,Denmark,104.833,delantero,5.0,0.0,0.68,0.286,3.0,0.0,0.085,0.371,0.394,0.584,0.319,0.339,0.073
+Edinson Roberto Cavani Gómez,Uruguay,142.117,delantero,3.0,0.0,0.313,0.0,4.0,0.0,0.366,0.366,0.313,0.199,0.232,0.199,0.232
+Krépin Diatta,Senegal,181.917,delantero,3.0,0.0,0.141,0.033,3.0,0.0,0.332,0.365,0.108,0.07,0.181,0.053,0.164
+Mehdi Torabi,Iran,95.867,mediocampista,2.0,0.0,0.063,0.0,2.0,0.0,0.365,0.365,0.063,0.059,0.343,0.059,0.343
+Boulaye Dia,Senegal,330.05,delantero,8.0,1.0,1.036,0.256,1.0,0.0,0.105,0.361,0.78,0.282,0.098,0.213,0.029
+Keysher Fuller Spence,Costa Rica,267.917,defensa,3.0,1.0,0.396,0.215,1.0,0.0,0.14,0.355,0.182,0.133,0.119,0.061,0.047
+Hiroki Sakai,Japan,120.983,defensa,1.0,0.0,0.302,0.302,1.0,0.0,0.05,0.353,0.0,0.225,0.262,0.0,0.037
+Issam Jebali,Tunisia,196.35,delantero,3.0,0.0,0.609,0.043,2.0,0.0,0.309,0.352,0.566,0.279,0.161,0.259,0.142
+Mohammed Al Burayk,Saudi Arabia,69.6,defensa,2.0,0.0,0.165,0.152,1.0,0.0,0.199,0.35,0.013,0.213,0.453,0.017,0.257
+Carlos Henrique Casimiro,Brazil,409.067,mediocampista,9.0,1.0,0.33,0.112,4.0,0.0,0.237,0.349,0.218,0.073,0.077,0.048,0.052
+Pablo Sarabia García,Spain,5.15,delantero,1.0,0.0,0.13,0.0,2.0,0.0,0.348,0.348,0.13,2.277,6.077,2.277,6.077
+Tim Ream,United States,391.2,defensa,1.0,0.0,0.341,0.341,0.0,0.0,0.0,0.341,0.0,0.078,0.078,0.0,0.0
+Ali Gholizadeh,Iran,210.733,mediocampista,1.0,0.0,0.014,0.014,2.0,1.0,0.326,0.34,0.0,0.006,0.145,0.0,0.139
+Kalidou Koulibaly,Senegal,387.283,defensa,1.0,1.0,0.288,0.288,1.0,0.0,0.052,0.34,0.0,0.067,0.079,0.0,0.012
+Jules Koundé,France,597.2,defensa,4.0,0.0,0.126,0.0,2.0,0.0,0.337,0.337,0.126,0.019,0.051,0.019,0.051
+Antonee Robinson,United States,386.267,defensa,0.0,0.0,0.0,0.0,3.0,0.0,0.336,0.336,0.0,0.0,0.078,0.0,0.078
+Ferrán Torres García,Spain,225.8,delantero,3.0,1.0,0.484,0.23,1.0,0.0,0.106,0.336,0.254,0.193,0.134,0.101,0.042
+Aleksandar Mitrović,Serbia,279.2,delantero,10.0,2.0,1.397,0.297,1.0,0.0,0.037,0.334,1.1,0.45,0.108,0.355,0.012
+Achraf Dari,Morocco,200.45,defensa,1.0,1.0,0.333,0.333,0.0,0.0,0.0,0.333,0.0,0.15,0.15,0.0,0.0
+Daichi Kamada,Japan,337.217,delantero,6.0,0.0,0.561,0.265,1.0,0.0,0.067,0.332,0.296,0.15,0.089,0.079,0.018
+Steven Berghuis,Netherlands,212.133,mediocampista,5.0,0.0,0.135,0.031,3.0,1.0,0.301,0.332,0.104,0.057,0.141,0.044,0.128
+Gareth Frank Bale,Wales,247.717,delantero,1.0,0.0,0.029,0.0,2.0,0.0,0.331,0.331,0.029,0.01,0.12,0.01,0.12
+Connor Roberts,Wales,215.533,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.329,0.329,0.0,0.0,0.137,0.0,0.137
+Idrissa Gana Gueye,Senegal,293.083,mediocampista,4.0,0.0,0.476,0.0,1.0,0.0,0.324,0.324,0.476,0.146,0.099,0.146,0.099
+Dejan Lovren,Croatia,624.133,defensa,4.0,0.0,0.474,0.238,1.0,1.0,0.079,0.317,0.235,0.068,0.046,0.034,0.011
+Gonzalo Jordy Plata Jiménez,Ecuador,281.4,mediocampista,2.0,0.0,0.133,0.039,2.0,0.0,0.276,0.315,0.095,0.043,0.101,0.03,0.088
+Abderrazak Hamdallah,Morocco,87.4,delantero,2.0,0.0,0.498,0.314,0.0,0.0,0.0,0.314,0.184,0.513,0.324,0.189,0.0
+Weston McKennie,United States,273.55,mediocampista,5.0,0.0,0.624,0.043,3.0,0.0,0.268,0.31,0.581,0.205,0.102,0.191,0.088
+Ricardo Iván Rodríguez Araya,Switzerland,380.233,defensa,0.0,0.0,0.0,0.0,2.0,0.0,0.31,0.31,0.0,0.0,0.073,0.0,0.073
+Nicolás Hernán Otamendi,Argentina,733.9,defensa,1.0,0.0,0.05,0.0,2.0,1.0,0.301,0.301,0.05,0.006,0.037,0.006,0.037
+Djibril Sow,Switzerland,267.433,mediocampista,2.0,0.0,0.211,0.186,3.0,1.0,0.114,0.3,0.025,0.071,0.101,0.009,0.038
+Denzel Dumfries,Netherlands,509.517,defensa,2.0,1.0,0.444,0.0,2.0,2.0,0.299,0.299,0.444,0.078,0.053,0.078,0.053
+Marcus Rashford,England,170.417,delantero,11.0,3.0,1.669,0.298,0.0,0.0,0.0,0.298,1.371,0.882,0.157,0.724,0.0
+Mario Götze,Germany,54.1,mediocampista,1.0,0.0,0.091,0.091,2.0,0.0,0.196,0.287,0.0,0.151,0.477,0.0,0.326
+Kai Havertz,Germany,112.417,delantero,5.0,2.0,1.129,0.077,2.0,0.0,0.208,0.285,1.052,0.904,0.228,0.842,0.166
+Luis Alberto Suárez Díaz,Uruguay,155.967,delantero,2.0,0.0,0.396,0.0,1.0,1.0,0.282,0.282,0.396,0.229,0.163,0.229,0.163
+Chang-Hoon Kwon,South Korea,56.317,delantero,0.0,0.0,0.0,0.0,1.0,0.0,0.28,0.28,0.0,0.0,0.447,0.0,0.447
+Jean-Eric Maxim Choupo-Moting,Cameroon,269.983,delantero,3.0,1.0,0.424,0.21,2.0,0.0,0.066,0.276,0.215,0.141,0.092,0.072,0.022
+Marcus Thuram,France,181.583,delantero,1.0,0.0,0.126,0.0,4.0,2.0,0.274,0.274,0.126,0.063,0.136,0.063,0.136
+Jonathan David,Canada,201.617,delantero,8.0,0.0,1.039,0.273,0.0,0.0,0.0,0.273,0.765,0.464,0.122,0.342,0.0
+Gabriel Teodoro Martinelli Silva,Brazil,132.533,delantero,4.0,0.0,0.517,0.054,3.0,0.0,0.217,0.271,0.463,0.351,0.184,0.315,0.147
+Mathew Leckie,Australia,340.883,mediocampista,1.0,1.0,0.202,0.0,2.0,1.0,0.27,0.27,0.202,0.053,0.071,0.053,0.071
+Kieran Trippier,England,226.817,defensa,1.0,0.0,0.024,0.024,3.0,0.0,0.243,0.267,0.0,0.009,0.106,0.0,0.097
+Remo Freuler,Switzerland,346.05,mediocampista,3.0,1.0,0.558,0.266,0.0,0.0,0.0,0.266,0.291,0.145,0.069,0.076,0.0
+Ibrahima Konaté,France,330.817,defensa,2.0,0.0,0.334,0.0,2.0,0.0,0.264,0.264,0.334,0.091,0.072,0.091,0.072
+Angelo Smit Preciado Quiñónez,Ecuador,274.667,defensa,4.0,0.0,0.093,0.024,3.0,1.0,0.24,0.264,0.068,0.03,0.086,0.022,0.078
+Giovanni Reyna,United States,63.383,delantero,2.0,0.0,0.076,0.0,3.0,0.0,0.261,0.261,0.076,0.108,0.37,0.108,0.37
+Daizen Maeda,Japan,181.167,delantero,2.0,1.0,0.384,0.26,0.0,0.0,0.0,0.26,0.123,0.191,0.129,0.061,0.0
+Vincent Paté Aboubakar,Cameroon,164.233,delantero,6.0,2.0,0.529,0.0,2.0,1.0,0.254,0.254,0.529,0.29,0.139,0.29,0.139
+Harry Maguire,England,451.967,defensa,6.0,0.0,0.794,0.143,1.0,1.0,0.11,0.254,0.651,0.158,0.051,0.13,0.022
+Kamil Grosicki,Poland,13.033,delantero,0.0,0.0,0.0,0.0,1.0,0.0,0.252,0.252,0.0,0.0,1.741,0.0,1.741
+Youssouf Fofana,France,256.783,mediocampista,4.0,0.0,0.194,0.056,1.0,0.0,0.192,0.248,0.138,0.068,0.087,0.048,0.067
+Álvaro Borja Morata Martín,Spain,200.833,delantero,8.0,3.0,1.066,0.21,1.0,1.0,0.037,0.247,0.856,0.478,0.111,0.384,0.017
+Bryan Mbeumo,Cameroon,224.233,delantero,2.0,0.0,0.117,0.0,5.0,0.0,0.246,0.246,0.117,0.047,0.099,0.047,0.099
+Gonzalo Ariel Montiel,Argentina,118.083,defensa,1.0,0.0,0.017,0.017,3.0,0.0,0.228,0.245,0.0,0.013,0.187,0.0,0.174
+Hidemasa Morita,Japan,345.033,mediocampista,3.0,0.0,0.083,0.056,3.0,0.0,0.187,0.243,0.027,0.022,0.063,0.007,0.049
+Yunus Dimoara Musah,United States,364.867,mediocampista,4.0,0.0,0.219,0.064,3.0,0.0,0.178,0.242,0.155,0.054,0.06,0.038,0.044
+Pierre Kunde Malong,Cameroon,134.433,mediocampista,5.0,0.0,0.298,0.142,1.0,0.0,0.1,0.241,0.156,0.2,0.162,0.105,0.067
+Andreas Christensen,Denmark,290.8,defensa,2.0,1.0,0.53,0.241,0.0,0.0,0.0,0.241,0.289,0.164,0.074,0.09,0.0
+Edimilson Fernandes,Switzerland,164.633,defensa,1.0,0.0,0.02,0.0,3.0,0.0,0.241,0.241,0.02,0.011,0.132,0.011,0.132
+Thomas Meunier,Belgium,217.367,defensa,3.0,0.0,0.126,0.116,2.0,0.0,0.118,0.234,0.01,0.052,0.097,0.004,0.049
+Nikola Vlašić,Croatia,188.967,delantero,5.0,0.0,0.694,0.232,0.0,0.0,0.0,0.232,0.462,0.331,0.111,0.22,0.0
+Junya Ito,Japan,346.333,defensa,2.0,0.0,0.324,0.0,4.0,1.0,0.231,0.231,0.324,0.084,0.06,0.084,0.06
+Jack Grealish,England,111.5,delantero,1.0,1.0,0.376,0.0,2.0,0.0,0.231,0.231,0.376,0.303,0.187,0.303,0.187
+Ernesto Alexis Vega Rojas,Mexico,194.167,delantero,9.0,0.0,0.492,0.14,1.0,0.0,0.089,0.228,0.353,0.228,0.106,0.164,0.041
+Dries Mertens,Belgium,80.583,mediocampista,3.0,0.0,0.347,0.0,3.0,0.0,0.225,0.225,0.347,0.388,0.251,0.388,0.251
+Bruno Petković,Croatia,214.75,delantero,1.0,1.0,0.087,0.0,4.0,0.0,0.224,0.224,0.087,0.036,0.094,0.036,0.094
+Rodrigo Hernández Cascante,Spain,413.95,defensa,1.0,0.0,0.023,0.0,4.0,0.0,0.222,0.222,0.023,0.005,0.048,0.005,0.048
+İlkay Gündoğan,Germany,190.05,mediocampista,5.0,0.0,0.432,0.113,1.0,0.0,0.107,0.221,0.319,0.205,0.104,0.151,0.051
+Thiago Ezequiel Almada,Argentina,13.233,delantero,0.0,0.0,0.0,0.0,1.0,0.0,0.22,0.22,0.0,0.0,1.495,0.0,1.495
+Fran Karačić,Australia,100.367,defensa,3.0,0.0,0.063,0.063,1.0,0.0,0.153,0.215,0.0,0.056,0.193,0.0,0.137
+Andreas Skov Olsen,Denmark,133.4,delantero,4.0,0.0,0.38,0.0,1.0,0.0,0.214,0.214,0.38,0.256,0.144,0.256,0.144
+Martin Braithwaite Christensen,Denmark,110.367,delantero,1.0,0.0,0.237,0.0,2.0,0.0,0.21,0.21,0.237,0.194,0.171,0.194,0.171
+Dylan Daniel Mahmoud Bronn,Tunisia,170.317,defensa,1.0,0.0,0.208,0.208,0.0,0.0,0.0,0.208,0.0,0.11,0.11,0.0,0.0
+Iliman Ndiaye,Senegal,141.15,delantero,2.0,0.0,0.114,0.114,1.0,1.0,0.092,0.206,0.0,0.073,0.131,0.0,0.058
+Ehsan Hajsafi,Iran,249.933,mediocampista,1.0,0.0,0.118,0.0,2.0,0.0,0.205,0.205,0.118,0.042,0.074,0.042,0.074
+Haji Wright,United States,161.883,delantero,7.0,1.0,0.829,0.169,1.0,0.0,0.035,0.204,0.66,0.461,0.114,0.367,0.019
+Jeremy Leonel Sarmiento Morante,Ecuador,102.9,mediocampista,1.0,0.0,0.087,0.0,2.0,0.0,0.203,0.203,0.087,0.076,0.178,0.076,0.178
+Antoine Semenyo,Ghana,36.817,delantero,1.0,0.0,0.198,0.198,0.0,0.0,0.0,0.198,0.0,0.483,0.483,0.0,0.0
+Nemanja Radonjić,Serbia,81.567,defensa,2.0,0.0,0.057,0.043,2.0,0.0,0.149,0.193,0.014,0.063,0.213,0.016,0.165
+Ellyes Joris Skhiri,Tunisia,296.567,mediocampista,2.0,0.0,0.149,0.149,2.0,0.0,0.044,0.193,0.0,0.045,0.058,0.0,0.013
+Toby Alderweireld,Belgium,284.267,defensa,0.0,0.0,0.0,0.0,1.0,1.0,0.188,0.188,0.0,0.0,0.059,0.0,0.059
+Takehiro Tomiyasu,Japan,202.35,defensa,0.0,0.0,0.0,0.0,3.0,0.0,0.187,0.187,0.0,0.0,0.083,0.0,0.083
+Matty Cash,Poland,389.75,defensa,1.0,0.0,0.009,0.0,2.0,0.0,0.185,0.185,0.009,0.002,0.043,0.002,0.043
+Granit Xhaka,Switzerland,386.583,mediocampista,6.0,0.0,0.264,0.133,2.0,0.0,0.049,0.182,0.131,0.061,0.042,0.031,0.011
+Vincent Janssen,Netherlands,91.683,delantero,2.0,0.0,0.236,0.142,1.0,0.0,0.039,0.18,0.094,0.232,0.177,0.093,0.038
+Michael Steveen Estrada Martínez,Ecuador,225.817,delantero,3.0,0.0,0.631,0.139,1.0,0.0,0.041,0.18,0.492,0.251,0.072,0.196,0.016
+Saeid Ezatolahi Afagh,Iran,240.15,mediocampista,3.0,0.0,0.083,0.0,2.0,0.0,0.178,0.178,0.083,0.031,0.067,0.031,0.067
+Chris Mepham,Wales,296.717,defensa,0.0,0.0,0.0,0.0,2.0,0.0,0.178,0.178,0.0,0.0,0.054,0.0,0.054
+Nemanja Maksimović,Serbia,143.767,mediocampista,0.0,0.0,0.0,0.0,2.0,0.0,0.175,0.175,0.0,0.0,0.11,0.0,0.11
+Mohammed Kanoo,Saudi Arabia,298.35,mediocampista,6.0,0.0,0.483,0.175,0.0,0.0,0.0,0.175,0.308,0.146,0.053,0.093,0.0
+Filip Kostić,Serbia,191.183,defensa,1.0,0.0,0.035,0.035,1.0,0.0,0.139,0.173,0.0,0.016,0.082,0.0,0.065
+Edson Omar Álvarez Velázquez,Mexico,183.233,mediocampista,1.0,0.0,0.003,0.003,1.0,0.0,0.171,0.173,0.0,0.001,0.085,0.0,0.084
+Henry Josué Martín Mex,Mexico,146.767,delantero,4.0,1.0,1.165,0.0,4.0,0.0,0.172,0.172,1.165,0.714,0.106,0.714,0.106
+Orbelín Pineda Alvarado,Mexico,76.383,mediocampista,4.0,0.0,0.497,0.14,1.0,0.0,0.032,0.172,0.356,0.585,0.203,0.42,0.038
+Lautaro Javier Martínez,Argentina,241.083,delantero,14.0,0.0,2.193,0.168,0.0,0.0,0.0,0.168,2.025,0.819,0.063,0.756,0.0
+Wajdi Kechrida,Tunisia,136.567,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.168,0.168,0.0,0.0,0.11,0.0,0.11
+Zakaria Aboukhlal,Morocco,100.667,delantero,3.0,1.0,0.359,0.167,0.0,0.0,0.0,0.167,0.192,0.321,0.149,0.171,0.0
+Youssef En-Nesyri,Morocco,553.817,delantero,11.0,2.0,1.793,0.154,1.0,0.0,0.013,0.167,1.639,0.291,0.027,0.266,0.002
+Rúben Diogo Da Silva Neves,Portugal,274.217,mediocampista,2.0,0.0,0.061,0.061,3.0,0.0,0.105,0.166,0.0,0.02,0.055,0.0,0.035
+Gideon Mensah,Ghana,87.517,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.166,0.166,0.0,0.0,0.171,0.0,0.171
+Anis Ben Slimane,Tunisia,149.65,mediocampista,1.0,0.0,0.124,0.0,2.0,0.0,0.165,0.165,0.124,0.075,0.1,0.075,0.1
+Brenden Aaronson,United States,137.45,mediocampista,1.0,0.0,0.091,0.0,3.0,0.0,0.163,0.163,0.091,0.059,0.107,0.059,0.107
+Mitchell Thomas Duke,Australia,272.267,delantero,7.0,1.0,0.547,0.148,1.0,0.0,0.012,0.16,0.399,0.181,0.053,0.132,0.004
+Sergio Busquets i Burgos,Spain,379.283,mediocampista,2.0,0.0,0.152,0.019,3.0,0.0,0.139,0.158,0.132,0.036,0.038,0.031,0.033
+Stephen Antunes Eustáquio,Canada,125.2,mediocampista,3.0,0.0,0.119,0.027,2.0,0.0,0.131,0.158,0.091,0.085,0.114,0.066,0.094
+Paulo Bruno Exequiel Dybala,Argentina,24.6,delantero,0.0,0.0,0.0,0.0,1.0,0.0,0.156,0.156,0.0,0.0,0.572,0.0,0.572
+Antony Matheus dos Santos,Brazil,135.9,delantero,6.0,0.0,0.209,0.0,3.0,0.0,0.155,0.155,0.209,0.138,0.102,0.138,0.102
+Guillermo Varela Olivera,Uruguay,210.717,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.154,0.154,0.0,0.0,0.066,0.0,0.066
+Facundo Pellistri Rebollo,Uruguay,191.233,mediocampista,1.0,0.0,0.092,0.0,3.0,0.0,0.154,0.154,0.092,0.043,0.072,0.043,0.072
+Darwin Gabriel Núñez Ribeiro,Uruguay,249.217,delantero,3.0,0.0,0.2,0.0,1.0,0.0,0.152,0.152,0.2,0.072,0.055,0.072,0.055
+Abdulelah Saad Hameed Al-Malki,Saudi Arabia,188.767,mediocampista,2.0,0.0,0.146,0.146,0.0,0.0,0.0,0.146,0.0,0.07,0.07,0.0,0.0
+Noussair Mazraoui,Morocco,376.333,defensa,4.0,0.0,0.168,0.139,1.0,0.0,0.006,0.145,0.029,0.04,0.035,0.007,0.001
+Abdul Rahman Baba,Ghana,213.683,defensa,0.0,0.0,0.0,0.0,2.0,0.0,0.143,0.143,0.0,0.0,0.06,0.0,0.06
+Chul Hong,South Korea,48.967,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.142,0.142,0.0,0.0,0.261,0.0,0.261
+Eduardo Camavinga,France,156.35,defensa,0.0,0.0,0.0,0.0,2.0,0.0,0.14,0.14,0.0,0.0,0.081,0.0,0.081
+Sang-Ho Na,South Korea,129.967,delantero,1.0,0.0,0.067,0.0,3.0,0.0,0.139,0.139,0.067,0.047,0.096,0.047,0.096
+Vitor Machado Ferreira,Portugal,131.833,mediocampista,2.0,0.0,0.032,0.032,1.0,0.0,0.105,0.136,0.0,0.022,0.093,0.0,0.072
+Jhegson Sebastián Méndez Carabalí,Ecuador,191.45,mediocampista,0.0,0.0,0.0,0.0,2.0,0.0,0.136,0.136,0.0,0.0,0.064,0.0,0.064
+Marcelo Brozović,Croatia,569.867,mediocampista,4.0,0.0,0.376,0.0,5.0,0.0,0.135,0.135,0.376,0.059,0.021,0.059,0.021
+Virgil van Dijk,Netherlands,509.517,defensa,3.0,0.0,0.201,0.0,2.0,0.0,0.134,0.134,0.201,0.035,0.024,0.035,0.024
+Mohammed Kudus,Ghana,254.933,mediocampista,8.0,2.0,0.547,0.131,0.0,0.0,0.0,0.131,0.416,0.193,0.046,0.147,0.0
+Pape Matar Sarr,Senegal,68.267,mediocampista,4.0,0.0,0.082,0.056,1.0,0.0,0.075,0.131,0.025,0.108,0.173,0.033,0.098
+Sami Khalil Al Naji,Saudi Arabia,45.0,mediocampista,0.0,0.0,0.0,0.0,1.0,0.0,0.131,0.131,0.0,0.0,0.261,0.0,0.261
+Éverton Augusto de Barros Ribeiro,Brazil,45.683,mediocampista,0.0,0.0,0.0,0.0,2.0,0.0,0.13,0.13,0.0,0.0,0.257,0.0,0.257
+Ethan Ampadu,Wales,265.283,mediocampista,1.0,0.0,0.017,0.017,2.0,0.0,0.114,0.13,0.0,0.006,0.044,0.0,0.039
+Kalvin Phillips,England,49.833,mediocampista,0.0,0.0,0.0,0.0,1.0,1.0,0.127,0.127,0.0,0.0,0.23,0.0,0.23
+Ali Abdi,Tunisia,213.633,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.127,0.127,0.0,0.0,0.053,0.0,0.053
+Pablo Martín Páez Gavira,Spain,293.45,mediocampista,1.0,1.0,0.037,0.0,2.0,0.0,0.124,0.124,0.037,0.011,0.038,0.011,0.038
+Yuto Nagatomo,Japan,209.833,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.123,0.123,0.0,0.0,0.053,0.0,0.053
+Sam Adekugbe,Canada,105.6,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.121,0.121,0.0,0.0,0.103,0.0,0.103
+Ahmad Nourollahi,Iran,224.3,mediocampista,5.0,0.0,0.121,0.121,0.0,0.0,0.0,0.121,0.0,0.048,0.048,0.0,0.0
+Mason Mount,England,205.0,mediocampista,4.0,0.0,0.274,0.1,1.0,0.0,0.019,0.12,0.173,0.12,0.053,0.076,0.008
+Rafael Alexandre Conceição Leão,Portugal,124.017,delantero,5.0,2.0,0.187,0.0,1.0,0.0,0.119,0.119,0.187,0.136,0.086,0.136,0.086
+João Pedro Cavaco Cancelo,Portugal,343.833,defensa,2.0,0.0,0.107,0.0,1.0,0.0,0.118,0.118,0.107,0.028,0.031,0.028,0.031
+Ngoran Suiru Fai Collins,Cameroon,291.2,defensa,1.0,0.0,0.018,0.0,2.0,0.0,0.117,0.117,0.018,0.005,0.036,0.005,0.036
+Sergej Milinković-Savić,Serbia,242.533,mediocampista,3.0,1.0,0.178,0.114,0.0,0.0,0.0,0.114,0.064,0.066,0.042,0.024,0.0
+Nawaf Shaker Al Abid,Saudi Arabia,89.767,mediocampista,2.0,0.0,0.066,0.066,1.0,0.0,0.044,0.11,0.0,0.067,0.111,0.0,0.044
+João Maria Lobo Alves Palhinha Gonçalves,Portugal,63.25,mediocampista,1.0,0.0,0.009,0.009,2.0,0.0,0.1,0.109,0.0,0.013,0.156,0.0,0.143
+José María Giménez de Vargas,Uruguay,298.083,defensa,3.0,0.0,0.24,0.0,1.0,0.0,0.109,0.109,0.24,0.072,0.033,0.072,0.033
+Nico Schlotterbeck,Germany,107.683,defensa,0.0,0.0,0.0,0.0,2.0,0.0,0.109,0.109,0.0,0.0,0.091,0.0,0.091
+Ricardo Jorge Luz Horta,Portugal,137.9,delantero,3.0,1.0,0.463,0.06,1.0,0.0,0.046,0.106,0.403,0.302,0.069,0.263,0.03
+Kieffer Roberto Francisco Moore,Wales,251.183,delantero,6.0,0.0,1.085,0.0,4.0,0.0,0.105,0.105,1.085,0.389,0.038,0.389,0.038
+Youri Tielemans,Belgium,102.933,mediocampista,0.0,0.0,0.0,0.0,1.0,0.0,0.105,0.105,0.0,0.0,0.092,0.0,0.092
+Assim Omer Al Haj Madibo,Qatar,159.85,mediocampista,0.0,0.0,0.0,0.0,1.0,0.0,0.103,0.103,0.0,0.0,0.058,0.0,0.058
+Przemysław Frankowski,Poland,254.533,mediocampista,1.0,0.0,0.037,0.0,1.0,0.0,0.1,0.1,0.037,0.013,0.035,0.013,0.035
+Firas Tariq Nasser Al Albirakan,Saudi Arabia,282.55,delantero,2.0,0.0,0.117,0.0,1.0,1.0,0.099,0.099,0.117,0.037,0.032,0.037,0.032
+Hee-Chan Hwang,South Korea,125.567,mediocampista,6.0,1.0,0.751,0.068,1.0,0.0,0.031,0.099,0.683,0.538,0.071,0.489,0.022
+Jawad El Yamiq,Morocco,299.483,defensa,1.0,0.0,0.099,0.099,0.0,0.0,0.0,0.099,0.0,0.03,0.03,0.0,0.0
+Leander Dendoncker,Belgium,166.667,defensa,1.0,0.0,0.059,0.0,1.0,0.0,0.099,0.099,0.059,0.032,0.053,0.032,0.053
+Miki Yamane,Japan,61.567,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.099,0.099,0.0,0.0,0.144,0.0,0.144
+Fabian Rieder,Switzerland,73.967,delantero,0.0,0.0,0.0,0.0,1.0,0.0,0.098,0.098,0.0,0.0,0.119,0.0,0.119
+Nicolas Moumi Ngamaleu,Cameroon,100.45,mediocampista,0.0,0.0,0.0,0.0,1.0,0.0,0.097,0.097,0.0,0.0,0.086,0.0,0.086
+Exequiel Alejandro Palacios,Argentina,67.733,mediocampista,1.0,0.0,0.05,0.05,1.0,0.0,0.045,0.094,0.0,0.066,0.125,0.0,0.059
+Ao Tanaka,Japan,173.067,mediocampista,1.0,1.0,0.47,0.0,1.0,0.0,0.093,0.093,0.47,0.244,0.049,0.244,0.049
+Saleh Khalid Al Shehri,Saudi Arabia,223.4,delantero,3.0,1.0,0.256,0.026,1.0,0.0,0.067,0.093,0.23,0.103,0.037,0.093,0.027
+Grzegorz Krychowiak,Poland,347.883,mediocampista,1.0,0.0,0.006,0.0,2.0,0.0,0.089,0.089,0.006,0.002,0.023,0.002,0.023
+Thomas Teye Partey,Ghana,301.2,mediocampista,2.0,0.0,0.305,0.0,2.0,0.0,0.088,0.088,0.305,0.091,0.026,0.091,0.026
+Leandro Trossard,Belgium,112.5,delantero,0.0,0.0,0.0,0.0,2.0,0.0,0.087,0.087,0.0,0.0,0.07,0.0,0.07
+Nampalys Mendy,Senegal,294.367,mediocampista,2.0,0.0,0.093,0.05,1.0,0.0,0.037,0.087,0.043,0.029,0.027,0.013,0.011
+Aaron Mooy,Australia,386.917,mediocampista,1.0,0.0,0.029,0.0,1.0,0.0,0.086,0.086,0.029,0.007,0.02,0.007,0.02
+Niklas Süle,Germany,287.583,defensa,1.0,0.0,0.086,0.086,0.0,0.0,0.0,0.086,0.0,0.027,0.027,0.0,0.0
+Selim Amallah,Morocco,423.7,mediocampista,2.0,0.0,0.178,0.0,3.0,0.0,0.085,0.085,0.178,0.038,0.018,0.038,0.018
+In-Beom Hwang,South Korea,358.683,mediocampista,6.0,0.0,0.113,0.026,3.0,0.0,0.059,0.084,0.087,0.028,0.021,0.022,0.015
+Ko Itakura,Japan,291.517,defensa,3.0,0.0,0.305,0.0,1.0,1.0,0.084,0.084,0.305,0.094,0.026,0.094,0.026
+Jerome Ngom Mbekeli,Cameroon,15.15,mediocampista,0.0,0.0,0.0,0.0,1.0,1.0,0.083,0.083,0.0,0.0,0.496,0.0,0.496
+Takuma Asano,Japan,186.35,delantero,8.0,1.0,0.538,0.054,1.0,0.0,0.027,0.082,0.483,0.26,0.039,0.233,0.013
+Alphonso Davies,Canada,284.967,mediocampista,3.0,1.0,0.232,0.018,4.0,0.0,0.064,0.081,0.215,0.073,0.026,0.068,0.02
+Woo-Young Jung,South Korea,317.917,mediocampista,1.0,0.0,0.014,0.0,2.0,0.0,0.081,0.081,0.014,0.004,0.023,0.004,0.023
+Walker Zimmerman,United States,310.067,defensa,1.0,0.0,0.081,0.081,0.0,0.0,0.0,0.081,0.0,0.023,0.023,0.0,0.0
+Marko Livaja,Croatia,255.533,delantero,6.0,1.0,0.696,0.025,2.0,1.0,0.055,0.08,0.671,0.245,0.028,0.236,0.019
+Alejandro Balde Martínez,Spain,143.183,defensa,1.0,0.0,0.079,0.079,0.0,0.0,0.0,0.079,0.0,0.05,0.05,0.0,0.0
+Marcos Llorente Moreno,Spain,123.05,defensa,1.0,0.0,0.078,0.078,0.0,0.0,0.0,0.078,0.0,0.057,0.057,0.0,0.0
+Jackson Irvine,Australia,373.75,mediocampista,3.0,0.0,0.424,0.0,1.0,0.0,0.077,0.077,0.424,0.102,0.019,0.102,0.019
+Iñaki Williams Arthuer,Ghana,272.783,delantero,2.0,0.0,0.178,0.0,1.0,0.0,0.076,0.076,0.178,0.059,0.025,0.059,0.025
+Ismaeel Mohammad Mohammad,Qatar,180.317,defensa,2.0,0.0,0.479,0.031,1.0,1.0,0.046,0.076,0.448,0.239,0.038,0.224,0.023
+Éder Gabriel Militão,Brazil,458.717,defensa,5.0,0.0,0.248,0.076,0.0,0.0,0.0,0.076,0.171,0.049,0.015,0.034,0.0
+Ante Budimir,Croatia,72.317,delantero,1.0,0.0,0.076,0.076,0.0,0.0,0.0,0.076,0.0,0.095,0.095,0.0,0.0
+Axel Witsel,Belgium,284.267,mediocampista,1.0,0.0,0.016,0.0,1.0,0.0,0.072,0.072,0.016,0.005,0.023,0.005,0.023
+Abdou Diallo,Senegal,348.583,defensa,1.0,0.0,0.11,0.0,1.0,0.0,0.071,0.071,0.11,0.029,0.018,0.029,0.018
+Mohamed Dräger,Tunisia,131.833,defensa,4.0,0.0,0.318,0.0,1.0,0.0,0.071,0.071,0.318,0.217,0.048,0.217,0.048
+Yuki Soma,Japan,81.817,defensa,3.0,0.0,0.121,0.068,0.0,0.0,0.0,0.068,0.053,0.133,0.075,0.058,0.0
+Michy Batshuayi Tunga,Belgium,151.9,delantero,6.0,1.0,0.813,0.025,1.0,0.0,0.043,0.068,0.788,0.482,0.04,0.467,0.025
+Joško Gvardiol,Croatia,720.283,defensa,2.0,1.0,0.141,0.041,1.0,0.0,0.025,0.067,0.099,0.018,0.008,0.012,0.003
+Luka Jović,Serbia,46.05,delantero,2.0,0.0,0.14,0.0,1.0,0.0,0.064,0.064,0.14,0.273,0.125,0.273,0.125
+Marco Asensio Willemsen,Spain,236.967,delantero,10.0,1.0,0.654,0.0,2.0,0.0,0.063,0.063,0.654,0.248,0.024,0.248,0.024
+Nayef Aguerd,Morocco,369.183,defensa,1.0,0.0,0.169,0.0,1.0,0.0,0.063,0.063,0.169,0.041,0.015,0.041,0.015
+Brennan Johnson,Wales,116.517,mediocampista,3.0,0.0,0.133,0.061,0.0,0.0,0.0,0.061,0.072,0.103,0.047,0.056,0.0
+André Miguel Valente Silva,Portugal,32.05,delantero,0.0,0.0,0.0,0.0,2.0,0.0,0.06,0.06,0.0,0.0,0.17,0.0,0.17
+Harry Souttar,Australia,386.917,defensa,1.0,0.0,0.083,0.0,1.0,0.0,0.06,0.06,0.083,0.019,0.014,0.019,0.014
+Jae-Sung Lee,South Korea,212.317,mediocampista,1.0,0.0,0.011,0.011,2.0,0.0,0.048,0.06,0.0,0.005,0.025,0.0,0.021
+Alex Sandro Lobo Silva,Brazil,199.533,defensa,1.0,0.0,0.035,0.0,1.0,0.0,0.058,0.058,0.035,0.016,0.026,0.016,0.026
+Nasser Al Dawsari,Saudi Arabia,12.083,mediocampista,0.0,0.0,0.0,0.0,1.0,0.0,0.056,0.056,0.0,0.0,0.419,0.0,0.419
+Wahbi Khazri,Tunisia,88.567,delantero,5.0,1.0,0.555,0.055,0.0,0.0,0.0,0.055,0.5,0.564,0.056,0.508,0.0
+Yassine Meriah,Tunisia,296.567,defensa,1.0,0.0,0.103,0.0,1.0,0.0,0.055,0.055,0.103,0.031,0.017,0.031,0.017
+Daniel Alves da Silva,Brazil,131.517,defensa,3.0,0.0,0.11,0.054,0.0,0.0,0.0,0.054,0.056,0.076,0.037,0.039,0.0
+Naïm Sliti,Tunisia,127.167,delantero,1.0,0.0,0.357,0.0,2.0,0.0,0.053,0.053,0.357,0.253,0.038,0.253,0.038
+Walid Cheddira,Morocco,37.233,delantero,2.0,0.0,0.56,0.0,1.0,0.0,0.053,0.053,0.56,1.354,0.128,1.354,0.128
+Hiroki Ito,Japan,51.35,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.053,0.053,0.0,0.0,0.093,0.0,0.093
+Homam Alamin Ahmed,Qatar,272.967,defensa,0.0,0.0,0.0,0.0,2.0,0.0,0.052,0.052,0.0,0.0,0.017,0.0,0.017
+Meshaal Aissa Barsham,Qatar,192.083,arquero,0.0,0.0,0.0,0.0,1.0,0.0,0.052,0.052,0.0,0.0,0.024,0.0,0.024
+Joakim Mæhle,Denmark,264.1,defensa,2.0,0.0,0.042,0.011,1.0,0.0,0.04,0.051,0.031,0.014,0.017,0.01,0.014
+Georges-Kévin Nkoudou Mbida,Cameroon,38.65,delantero,1.0,0.0,0.051,0.051,0.0,0.0,0.0,0.051,0.0,0.118,0.118,0.0,0.0
+Cheikh Ahmadou Bamba Mbacke Dieng,Senegal,126.25,delantero,4.0,1.0,0.369,0.041,1.0,0.0,0.01,0.051,0.328,0.263,0.036,0.234,0.007
+Salis Abdul Samed,Ghana,264.95,mediocampista,1.0,0.0,0.015,0.015,1.0,0.0,0.035,0.05,0.0,0.005,0.017,0.0,0.012
+Daniel Amartey,Ghana,301.2,defensa,0.0,0.0,0.0,0.0,3.0,0.0,0.05,0.05,0.0,0.0,0.015,0.0,0.015
+Héctor Miguel Herrera López,Mexico,166.733,mediocampista,0.0,0.0,0.0,0.0,1.0,0.0,0.05,0.05,0.0,0.0,0.027,0.0,0.027
+Fabian Lukas Schär,Switzerland,144.833,defensa,2.0,0.0,0.144,0.047,0.0,0.0,0.0,0.047,0.097,0.09,0.029,0.06,0.0
+Alexander Hartmann Bah,Denmark,56.583,defensa,2.0,0.0,0.084,0.046,0.0,0.0,0.0,0.046,0.038,0.134,0.074,0.06,0.0
+Kingsley Coman,France,205.567,delantero,1.0,0.0,0.192,0.0,1.0,0.0,0.046,0.046,0.192,0.084,0.02,0.084,0.02
+Leon Goretzka,Germany,171.883,mediocampista,4.0,0.0,0.433,0.023,1.0,0.0,0.023,0.046,0.409,0.227,0.024,0.214,0.012
+Takumi Minamino,Japan,73.65,delantero,2.0,0.0,0.154,0.046,0.0,0.0,0.0,0.046,0.108,0.188,0.056,0.132,0.0
+Roozbeh Cheshmi,Iran,69.733,defensa,1.0,1.0,0.045,0.045,0.0,0.0,0.0,0.045,0.0,0.059,0.059,0.0,0.0
+Dayotchanculle Upamecano,France,518.233,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.044,0.044,0.0,0.0,0.008,0.0,0.008
+Bassam Hisham Al Rawi,Qatar,95.317,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.044,0.044,0.0,0.0,0.042,0.0,0.042
+Lovro Majer,Croatia,151.717,mediocampista,4.0,1.0,0.528,0.0,1.0,0.0,0.043,0.043,0.528,0.313,0.026,0.313,0.026
+Jules Olivier Ntcham,Cameroon,32.683,mediocampista,1.0,0.0,0.025,0.0,1.0,0.0,0.043,0.043,0.025,0.07,0.119,0.07,0.119
+Diogo Meireles Costa,Portugal,489.4,arquero,0.0,0.0,0.0,0.0,1.0,0.0,0.041,0.041,0.0,0.0,0.008,0.0,0.008
+Sofyan Amrabat,Morocco,698.383,mediocampista,1.0,0.0,0.005,0.005,2.0,0.0,0.036,0.041,0.0,0.001,0.005,0.0,0.005
+Cheikhou Kouyaté,Senegal,71.267,mediocampista,0.0,0.0,0.0,0.0,1.0,0.0,0.04,0.04,0.0,0.0,0.051,0.0,0.051
+Gue-Sung Cho,South Korea,297.417,delantero,8.0,2.0,1.197,0.0,1.0,0.0,0.04,0.04,1.197,0.362,0.012,0.362,0.012
+Joshua Sargent,United States,161.067,delantero,4.0,0.0,0.528,0.0,1.0,0.0,0.039,0.039,0.528,0.295,0.022,0.295,0.022
+Josip Stanišić,Croatia,96.15,defensa,1.0,0.0,0.038,0.038,0.0,0.0,0.0,0.038,0.0,0.036,0.036,0.0,0.0
+Martin Hongla Yma II,Cameroon,120.833,mediocampista,1.0,0.0,0.055,0.0,2.0,0.0,0.038,0.038,0.055,0.041,0.028,0.041,0.028
+Woo-Yeong Jeong,South Korea,45.0,mediocampista,1.0,0.0,0.037,0.037,0.0,0.0,0.0,0.037,0.0,0.074,0.074,0.0,0.0
+Bruno Guimarães Rodriguez Moura,Brazil,83.933,mediocampista,5.0,0.0,1.101,0.035,0.0,0.0,0.0,0.035,1.066,1.181,0.038,1.143,0.0
+Romario Andrés Ibarra Mina,Ecuador,74.083,mediocampista,2.0,0.0,0.138,0.035,0.0,0.0,0.0,0.035,0.103,0.167,0.042,0.125,0.0
+Óscar Esau Duarte Gaitán,Costa Rica,294.45,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.033,0.033,0.0,0.0,0.01,0.0,0.01
+Jonas Hofmann,Germany,43.067,delantero,1.0,0.0,0.359,0.0,1.0,0.0,0.032,0.032,0.359,0.75,0.068,0.75,0.068
+Wout Weghorst,Netherlands,77.5,delantero,2.0,2.0,0.397,0.0,1.0,0.0,0.031,0.031,0.397,0.461,0.036,0.461,0.036
+Haris Seferović,Switzerland,86.233,delantero,1.0,0.0,0.098,0.0,1.0,0.0,0.031,0.031,0.098,0.102,0.032,0.102,0.032
+Matías Vecino Falero,Uruguay,205.8,mediocampista,1.0,0.0,0.076,0.0,1.0,0.0,0.031,0.031,0.076,0.033,0.014,0.033,0.014
+Yannick Ferreira Carrasco,Belgium,116.5,delantero,4.0,0.0,0.561,0.031,0.0,0.0,0.0,0.031,0.53,0.433,0.024,0.409,0.0
+Jesús Daniel Gallardo Vasconcelos,Mexico,291.5,defensa,1.0,0.0,0.089,0.0,2.0,0.0,0.031,0.031,0.089,0.027,0.009,0.027,0.009
+Joel Nathaniel Campbell Samuels,Costa Rica,292.433,delantero,1.0,0.0,0.02,0.0,1.0,0.0,0.03,0.03,0.02,0.006,0.009,0.006,0.009
+Héctor Alfredo Moreno Herrera,Mexico,291.5,defensa,1.0,0.0,0.306,0.0,1.0,0.0,0.029,0.029,0.306,0.094,0.009,0.094,0.009
+Jamie MacLaren,Australia,73.017,delantero,0.0,0.0,0.0,0.0,1.0,0.0,0.029,0.029,0.0,0.0,0.035,0.0,0.035
+Tariq Lamptey,Ghana,112.217,defensa,1.0,0.0,0.028,0.028,0.0,0.0,0.0,0.028,0.0,0.022,0.022,0.0,0.0
+Borna Barišić,Croatia,121.0,defensa,1.0,0.0,0.028,0.028,0.0,0.0,0.0,0.028,0.0,0.021,0.021,0.0,0.0
+Leandro Daniel Paredes,Argentina,188.3,mediocampista,1.0,0.0,0.021,0.0,2.0,0.0,0.027,0.027,0.021,0.01,0.013,0.01,0.013
+Diego Nicolás De La Cruz Arcosa,Uruguay,54.667,mediocampista,1.0,0.0,0.025,0.025,0.0,0.0,0.0,0.025,0.0,0.042,0.042,0.0,0.0
+Saud Abdullah Abdul Hamid,Saudi Arabia,298.55,defensa,1.0,0.0,0.037,0.0,2.0,0.0,0.024,0.024,0.037,0.011,0.007,0.011,0.007
+Saman Ghoddos,Iran,54.883,delantero,1.0,0.0,0.197,0.0,1.0,0.0,0.024,0.024,0.197,0.322,0.04,0.322,0.04
+Noah Okafor,Switzerland,58.383,delantero,1.0,0.0,0.031,0.0,1.0,0.0,0.023,0.023,0.031,0.048,0.035,0.048,0.035
+Saša Lukić,Serbia,261.65,mediocampista,1.0,0.0,0.023,0.023,0.0,0.0,0.0,0.023,0.0,0.008,0.008,0.0,0.0
+Filip Đuričić,Serbia,25.917,mediocampista,0.0,0.0,0.0,0.0,1.0,0.0,0.023,0.023,0.0,0.0,0.08,0.0,0.08
+Aziz Eraltay Behich,Australia,386.917,defensa,2.0,0.0,0.352,0.023,0.0,0.0,0.0,0.023,0.329,0.082,0.005,0.077,0.0
+Ajdin Hrustic,Australia,80.617,delantero,1.0,0.0,0.022,0.022,0.0,0.0,0.0,0.022,0.0,0.025,0.025,0.0,0.0
+Nuno Mendes,Portugal,41.483,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.021,0.021,0.0,0.0,0.045,0.0,0.045
+Karim Ansarifard,Iran,57.783,delantero,1.0,0.0,0.026,0.0,1.0,0.0,0.02,0.02,0.026,0.041,0.032,0.041,0.032
+Joe Allen,Wales,105.6,mediocampista,2.0,0.0,0.031,0.0,1.0,0.0,0.02,0.02,0.031,0.026,0.017,0.026,0.017
+Anthony Daniel Contreras Enríquez,Costa Rica,132.783,delantero,0.0,0.0,0.0,0.0,1.0,0.0,0.02,0.02,0.0,0.0,0.014,0.0,0.014
+Rubin Colwill,Wales,13.667,mediocampista,1.0,0.0,0.02,0.02,0.0,0.0,0.0,0.02,0.0,0.132,0.132,0.0,0.0
+Abdulrahman Al-Obood,Saudi Arabia,48.733,delantero,1.0,0.0,0.056,0.0,1.0,0.0,0.02,0.02,0.056,0.104,0.036,0.104,0.036
+Neco Williams,Wales,215.567,defensa,3.0,0.0,0.032,0.019,0.0,0.0,0.0,0.019,0.013,0.013,0.008,0.005,0.0
+Pierre-Emile Højbjerg,Denmark,290.8,mediocampista,2.0,0.0,0.051,0.0,1.0,0.0,0.017,0.017,0.051,0.016,0.005,0.016,0.005
+Ayase Ueda,Japan,45.0,delantero,0.0,0.0,0.0,0.0,1.0,0.0,0.017,0.017,0.0,0.0,0.033,0.0,0.033
+Alidu Seidu,Ghana,165.4,defensa,1.0,0.0,0.017,0.017,0.0,0.0,0.0,0.017,0.0,0.009,0.009,0.0,0.0
+Mohammed Muntari,Qatar,77.75,delantero,3.0,1.0,0.17,0.0,1.0,0.0,0.016,0.016,0.17,0.196,0.019,0.196,0.019
+Darko Lazović,Serbia,32.0,defensa,1.0,0.0,0.016,0.016,0.0,0.0,0.0,0.016,0.0,0.046,0.046,0.0,0.0
+Celso Borges Mora,Costa Rica,260.05,mediocampista,0.0,0.0,0.0,0.0,1.0,0.0,0.016,0.016,0.0,0.0,0.005,0.0,0.005
+Aymeric Laporte,Spain,316.933,defensa,1.0,0.0,0.091,0.0,1.0,0.0,0.016,0.016,0.091,0.026,0.004,0.026,0.004
+Famara Diedhiou,Senegal,96.867,delantero,3.0,1.0,0.503,0.0,1.0,0.0,0.015,0.015,0.503,0.468,0.014,0.468,0.014
+Francisco Javier Calvo Quesada,Costa Rica,194.417,defensa,1.0,0.0,0.015,0.015,0.0,0.0,0.0,0.015,0.0,0.007,0.007,0.0,0.0
+Nikola Milenković,Serbia,293.65,defensa,3.0,0.0,0.117,0.014,0.0,0.0,0.0,0.014,0.103,0.036,0.004,0.032,0.0
+Ivan Ilić,Serbia,40.75,mediocampista,0.0,0.0,0.0,0.0,1.0,0.0,0.014,0.014,0.0,0.0,0.031,0.0,0.031
+Ismael Koné,Canada,122.083,mediocampista,0.0,0.0,0.0,0.0,1.0,0.0,0.013,0.013,0.0,0.0,0.01,0.0,0.01
+Joachim Andersen,Denmark,290.8,defensa,4.0,0.0,0.119,0.013,0.0,0.0,0.0,0.013,0.106,0.037,0.004,0.033,0.0
+William Saliba,France,40.117,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.013,0.013,0.0,0.0,0.03,0.0,0.03
+Eden Hazard,Belgium,128.833,mediocampista,1.0,0.0,0.043,0.0,1.0,0.0,0.012,0.012,0.043,0.03,0.009,0.03,0.009
+Carlos Uriel Antuna Romero,Mexico,97.333,delantero,2.0,0.0,0.429,0.0,1.0,0.0,0.012,0.012,0.429,0.396,0.011,0.396,0.011
+Gerson Torres Barrantes,Costa Rica,64.067,delantero,1.0,0.0,0.011,0.011,0.0,0.0,0.0,0.011,0.0,0.016,0.016,0.0,0.0
+Danilo Luiz da Silva,Brazil,290.917,defensa,2.0,0.0,0.032,0.011,0.0,0.0,0.0,0.011,0.021,0.01,0.003,0.006,0.0
+Aaron Ramsey,Wales,281.383,mediocampista,1.0,0.0,0.009,0.0,1.0,0.0,0.011,0.011,0.009,0.003,0.003,0.003,0.003
+Declan Rice,England,449.55,mediocampista,0.0,0.0,0.0,0.0,1.0,0.0,0.011,0.011,0.0,0.0,0.002,0.0,0.002
+Rasmus Nissen Kristensen,Denmark,234.217,defensa,0.0,0.0,0.0,0.0,1.0,0.0,0.011,0.011,0.0,0.0,0.004,0.0,0.004
+Seung-Ho Paik,South Korea,29.533,mediocampista,1.0,1.0,0.01,0.01,0.0,0.0,0.0,0.01,0.0,0.03,0.03,0.0,0.0
+Luuk de Jong,Netherlands,57.033,delantero,1.0,0.0,0.061,0.0,1.0,0.0,0.01,0.01,0.061,0.097,0.015,0.097,0.015
+Daniel James,Wales,166.483,delantero,0.0,0.0,0.0,0.0,1.0,0.0,0.009,0.009,0.0,0.0,0.005,0.0,0.005
+Abdulaziz Hatem Mohammed Abdullah,Qatar,207.5,mediocampista,1.0,0.0,0.016,0.0,1.0,0.0,0.007,0.007,0.016,0.007,0.003,0.007,0.003
+Montassar Omar Talbi,Tunisia,296.567,defensa,1.0,0.0,0.006,0.006,0.0,0.0,0.0,0.006,0.0,0.002,0.002,0.0,0.0
+Riyadh Sharahili,Saudi Arabia,61.6,mediocampista,0.0,0.0,0.0,0.0,1.0,0.0,0.003,0.003,0.0,0.0,0.005,0.0,0.005
+Christian Mougang Bassogog,Cameroon,29.233,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Seyed Hossein Hosseini,Iran,186.017,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Seyed Majid Hosseini,Iran,305.1,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Shaquell Moore,United States,36.083,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Shogo Taniguchi,Japan,218.017,defensa,2.0,0.0,0.269,0.0,0.0,0.0,0.0,0.0,0.269,0.111,0.0,0.111,0.0
+Shūichi Gonda,Japan,412.517,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Andries Noppert,Netherlands,509.517,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Salman Mohammed Al Faraj,Saudi Arabia,47.383,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Ardon Jashari,Switzerland,5.533,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Amadou Onana,Belgium,109.717,mediocampista,2.0,0.0,0.332,0.0,0.0,0.0,0.0,0.0,0.332,0.272,0.0,0.272,0.0
+Samuel Yves Oum Gwet,Cameroon,112.133,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thomas Delaney,Denmark,45.533,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Victor Nelsson,Denmark,97.15,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Sebastian Szymański,Poland,134.95,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Sebastián Coates Nión,Uruguay,200.3,defensa,1.0,0.0,0.294,0.0,0.0,0.0,0.0,0.0,0.294,0.132,0.0,0.132,0.0
+Charles De Ketelaere,Belgium,21.217,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Christopher Wooh,Cameroon,100.1,defensa,1.0,0.0,0.095,0.0,0.0,0.0,0.0,0.0,0.095,0.085,0.0,0.085,0.0
+Cristian Gabriel Romero,Argentina,575.917,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Ronald Alberto Matarrita Ulate,Costa Rica,43.8,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Unai Simón Mendibil,Spain,413.95,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Ui-Jo Hwang,South Korea,126.55,delantero,1.0,0.0,0.289,0.0,0.0,0.0,0.0,0.0,0.289,0.206,0.0,0.206,0.0
+Timothy Castagne,Belgium,284.267,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Rúben Santos Gato Alves Dias,Portugal,392.417,defensa,1.0,0.0,0.105,0.0,0.0,0.0,0.0,0.0,0.105,0.024,0.0,0.024,0.0
+Saad Abdullah Al Sheeb,Qatar,95.317,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Trent Alexander-Arnold,England,37.167,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Sadegh Moharrami,Iran,103.083,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Vanja Milinković Savić,Serbia,293.65,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+António João Pereira Albuquerque Tavares Silva,Portugal,96.983,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Bryan Oviedo,Costa Rica,269.9,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Bryan Ruiz González,Costa Rica,37.183,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Cameron Carter-Vickers,United States,99.883,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Carlos Alberto Rodríguez Gómez,Mexico,48.383,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Carlos Armando Gruezo Arboleda,Ecuador,45.0,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Carlos Manuel Martínez Castro,Costa Rica,45.0,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Raúl Alonso Jiménez Rodríguez,Mexico,79.383,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Renato Steffen,Switzerland,37.667,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Roan Roberto Wilson Gordon,Costa Rica,7.5,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Robert Skov,Denmark,27.117,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Roberto Carlos Alvarado Hernández,Mexico,24.183,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Rogelio Gabriel Funes Mori,Mexico,11.783,delantero,1.0,0.0,0.023,0.0,0.0,0.0,0.0,0.0,0.023,0.175,0.0,0.175,0.0
+DeAndre Yedlin,United States,47.55,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Christian Fassnacht,Switzerland,17.45,delantero,1.0,0.0,0.193,0.0,0.0,0.0,0.0,0.0,0.193,0.997,0.0,0.997,0.0
+Denis Odoi,Ghana,23.15,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Devis Rogers Epassy Mboka,Cameroon,196.317,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Antonio Rüdiger,Germany,294.0,defensa,6.0,0.0,0.788,0.0,0.0,0.0,0.0,0.0,0.788,0.241,0.0,0.241,0.0
+Raheem Sterling,England,159.933,delantero,1.0,1.0,0.214,0.0,0.0,0.0,0.0,0.0,0.214,0.121,0.0,0.121,0.0
+Raphaël Varane,France,627.383,defensa,3.0,0.0,0.61,0.0,0.0,0.0,0.0,0.0,0.61,0.087,0.0,0.087,0.0
+Daniel Ward,Wales,109.333,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Daniel-Kofi Kyereh,Ghana,59.383,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Anssumane Fati,Spain,55.5,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Danilo Luís Hélio Pereira,Portugal,100.117,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+André-Frank Zambo Anguissa,Cameroon,276.65,mediocampista,1.0,0.0,0.056,0.0,0.0,0.0,0.0,0.0,0.056,0.018,0.0,0.018,0.0
+David Wallace Wotherspoon,Canada,18.5,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+André Onana,Cameroon,96.233,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Sergio Rochet Álvarez,Uruguay,298.083,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Seung-Gyu Kim,South Korea,389.65,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Denis Lemi Zakaria Lako Lado,Switzerland,72.55,mediocampista,1.0,0.0,0.084,0.0,0.0,0.0,0.0,0.0,0.084,0.105,0.0,0.105,0.0
+Almoez Ali Zainalabiddin Abdulla,Qatar,231.4,delantero,3.0,0.0,0.569,0.0,0.0,0.0,0.0,0.0,0.569,0.221,0.0,0.221,0.0
+Badr Banoun,Morocco,70.333,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Bailey Wright,Australia,22.8,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Bartosz Bereszyński,Poland,365.283,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Agustín Canobbio Graviz,Uruguay,20.65,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Ben Davies,Wales,261.333,defensa,3.0,0.0,0.442,0.0,0.0,0.0,0.0,0.0,0.442,0.152,0.0,0.152,0.0
+Benjamin Pavard,France,88.567,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Bilal El Khannous,Morocco,55.033,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Karim Boudiaf,Qatar,195.867,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Artur Jędrzejczyk,Poland,24.017,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Atiba Hutchinson,Canada,164.2,mediocampista,2.0,0.0,0.17,0.0,0.0,0.0,0.0,0.0,0.17,0.093,0.0,0.093,0.0
+Awer Denis Bul Mabil,Australia,36.55,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Axel Disasi,France,113.9,defensa,1.0,0.0,0.048,0.0,0.0,0.0,0.0,0.0,0.048,0.038,0.0,0.038,0.0
+Abolfazl Jalali,Iran,28.833,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Aymen Dahmen,Tunisia,296.567,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Christian Nørgaard,Denmark,12.883,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Abdulelah Al Amri,Saudi Arabia,210.7,defensa,1.0,0.0,0.077,0.0,0.0,0.0,0.0,0.0,0.077,0.033,0.0,0.033,0.0
+Strahinja Pavlović,Serbia,252.85,defensa,2.0,1.0,0.157,0.0,0.0,0.0,0.0,0.0,0.157,0.056,0.0,0.056,0.0
+Takefusa Kubo,Japan,90.0,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Tarek Salman Salman,Qatar,13.9,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Abdul Fatawu Issahaku,Ghana,3.033,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thibaut Courtois,Belgium,284.267,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Thilo Kehrer,Germany,69.333,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Arkadiusz Milik,Poland,116.483,mediocampista,1.0,0.0,0.1,0.0,0.0,0.0,0.0,0.0,0.1,0.077,0.0,0.077,0.0
+Simon Thorup Kjær,Denmark,63.983,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Ali Karimi,Iran,119.833,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Sorba Thomas,Wales,8.0,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Srđan Babić,Serbia,18.483,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Stefan Mitrović,Serbia,40.8,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Steve Mandanda,France,102.683,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Steven Bergwijn,Netherlands,219.25,delantero,2.0,0.0,0.39,0.0,0.0,0.0,0.0,0.0,0.39,0.16,0.0,0.16,0.0
+Abdullah Mohammed Madu,Saudi Arabia,52.367,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Romain Saïss,Morocco,485.117,defensa,1.0,1.0,0.465,0.0,0.0,0.0,0.0,0.0,0.465,0.086,0.0,0.086,0.0
+Wojciech Szczęsny,Poland,389.75,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Jun-Ho Son,South Korea,89.583,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Jurriën David Norman Timber,Netherlands,409.4,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Kamal Miller,Canada,284.967,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Kamaldeen Sulemana,Ghana,78.283,delantero,1.0,0.0,0.067,0.0,0.0,0.0,0.0,0.0,0.067,0.078,0.0,0.078,0.0
+Kamil Glik,Poland,389.067,defensa,3.0,0.0,0.323,0.0,0.0,0.0,0.0,0.0,0.323,0.075,0.0,0.075,0.0
+William Silva de Carvalho,Portugal,236.233,mediocampista,1.0,0.0,0.103,0.0,0.0,0.0,0.0,0.0,0.103,0.039,0.0,0.039,0.0
+Alan Steven Franco Palma,Ecuador,50.417,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Youssoufa Moukoko,Germany,9.133,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Youstin Delfin Salas Gómez,Costa Rica,62.567,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Yu-Min Cho,South Korea,4.217,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Álvaro José Zamora Mata,Costa Rica,37.283,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Ángel Martín Correa,Argentina,9.433,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Érick Gabriel Gutiérrez Galaviz,Mexico,55.617,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Ali Assadalla Thaimn Qambar,Qatar,32.267,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Juan Marcos Foyth,Argentina,9.083,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Ali Maâloul,Tunisia,102.683,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Weverton Pereira da Silva,Brazil,14.083,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Xavi Simons,Netherlands,14.15,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Yahya Jabrane,Morocco,26.15,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Yann Sommer,Switzerland,286.283,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Wayne Hennessey,Wales,199.633,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Yasir Gharsan Al Shahrani,Saudi Arabia,98.6,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Yassine Bounou,Morocco,603.15,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Alejandro Darío Gómez,Argentina,107.367,mediocampista,2.0,0.0,0.03,0.0,0.0,0.0,0.0,0.0,0.03,0.025,0.0,0.025,0.0
+Alex Nicolao Telles,Brazil,62.633,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Alexander Djiku,Ghana,110.5,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Ahmed Alaa Eldin Abdelmotaal,Qatar,11.583,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Ali Al Hassan,Saudi Arabia,45.0,mediocampista,1.0,0.0,0.139,0.0,0.0,0.0,0.0,0.0,0.139,0.278,0.0,0.278,0.0
+Ali Albulayhi,Saudi Arabia,236.35,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+João Mário Naval da Costa Eduardo,Portugal,93.95,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Haitham Mohammed Asiri,Saudi Arabia,15.417,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Hannibal Mejbri,Tunisia,17.817,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Karol Świderski,Poland,45.0,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Hassan Mohammed Al-Tambakti,Saudi Arabia,201.467,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Hernán Ismael Galíndez,Ecuador,288.383,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Hugo Lloris,France,614.2,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Kyle Walker,England,251.517,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Kye Rowles,Australia,386.917,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Milos Veljkovic,Serbia,228.9,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Miloš Degenek,Australia,202.433,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Min Jae Kim,South Korea,282.95,defensa,2.0,0.0,0.215,0.0,0.0,0.0,0.0,0.0,0.215,0.068,0.0,0.068,0.0
+Mohamed Ali Ben Romdhane,Tunisia,73.483,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mohammad Hossein Kanani Zadegan,Iran,58.083,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mohammed Khalil Al Owais,Saudi Arabia,298.55,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Edouard Mendy,Senegal,387.283,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Guido Rodríguez,Argentina,56.767,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Krystian Bielik,Poland,240.017,mediocampista,2.0,0.0,0.106,0.0,0.0,0.0,0.0,0.0,0.106,0.04,0.0,0.04,0.0
+Maximiliano Gómez González,Uruguay,48.867,delantero,2.0,0.0,0.061,0.0,0.0,0.0,0.0,0.0,0.061,0.113,0.0,0.113,0.0
+Maya Yoshida,Japan,412.517,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Kristijan Jakić,Croatia,1.283,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Michał Skóraś,Poland,51.017,delantero,1.0,0.0,0.028,0.0,0.0,0.0,0.0,0.0,0.028,0.049,0.0,0.049,0.0
+Michel Aebischer,Switzerland,21.2,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Milad Mohammadi,Iran,210.967,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Milan Borjan,Canada,284.967,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Jeremy Doku,Belgium,22.483,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Jesper Lindstrøm,Denmark,213.45,delantero,3.0,0.0,0.379,0.0,0.0,0.0,0.0,0.0,0.379,0.16,0.0,0.16,0.0
+Jesus Ferreira,United States,45.0,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Kléper Laveran Lima Ferreira,Portugal,389.283,defensa,3.0,1.0,0.349,0.0,0.0,0.0,0.0,0.0,0.349,0.081,0.0,0.081,0.0
+Jewison Bennette,Costa Rica,119.317,delantero,1.0,0.0,0.016,0.0,0.0,0.0,0.0,0.0,0.016,0.012,0.0,0.012,0.0
+Matthijs de Ligt,Netherlands,103.367,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Krzysztof Piątek,Poland,39.533,delantero,1.0,0.0,0.054,0.0,0.0,0.0,0.0,0.0,0.054,0.123,0.0,0.123,0.0
+Kevin Nahin Álvarez Campos,Mexico,77.267,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Kevin José Rodríguez Cortez,Ecuador,13.25,delantero,1.0,0.0,0.099,0.0,0.0,0.0,0.0,0.0,0.099,0.674,0.0,0.674,0.0
+Kenneth Taylor,Netherlands,10.067,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Jackson Gabriel Porozo Vernaza,Ecuador,108.3,defensa,1.0,0.0,0.168,0.0,0.0,0.0,0.0,0.0,0.168,0.139,0.0,0.139,0.0
+Jakub Piotr Kiwior,Poland,376.7,defensa,1.0,0.0,0.252,0.0,0.0,0.0,0.0,0.0,0.252,0.06,0.0,0.06,0.0
+Kendall Jamaal Waston Manley,Costa Rica,249.45,defensa,1.0,0.0,0.14,0.0,0.0,0.0,0.0,0.0,0.14,0.05,0.0,0.05,0.0
+Jan Bednarek,Poland,13.05,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Jan Vertonghen,Belgium,284.267,defensa,2.0,0.0,0.126,0.0,0.0,0.0,0.0,0.0,0.126,0.04,0.0,0.04,0.0
+Jason Cummings,Australia,41.633,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mark Anthony Kaye,Canada,59.85,mediocampista,1.0,0.0,0.015,0.0,0.0,0.0,0.0,0.0,0.015,0.023,0.0,0.023,0.0
+Marko Grujić,Serbia,17.8,mediocampista,1.0,0.0,0.023,0.0,0.0,0.0,0.0,0.0,0.023,0.116,0.0,0.116,0.0
+Marten de Roon,Netherlands,195.8,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Kellyn Kai Perry-Acosta,United States,61.417,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Matheus Luiz Nunes,Portugal,82.567,mediocampista,1.0,0.0,0.024,0.0,0.0,0.0,0.0,0.0,0.024,0.027,0.0,0.027,0.0
+Mathew Ryan,Australia,386.917,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Kasper Schmeichel,Denmark,290.8,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Matthias Ginter,Germany,6.417,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Keanu Baccus,Australia,133.9,mediocampista,1.0,0.0,0.06,0.0,0.0,0.0,0.0,0.0,0.06,0.04,0.0,0.04,0.0
+Josip Šutalo,Croatia,96.15,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+José Adoni Cifuentes Charcopa,Ecuador,71.3,mediocampista,1.0,0.0,0.017,0.0,0.0,0.0,0.0,0.0,0.017,0.022,0.0,0.022,0.0
+José Andrés Guardado Hernández,Mexico,40.867,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+José Martín Cáceres Silva,Uruguay,97.783,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Lukas Klostermann,Germany,81.517,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Manuel Neuer,Germany,294.0,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Jonathan Osorio,Canada,130.783,mediocampista,1.0,0.0,0.013,0.0,0.0,0.0,0.0,0.0,0.013,0.009,0.0,0.009,0.0
+Jordan Morris,United States,17.967,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Jordan Pickford,England,486.333,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Jordan Veretout,France,62.717,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Jorge Eduardo Sánchez Ramos,Mexico,183.1,defensa,1.0,0.0,0.06,0.0,0.0,0.0,0.0,0.0,0.06,0.03,0.0,0.03,0.0
+Jorge Resurrección Merodio,Spain,65.25,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Joseff Morrell,Wales,41.267,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Matthew Charles Turner,United States,391.2,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Pedro Miguel Correia,Qatar,273.033,defensa,2.0,0.0,0.093,0.0,0.0,0.0,0.0,0.0,0.093,0.031,0.0,0.031,0.0
+Piero Martín Hincapié Reyna,Ecuador,288.383,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Johan Alberto Venegas Ulloa,Costa Rica,73.233,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Damian Szymański,Poland,34.267,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Damián Emiliano Martínez,Argentina,733.9,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Daniel Alonso Chacón Salas,Costa Rica,2.017,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Joe Rodon,Wales,296.717,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Daniel Carvajal Ramos,Spain,147.833,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Lucas Hernández Pi,France,96.35,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Nouhou Tolo,Cameroon,292.55,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Steven de Sousa Vitoria,Canada,284.967,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Néstor Alejandro Araújo Razo,Mexico,96.483,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Pape Abou Cissé,Senegal,121.417,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Pathé Ismaël Ciss,Senegal,151.167,mediocampista,1.0,0.0,0.115,0.0,0.0,0.0,0.0,0.0,0.115,0.068,0.0,0.068,0.0
+Pau Francisco Torres,Spain,97.017,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mattéo Guendouzi Olié,France,78.1,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Enzo Ebosse,Cameroon,100.1,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Eray Ervin Cömert,Switzerland,55.483,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Eric Dier,England,50.65,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Fabian Frei,Switzerland,35.867,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Alisson Ramsés Becker,Brazil,394.983,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Alireza Safar Beiranvand,Iran,119.083,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Alireza Jahanbakhsh,Iran,71.417,delantero,3.0,0.0,0.226,0.0,0.0,0.0,0.0,0.0,0.226,0.285,0.0,0.285,0.0
+Noa Lang,Netherlands,8.367,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Gregor Kobel,Switzerland,100.3,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Diego Roberto Godín Leal,Uruguay,159.5,defensa,1.0,0.0,0.044,0.0,0.0,0.0,0.0,0.0,0.044,0.025,0.0,0.025,0.0
+Brandon Aguilera Zamora,Costa Rica,104.15,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Djorkaeff Neicer Reasco González,Ecuador,33.667,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Dominik Livaković,Croatia,720.283,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Boualem Khoukhi,Qatar,287.4,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Ederson Santana de Moraes,Brazil,100.1,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Pedro Guilherme Abreu dos Santos,Brazil,52.85,delantero,4.0,0.0,0.447,0.0,0.0,0.0,0.0,0.0,0.447,0.762,0.0,0.762,0.0
+Matías Nicolás Viña Susperreguy,Uruguay,34.45,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Fábio Henrique Tavares,Brazil,100.1,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Garang Kuol,Australia,50.117,delantero,1.0,0.0,0.343,0.0,0.0,0.0,0.0,0.0,0.343,0.616,0.0,0.616,0.0
+Gaël Ondoua,Cameroon,57.55,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Keylor Navas Gamboa,Costa Rica,294.45,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Germán Alejandro Pezzella,Argentina,34.583,defensa,1.0,0.0,0.106,0.0,0.0,0.0,0.0,0.0,0.106,0.276,0.0,0.276,0.0
+Lucas Daniel Cavallini,Canada,23.567,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Ghilane Chalali,Tunisia,28.817,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Gleison Bremer Silva Nascimento,Brazil,122.333,defensa,1.0,0.0,0.371,0.0,0.0,0.0,0.0,0.0,0.371,0.273,0.0,0.273,0.0
+Nicolas Jackson,Senegal,26.917,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Felix Eduardo Torres Caicedo,Ecuador,288.383,defensa,1.0,0.0,0.207,0.0,0.0,0.0,0.0,0.0,0.207,0.065,0.0,0.065,0.0
+Ferjani Sassi,Tunisia,61.117,mediocampista,1.0,0.0,0.019,0.0,0.0,0.0,0.0,0.0,0.019,0.027,0.0,0.027,0.0
+Filip Mladenović,Serbia,65.317,defensa,1.0,0.0,0.045,0.0,0.0,0.0,0.0,0.0,0.045,0.062,0.0,0.062,0.0
+Lisandro Martínez,Argentina,389.617,defensa,1.0,0.0,0.222,0.0,0.0,0.0,0.0,0.0,0.222,0.051,0.0,0.051,0.0
+Fodé Ballo Touré,Senegal,10.3,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Nader Ghandri,Tunisia,102.683,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Liam Millar,Canada,14.883,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Nathan Aké,Netherlands,506.267,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Nathaniel Atkinson,Australia,84.117,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Lawrence Ati-Zigi,Ghana,301.2,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Nemanja Gudelj,Serbia,102.65,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Nicholas Williams Arthuer,Spain,163.917,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Nico Elvedi,Switzerland,192.15,defensa,1.0,0.0,0.21,0.0,0.0,0.0,0.0,0.0,0.21,0.098,0.0,0.098,0.0
+Nicola Zalewski,Poland,73.983,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Nicolas Alexis Julio N'Koulou Ndoubena,Cameroon,192.45,defensa,3.0,0.0,0.394,0.0,0.0,0.0,0.0,0.0,0.394,0.184,0.0,0.184,0.0
+Ikoma Loïs Openda,Belgium,17.167,delantero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Ilias Chair,Morocco,51.15,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Kyung-Won Kwon,South Korea,106.2,defensa,1.0,0.0,0.034,0.0,0.0,0.0,0.0,0.0,0.034,0.029,0.0,0.029,0.0
+Mohammed Waed Abdulwahhab Al Bayati,Qatar,38.1,mediocampista,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mosaab Khoder Jibril,Qatar,11.467,defensa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Munir Mohand Mohamedi,Morocco,95.233,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Francisco Guillermo Ochoa Magaña,Mexico,291.5,arquero,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
