@@ -1,0 +1,692 @@
+% Guía de uso de harness de programación con agentes
+% Taller en Ciencia de Datos y Aprendizaje Automático · UNAL Manizales · 2026-II
+% Compilar con: xelatex guia_harness.tex (dos pasadas)
+\documentclass[10pt,letterpaper]{article}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=0.84]
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{polyglossia}
+\setdefaultlanguage{spanish}
+\usepackage[margin=2cm,top=1.9cm,bottom=2.1cm]{geometry}
+\usepackage{tabularx,array,booktabs}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fvextra}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{ragged2e}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{rojo}{HTML}{D7263D}
+\definecolor{azul}{HTML}{1D4E89}
+\definecolor{morado}{HTML}{6C4AB6}
+\definecolor{gris}{HTML}{9AA5B1}
+\definecolor{fondo}{HTML}{FBFAF7}
+\definecolor{tinta}{HTML}{1F2933}
+\pagecolor{fondo}
+\color{tinta}
+
+\hypersetup{pdftitle={Trabajar con un agente sin perder el control},
+  pdfauthor={Carlos Manuel Orrego Franco},
+  pdfsubject={Guía de uso de harness de programación para ciencia de datos},
+  colorlinks=true,urlcolor=azul,linkcolor=azul}
+\urlstyle{tt}
+\makeatletter\g@addto@macro\UrlBreaks{\do\-}\makeatother
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 0.5pt}
+\RaggedRight
+\hyphenpenalty=600
+\renewcommand{\arraystretch}{1.3}
+\arrayrulecolor{gris}
+\setlist{itemsep=1.5pt,topsep=2pt,parsep=1.5pt,leftmargin=1.5em}
+\emergencystretch=2em
+
+\titleformat{\section}{\Large\bfseries\color{azul}}{{\color{rojo}\thesection}}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{azul}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{1pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{gris}Guía de harness \textperiodcentered{} Taller en Ciencia de Datos y Aprendizaje Automático \textperiodcentered{} UNAL Manizales}
+\fancyfoot[R]{\footnotesize\color{gris}\thepage}
+
+% Código en línea: \cod para rutas y nombres de archivo, \cmd para comandos con espacios
+\newcommand{\cod}[1]{\nolinkurl{#1}}
+\newcommand{\cmd}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\ui}[1]{\textbf{#1}}
+% Marca de referencia: \rf{A5} enlaza con la lista final
+\newcommand{\rf}[1]{{\footnotesize\hyperlink{ref:#1}{[#1]}}}
+\newcommand{\refitem}[2]{\item[\hypertarget{ref:#1}{\textbf{#1}}] #2}
+
+\tcbset{base/.style={enhanced,breakable,colback=white,boxrule=0.6pt,arc=1.5mm,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,fonttitle=\bfseries\small,
+  coltitle=white,before skip=7pt,after skip=7pt}}
+\newtcolorbox{caja}[1]{base,colframe=azul,colbacktitle=azul,title={#1}}
+\newtcolorbox{cajaroja}[1]{base,colframe=rojo,colbacktitle=rojo,title={#1}}
+\newtcolorbox{cajamorada}[1]{base,colframe=morado,colbacktitle=morado,title={#1}}
+\newtcolorbox{codigo}{base,colframe=gris,boxrule=0.5pt,top=0.5mm,bottom=0.5mm}
+
+\fvset{breaklines=true,breakanywhere=false,fontsize=\small,
+  breaksymbolleft={},breakindent=1.5em}
+
+\begin{document}
+
+{\color{rojo}\rule{\linewidth}{2pt}}\\[2mm]
+{\huge\bfseries Trabajar con un agente sin perder el control}\\[1.5mm]
+\parbox{\linewidth}{\RaggedRight\large\color{azul}\bfseries Guía de uso de harness de programación para proyectos de ciencia de datos y aprendizaje automático}\\[2mm]
+{\small Carlos Manuel Orrego Franco \textperiodcentered{} Taller en Ciencia de Datos y Aprendizaje Automático \textperiodcentered{} Especialización en Estadística \textperiodcentered{} Universidad Nacional de Colombia, sede Manizales \textperiodcentered{} 28 de noviembre de 2026}
+
+\begin{cajaroja}{Esta guía tiene fecha}
+Las herramientas de las que hablo cambian cada semana. Cada dato sobre ellas lo comprobé en su página oficial el 28 de noviembre de 2026, y lleva una marca como \rf{A5} que remite a las referencias del final. Si un menú ya no se llama como digo aquí, créanle a la página oficial. Por la misma razón no nombro modelos, porque la página de planes de Antigravity anuncia un cambio en los modelos del plan gratuito para el 30 de noviembre \rf{A5}. Los hábitos, en cambio, no dependen de ninguna marca.
+\end{cajaroja}
+
+Yo trabajo todos los días con Claude Code, que es de pago. Ustedes no van a pagar por una herramienta, así que aquí les enseño mi manera de trabajar trasladada a Google Antigravity, que tiene plan gratuito. OpenAI Codex queda como alternativa en un recuadro de la sección 11. La guía sale de un informe que hice hoy sobre 257 sesiones mías de trabajo con el agente. De ese informe vienen los hábitos, y también los errores que me los enseñaron.
+
+Si solo tienen una tarde, lean las secciones 2 a 6 con el computador abierto y copien las plantillas de la sección 12.
+
+\section{Qué es un harness}
+
+Un harness es el programa que le da manos a un modelo de lenguaje. En un chat, el modelo solo ve lo que ustedes pegan y solo devuelve texto. Con un harness, el modelo lee los archivos de una carpeta, los edita, corre comandos en la terminal, mira el resultado y decide el paso siguiente. A ese conjunto de modelo y programa lo llamo «el agente» en el resto de la guía.
+
+Frente al chat cambian cuatro cosas. La primera es que el agente actúa sobre su disco, así que un error suyo puede dañar un archivo de verdad. La segunda es que ve el proyecto entero, y ustedes dejan de copiar y pegar código. La tercera es que puede comprobar lo que hace, porque corre el script y lee el error. La cuarta es que una sola instrucción desata muchos pasos, y cada paso gasta cuota.
+
+El trabajo de ustedes también cambia. En el chat uno conversa. Con un agente uno encarga, pone límites y verifica, como haría con un asistente de investigación recién llegado que es rápido, sabe mucho y no conoce el proyecto. Ese asistente tiene además mala memoria, porque cada conversación nueva empieza en blanco. La documentación de Antigravity lo dice en una línea: los agentes no recuerdan las conversaciones \rf{A14}. Casi todo lo que sigue son maneras de dejar escrito en archivos lo que el agente no va a recordar.
+
+Les debo una advertencia de estadístico a estadísticos. El agente escribe con la misma seguridad una cifra que calculó y una que supuso. Por eso en esta guía ninguna cifra se acepta sin el archivo del que salió.
+
+\section{Instalar Antigravity y abrir la primera sesión}
+
+\subsection{Cuál Antigravity}
+
+Antigravity es hoy una familia de cuatro productos que comparten el mismo agente. Hay una aplicación de escritorio, un cliente de terminal, extensiones para editores y un SDK de Python \rf{A1}. Para este curso escogí la aplicación de escritorio, que la documentación llama Antigravity App, y tengo cuatro razones. Se instala con un instalador corriente en Windows y en Mac \rf{A3}. Desde mayo de 2026 es una aplicación independiente que no trae editor de código, de modo que no hay que aprender a manejar uno \rf{A2}. Tiene un panel de revisión donde se ven los cambios del agente y se hace el commit sin escribir comandos de git \rf{A12}. Y los permisos del agente, que son lo que más me importa, están documentados para ella con nombres claros \rf{A9}.
+
+Esa elección tiene un costo con los cuadernos. En la aplicación el agente puede crear y modificar un \cod{.ipynb}, pero no ejecuta celdas una por una. Corre el cuaderno entero desde la terminal y después lee las salidas \rf{A11}. Como yo de todos modos trabajo con scripts, ese límite no me estorba, y en la sección 9 les cuento cómo convivir con él. Sus cuadernos de Colab y de Jupyter los siguen abriendo donde siempre.
+
+\subsection{Qué cuenta usar}
+
+Entren con su cuenta personal de Google, la de \cod{@gmail.com}. Las cuentas personales pueden usar Antigravity en cualquier plan, incluido el gratuito \rf{A6}. La cuenta institucional es una cuenta de Google Workspace, y esas reciben por defecto solo una cuota inicial limitada que el administrador puede apagar \rf{A7}. La documentación no nombra las cuentas de Workspace para educación, así que no puedo decirles cuánto rendiría el correo de la universidad. Hay dos requisitos más. Hay que ser mayor de 18 años, y Colombia está en la lista de países admitidos \rf{A6}.
+
+\subsection{Instalación, paso a paso}
+
+\begin{enumerate}
+\item Descarguen el instalador desde \url{https://antigravity.google/download} \rf{A4}. Sirve en Windows 10 de 64 bits, en Windows 11 y en macOS 13 (Ventura) o posterior \rf{A3}.
+\item En Windows, ejecuten el \cod{.exe} y sigan el asistente. En Mac, abran \cod{Antigravity.dmg} y arrastren \ui{Antigravity} a la carpeta \ui{Applications} \rf{A3}.
+\item Abran la aplicación y pulsen \ui{Sign in}. Se abre el navegador. Entren con la cuenta personal y el navegador los devuelve a la aplicación \rf{A4}.
+\item La aplicación pregunta qué describe mejor su trabajo. Escojan \ui{Data \& Analytics}, que da la misma disposición de pantalla que \ui{Software Engineering} y es la que usa esta guía \rf{A3}. Después aparece el aviso \ui{Terms \& Data Use}. Antes de aceptarlo, lean la sección 3.
+\item Abran \ui{Settings}. En la sección \ui{Account}, apaguen \ui{Enable Telemetry} \rf{A16}. En \ui{Global Permissions}, miren que \ui{Permission Preset} esté en \ui{Default} o en \ui{Request Review} \rf{A9}. La sección 3 explica las dos cosas.
+\end{enumerate}
+
+\subsection{El primer proyecto}
+
+Antes de abrir la aplicación, dejen lista la carpeta. Creen el repositorio en GitHub, clónenlo en su computador y copien adentro las cuatro plantillas de la sección 12. Llenen a mano el primer bloque de \cod{AGENTS.md}, el que dice cuál es la pregunta, de dónde salen los datos y qué se entrega. Son diez minutos, y de ese bloque depende que el agente entienda para qué trabaja. Hagan un commit con todo eso.
+
+Ahora sí, en la aplicación \rf{A3}:
+
+\begin{enumerate}
+\item Pulsen el ícono \ui{New Project} de la barra izquierda, que es una carpeta con un signo más. Pulsen \ui{Add Folder}, escojan la carpeta del proyecto y pulsen \ui{Create}. Abran solo esa carpeta, nunca Documentos ni el Escritorio completos.
+\item Al empezar la conversación, la aplicación deja escoger entre \ui{Local mode} y \ui{New worktree mode}. Escojan \ui{Local mode}, que trabaja directamente en su carpeta.
+\item Escriban el primer mensaje y pulsen Enter. El primero mío siempre pide leer y no tocar:
+\end{enumerate}
+
+\begin{codigo}
+\begin{Verbatim}
+Lee AGENTS.md y docs/TORRE_DE_CONTROL.md. Dime en tres líneas dónde estamos
+y qué reglas tiene este proyecto. No toques nada todavía.
+\end{Verbatim}
+\end{codigo}
+
+Tres controles de la aplicación les van a servir desde el primer día \rf{A12}. El botón \ui{Review} del panel \ui{Overview} abre el panel de revisión, donde \ui{Agent Edits} muestra los archivos que el agente modificó en la conversación. El signo \ui{+} del panel lateral abre una terminal o un archivo. Y \cmd{Ctrl + K}, o \cmd{Cmd + K} en Mac, busca en las conversaciones anteriores.
+
+La aplicación tiene además el comando \cmd{/plan}. Con él, el agente lee archivos y hace preguntas sin modificar nada, escribe un plan, y solo ejecuta cuando ustedes pulsan \ui{Proceed} \rf{A13}. Úsenlo las primeras veces, mientras aprenden a redactar encargos.
+
+\subsection{Cómo rendir una cuota que no tiene cifra}
+
+El plan gratuito trae una cuota que se renueva cada semana, y Google no publica de cuánto es \rf{A5}. La página de planes dice que el límite depende del trabajo que hace el agente y no del número de mensajes, que una tarea compleja gasta más y que los límites pueden cambiar \rf{A5}. Los créditos para seguir trabajando después del límite son de los planes de pago, así que en el gratuito toca esperar la renovación \rf{A5}. El consumo se ve en \ui{Settings}, en la parte de \ui{Models} \rf{A16}.
+
+Con esas reglas, yo cuidaría la cuota así:
+
+\begin{itemize}
+\item \textbf{Un encargo completo en vez de veinte mensajes sueltos.} El agente que entiende la tarea a la primera trabaja menos. La sección 5 enseña a escribirlo.
+\item \textbf{Muestras antes que archivos enteros.} Pídanle que mire el esquema y las primeras filas de la tabla, y que el resto lo procese el script.
+\item \textbf{Nada de flotas.} Una vez lancé una flota de agentes y agotó mi uso. La lección que quedó anotada fue trabajar por partes.
+\item \textbf{Lo mecánico lo hacen ustedes.} Renombrar tres archivos o correr un script que ya existe no necesita agente.
+\item \textbf{Miren el consumo antes de una sesión larga,} y no dejen la entrega para la última semana. Si la cuota se acaba un jueves, vuelve la semana siguiente.
+\item \textbf{La torre de control al día.} Si la cuota se corta a mitad de una tarea, la torre les deja seguir a mano o en otra herramienta. La sección 6 trata de eso.
+\end{itemize}
+
+\section{Antes de dejarlo actuar: seguridad y privacidad}
+
+Esta sección va antes que las técnicas porque un descuido aquí cuesta más que un mal encargo. Los términos de Antigravity dicen que el usuario es el único responsable de las acciones que realiza el agente \rf{A15}.
+
+\subsection{Permisos: nada de modos amplios}
+
+La aplicación tiene cuatro preajustes de permisos \rf{A9}. Los resumo como los describe la documentación.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\bfseries}l l X l}
+\toprule
+Preajuste & Sandbox & Comandos de terminal & Archivos\\
+\midrule
+Request Review & apagado & pregunta siempre & solo el proyecto\\
+Default & encendido & libres dentro del sandbox; pregunta para salir & proyecto y temporales\\
+Auto & encendido & libres dentro; fuera, decide una revisión automática & proyecto y temporales\\
+\color{rojo}Turbo & apagado & sin restricción & todo el disco\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Para este curso valen dos, \ui{Default} y \ui{Request Review}. El sandbox es un encierro para los comandos. Adentro no hay red por defecto, y quedan bloqueados archivos sensibles como \cod{.env} y la carpeta \cod{~/.ssh} \rf{A10}. Por eso, cuando el agente quiera instalar un paquete, la aplicación les va a pedir permiso \rf{A9}. Lean qué va a instalar antes de aprobar.
+
+En Windows hay una diferencia que deben conocer. El sandbox exige Windows 11 24H2 con la actualización de agosto de 2026 o una posterior \rf{A10}. Sin sandbox, \ui{Default} se comporta como \ui{Request Review} y el agente pide aprobación para cada comando \rf{A9}. Es más lento, y a cambio ustedes leen cada comando antes de que corra.
+
+\ui{Turbo} no se usa. Apaga el sandbox, deja correr cualquier comando y abre todo el disco \rf{A9}. En diciembre de 2025 la prensa contó el caso de un desarrollador que, con ese modo encendido, pidió limpiar una caché y perdió una unidad de disco completa \rf{P1}. \ui{Auto} tampoco lo recomiendo aquí, porque deja en manos de una revisión automática lo que corre fuera del sandbox \rf{A9}. Yo probé algo parecido. Una noche aprobé de antemano todo lo que saliera, y al día siguiente lo retiré y volví a la regla de que nada se aprueba sin mi palabra explícita.
+
+Hay un ajuste más que ayuda. Si ven \ui{Plan Review Policy} en \ui{Settings}, déjenlo en \ui{Always Ask}, que es la opción que la documentación recomienda \rf{A17}.
+
+\subsection{Git y una copia antes de empezar}
+
+Git es el botón de deshacer de ustedes. Antes de cada sesión, dejen todo con commit. Después de cada etapa que funcione, otro commit. Así un mal paso del agente se puede devolver. El panel de revisión permite descartar cambios archivo por archivo y hacer el commit ahí mismo \rf{A12}.
+
+Git solo protege lo que está en git, y sus datos crudos no van a estar. Por eso, antes de la primera sesión, copien la carpeta completa del proyecto a otro lugar del disco o a una memoria. En el \cod{AGENTS.md} de la plantilla hay además una regla que nació de mis limpiezas de disco. Mover es reversible y borrar no, así que el agente no borra: mueve a una carpeta \cod{_papelera/} y avisa.
+
+El \cmd{git push} lo dan ustedes. En mis proyectos, publicar, enviar y gastar esperan mi palabra, y el último clic es mío. Antes del push, miren dos cosas en la lista de archivos: que no vaya ninguna llave y que no vaya ningún archivo de datos.
+
+\subsection{Llaves y secretos fuera del repositorio}
+
+Las llaves de cualquier servicio viven en un archivo \cod{.env} que nunca entra a git. Tampoco se pegan en la conversación. Si una tarea necesita una llave, el agente deja el comando listo y la llave la teclean ustedes. Este es el \cod{.gitignore} mínimo del proyecto:
+
+\begin{codigo}
+\begin{Verbatim}
+datos/
+.env
+_papelera/
+\end{Verbatim}
+\end{codigo}
+
+\subsection{Privacidad: lo que el agente ve puede salir de su computador}
+
+\begin{cajaroja}{Datos personales o de salud sin anonimizar no entran a la carpeta del agente}
+Los términos de Antigravity dicen que el servicio registra las interacciones, que Google las usa para evaluar, desarrollar y mejorar sus productos y su tecnología de aprendizaje automático, y que empleados y contratistas de Google pueden verlas y revisarlas \rf{A15}. Piden además no enviar información confidencial ni datos que uno no querría que viera un revisor \rf{A15}. Esos términos no distinguen entre el plan gratuito y los planes personales de pago.
+
+\smallskip
+\textbf{Lo que se puede cambiar.} En \ui{Settings}, sección \ui{Account}, está el interruptor \ui{Enable Telemetry} \rf{A16}, y la documentación dice que uno puede dejar de compartir datos en cualquier momento \rf{A6}. Apáguenlo. No se confíen de ese ajuste, por dos razones. Los términos aclaran que, aun con la telemetría apagada, Google sigue usando los datos para prestar el servicio \rf{A15}. Y la documentación no detalla qué deja de recogerse al apagarla \rf{A16}.
+
+\smallskip
+\textbf{La regla del curso.} Con tablas públicas trabajen tranquilos. Si su proyecto usa datos de personas, anonimícenlos primero con un script propio, fuera de la carpeta que abre el agente, o denle al agente una muestra ficticia con las mismas columnas.
+\end{cajaroja}
+
+Queda un riesgo que viene de afuera. Una página web o un archivo descargado pueden traer texto escrito para que el agente lo obedezca. La plantilla de \cod{AGENTS.md} tiene una regla para eso: lo que llega de afuera son datos, y si trae instrucciones el agente no las sigue y les avisa.
+
+\section{Las reglas del proyecto: \texttt{AGENTS.md}}
+
+\cod{AGENTS.md} es un archivo de texto con las reglas permanentes del proyecto. Antigravity lo lee solo, sin que ustedes se lo pidan, cuando está en la carpeta del proyecto o en una carpeta superior hasta la raíz del repositorio \rf{A8}. El archivo se mantiene activo durante toda la conversación y no necesita ningún encabezado especial \rf{A8}. Pónganlo en la raíz del repositorio, porque los que están en subcarpetas no se cargan \rf{A8}.
+
+El archivo existe porque el agente olvida. Lo que ustedes le explican hoy en el chat no llega a la conversación de mañana, y lo que está en \cod{AGENTS.md} sí. El mismo archivo sirve además para cambiar de herramienta, porque Codex también lo lee \rf{C4}, y Claude Code lo lee cuando el proyecto no tiene un \cod{CLAUDE.md} \rf{K1}. En uno de mis proyectos lo mantengo por esa razón.
+
+Tiene que ser corto. Antigravity recorta cualquier archivo de reglas que pase de 24.000 bytes \rf{A8}, y un agente con cuatro páginas de reglas atiende peor que uno con una. La plantilla de la sección 12 ocupa una página y tiene cinco bloques: qué es el proyecto, dónde está cada cosa, cómo se corre, las reglas que no se negocian y cómo trabajamos. Al final lleva una lista de trampas que empieza vacía.
+
+Las reglas que no se negocian son las mías, y cada una viene de varios proyectos:
+
+\begin{itemize}
+\item \textbf{Nada se inventa.} Ni datos, ni cifras, ni nombres de columnas, ni referencias. Lo que no se confirmó se escribe «por confirmar». Es la regla que más repito.
+\item \textbf{Las cifras salen de archivos.} Cada número lo genera un script y queda en \cod{resultados/}. Al reportarlo, el agente dice si lo recalculó, lo leyó o no pudo.
+\item \textbf{Los datos reales, fuera de git.} Los crudos no se editan y no se suben. Un documento dice cómo volver a bajarlos.
+\item \textbf{Los secretos, fuera del repositorio.} El agente no lee ni imprime llaves.
+\item \textbf{El último clic es de la persona.} Publicar, enviar, instalar fuera del entorno y hacer push esperan la palabra de ustedes.
+\item \textbf{Lo no confirmado se marca.} Vale para una cifra, para una fecha y para un «está corriendo».
+\end{itemize}
+
+Aunque las reglas estén en el archivo, yo repito a mano las más importantes en cada encargo. La plantilla del encargo hace lo mismo con su primera regla.
+
+El archivo crece con los errores. Cuando corrijan al agente por algo que puede repetirse, agreguen una línea a «Trampas que ya nos pasaron». Antigravity tiene para eso el comando \cmd{/learn}, que propone reglas a partir de las correcciones de la sesión y solo cambia archivos después de que ustedes aprueban \rf{A14}. Para saber si el agente leyó las reglas, abran una conversación nueva y pídanle que las resuma en cinco líneas.
+
+\section{El encargo}
+
+Un encargo es el primer mensaje de una sesión, escrito con calma y completo. Yo antes dictaba funciones y comandos uno por uno. Hoy dicto criterios y apruebo por etapas. Redacto el encargo fuera del agente, lo guardo en un archivo, y después mis mensajes son cortos, del tipo «aprobada» o «sí, lánzalo».
+
+Mis encargos tienen siempre el mismo esqueleto. Los títulos cambian de palabra y los campos se repiten:
+
+\begin{itemize}
+\item \textbf{Para qué sirve.} Una o dos frases sobre la decisión o la entrega que depende del trabajo.
+\item \textbf{Qué leer primero,} con rutas. El agente llega sin contexto.
+\item \textbf{Reglas} numeradas, las propias de esta tarea.
+\item \textbf{Pasos} numerados.
+\item \textbf{Qué no puede tocar.} Carpetas y archivos con nombre, y qué hacer si necesita tocarlos.
+\item \textbf{Cuándo está hecho,} con condiciones que se comprueban con un comando o abriendo un archivo. «Que quede bien» no sirve como condición.
+\item \textbf{Qué entrega y en qué ruta.}
+\end{itemize}
+
+A ese esqueleto le agrego una parada donde la decisión es mía. No uso el modo de planear de mi herramienta. Lo que pido es que el agente se detenga en un punto concreto, por ejemplo con el conteo de filas antes de filtrar, o con el inventario antes de mover archivos. En los trabajos mecánicos con buenas condiciones de terminado, el agente va directo.
+
+Hay una falla que se me repitió unas ocho veces. El encargo, escrito de memoria, suponía archivos o rutas que no existían en el disco, y el agente los inventaba o se perdía. Por eso la plantilla trae la regla «si una ruta de este encargo no existe, para y pregunta».
+
+\newpage
+\begin{caja}{Ejemplo de encargo completo (proyecto inventado para esta guía)}
+\begin{Verbatim}
+# Encargo · Limpieza y línea base
+Fecha: 2026-12-01 · De: equipo Arriendos · Para: el agente
+
+## Para qué sirve
+Dejar la tabla pública de arriendos lista para modelar, y una línea base contra la
+que se compare cualquier modelo posterior del proyecto final.
+
+## Lee primero
+1. `AGENTS.md`
+2. `docs/TORRE_DE_CONTROL.md`
+3. `docs/DATOS.md` (fuente, fecha de descarga y diccionario de columnas)
+4. Las primeras 20 filas de `datos/crudos/arriendos.csv`. No cargues el archivo entero.
+
+## Reglas
+1. Valen todas las de `AGENTS.md`.
+2. Ninguna fila se elimina sin contarla: cada filtro anota cuántas entran y cuántas salen.
+3. El conjunto de prueba se separa una sola vez, con la semilla 2026.
+4. Si una ruta o una columna de este encargo no existe, no la supongas: para y pregunta.
+
+## Pasos
+1. Escribe `scripts/01_limpiar.py`: lee el crudo, corrige tipos, trata faltantes y
+   duplicados, y guarda `datos/procesados/arriendos_limpio.csv` y
+   `resultados/01_limpieza.json` con el conteo de filas de cada filtro.
+2. Escribe `scripts/02_linea_base.py`: separa 80/20 y evalúa dos líneas base para
+   `canon_mensual`: la mediana del entrenamiento, y una regresión lineal con `area_m2`
+   y `estrato`.
+3. Guarda el error absoluto medio de las dos, en entrenamiento y en prueba, en
+   `resultados/02_linea_base.json`, y la figura de observado contra predicho en
+   `resultados/02_linea_base.png`.
+
+## Qué no puedes tocar
+- `datos/crudos/` (solo lectura), `docs/REGLA_DE_DECISION.md` y `cuadernos/`.
+- No instales nada que no esté en `requirements.txt` sin preguntar. Sin `git push`.
+
+## Para y avísame cuando
+- Termines el paso 1. Muéstrame el conteo y las reglas de limpieza, y sigue cuando
+  yo escriba «aprobada».
+
+## Está hecho cuando
+- [ ] `python scripts/01_limpiar.py` y `python scripts/02_linea_base.py` corren sin
+      errores desde una terminal nueva.
+- [ ] En `01_limpieza.json`, las filas que entran son las que salen más las descartadas.
+- [ ] Correr dos veces produce el mismo `02_linea_base.json`.
+- [ ] Abriste la figura, y los ejes tienen nombre y unidades que se leen.
+
+## Qué entregas y dónde
+- Los dos scripts, los dos `.json` y la figura, en las rutas de arriba.
+- `docs/encargos/2026-12-01_limpieza_y_linea_base_REPORTE.md` con: qué hiciste, de qué
+  archivo sale cada cifra, qué no pudiste comprobar y qué espera decisión nuestra.
+- La torre actualizada y una entrada nueva en la bitácora.
+\end{Verbatim}
+\end{caja}
+
+\subsection{El puntero de una línea}
+
+Guarden cada encargo en \cod{docs/encargos/}, con la fecha en el nombre. Con el encargo en disco, el primer mensaje de la sesión es una sola línea:
+
+\begin{codigo}
+\begin{Verbatim}
+Ejecuta el encargo docs/encargos/2026-12-01_limpieza_y_linea_base.md
+\end{Verbatim}
+\end{codigo}
+
+Ese hábito tiene tres ventajas. El encargo queda en git junto al trabajo que produjo. El reporte puede citarlo, y el encargo siguiente puede decir «sigue al del 1 de diciembre, valen las mismas reglas». Y si se acaba la cuota, el mismo archivo sirve en otra herramienta sin cambiarle nada.
+
+\section{La torre de control en markdown}
+
+\subsection{El problema que resuelve}
+
+Trabajar con un agente tiene tres fugas. El agente olvida todo entre una conversación y la siguiente. Dos sesiones no se ven entre sí, aunque trabajen sobre la misma carpeta. Y las decisiones de ustedes se quedan en un chat que nadie vuelve a abrir. Al tercer día uno ya no sabe qué se hizo, qué se decidió ni por dónde seguir, y el agente menos.
+
+La torre de control es un archivo markdown dentro de la carpeta del proyecto que tapa las tres fugas. Guarda el estado para quien abra una sesión nueva. Sirve de canal entre sesiones que no se ven. Y registra las decisiones con las palabras de quien las tomó, de modo que quedan como autorización escrita.
+
+La primera que aparece en mis archivos es del 2 de noviembre. Yo tenía un chat que planeaba y no veía el disco, y un agente que ejecutaba y no veía el chat. Les dejé un archivo en la carpeta para que se hablaran por ahí. Desde entonces la he usado en cinco grupos de proyectos, con cuatro formas distintas. La que les doy es la más sencilla, la de un solo escritor.
+
+\subsection{Cómo es el archivo}
+
+El archivo tiene dos mitades separadas por una línea. Arriba está el \textbf{tablero}, que dice cómo está el proyecto hoy y se reescribe cada vez que algo cambia. Abajo está la \textbf{bitácora}, que cuenta cómo se llegó hasta ahí y solo crece por el final.
+
+El tablero tiene pocas secciones, y cada una responde una pregunta. Las que más trabajan son cuatro. «Estado en una frase» obliga a resumir. «Hecho» pide el archivo o el commit que lo prueba. «Siguiente paso exacto» pide un comando o un archivo, para que la sesión de mañana arranque sin pensar. «Decisiones abiertas» guarda lo que espera la palabra de ustedes.
+
+\subsection{Las reglas de escritura}
+
+La torre funciona por sus reglas, que van escritas en el propio archivo para que el agente las lea.
+
+\begin{enumerate}
+\item \textbf{El tablero va arriba y dice el presente.} Se reescribe cada vez que algo cambia, para que quien llegue lea primero el estado de hoy.
+\item \textbf{La bitácora solo se añade.} Nadie edita ni borra una entrada. Una corrección es una entrada nueva que cita la anterior. Así el agente no puede arreglar el pasado, y cuando trabajen en pareja ninguno pisa lo que escribió el otro.
+\item \textbf{Cada entrada lleva fecha, hora, autor y tipo.} El tipo es una de seis palabras: HECHO, RESULTADO, DECISIÓN, BLOQUEO, PREGUNTA o AVISO. El cuerpo dice en pocas líneas qué pasó, cuál es la evidencia y qué necesita.
+\item \textbf{«Está corriendo» solo se escribe si se comprobó,} y se anota la hora. Esta regla nació de un susto. Una sesión me dijo que estaba esperando una medición, y la vigilancia no encontró ningún proceso vivo. Desde ese día, quien afirma que algo corre tiene que haberlo visto correr en ese momento.
+\item \textbf{Las decisiones se copian con comillas.} Cuando ustedes aprueban algo, el agente lo anota como DECISIÓN con sus palabras literales. Mis propias torres casi no las escribo yo, y aun así mis decisiones están ahí textuales.
+\item \textbf{Sobre una decisión abierta nadie avanza.} El agente la anota y sigue con otra cosa.
+\end{enumerate}
+
+\subsection{Abrir y cerrar una sesión}
+
+Al abrir, la primera orden es leer la torre. El agente la lee completa y les dice en tres líneas dónde está el proyecto antes de tocar nada. Si el resumen no coincide con lo que ustedes recuerdan, corrijan la torre antes de seguir.
+
+Al cerrar, el agente actualiza el tablero, agrega su entrada a la bitácora y ustedes hacen commit. Yo lo pido así:
+
+\begin{codigo}
+\begin{Verbatim}
+Cierra la sesión: actualiza el tablero de la torre, agrega la entrada de bitácora
+con su evidencia y dime qué quedó sin comprobar. No hagas push.
+\end{Verbatim}
+\end{codigo}
+
+No esperen al final para escribir. La cuota puede cortarse a mitad de una tarea, así que pidan la entrada de bitácora al terminar cada etapa del encargo.
+
+La torre se desgasta, y a mí me pasó de dos maneras. En un proyecto el tablero dejó de actualizarse y el estado vivo quedó regado en la bitácora, que ya nadie leía entera. En otro hubo dos copias del archivo que decían cosas distintas. De ahí salen dos cuidados. Al cerrar, reescriban siempre «Estado en una frase» y «Siguiente paso exacto». Y tengan una sola torre, en \cod{docs/} y dentro de git.
+
+\begin{caja}{Ejemplo de torre llena (proyecto, nombres y cifras inventados para esta guía)}
+\begin{Verbatim}
+# Torre de control · Arriendos (proyecto final)
+Última actualización: 2026-12-03 21:40
+
+## Cómo se usa
+(las siete reglas de la plantilla, sin cambios)
+
+## Estado en una frase
+Tabla limpia y línea base listas; falta fijar la regla de decisión antes de probar modelos.
+
+## Fechas que mandan
+| Fecha | Qué vence |
+|---|---|
+| 2026-12-12 | Entrega del proyecto final |
+
+## Hecho (con el archivo o el commit que lo prueba)
+- Limpieza: `scripts/01_limpiar.py` y `resultados/01_limpieza.json` (commit a41c9e2)
+- Línea base: `scripts/02_linea_base.py` y `resultados/02_linea_base.json` (commit 7be03d5)
+
+## En curso (qué, hasta dónde llegó, qué falta)
+- Nada corriendo. Comprobado el 2026-12-03 a las 21:38.
+
+## Siguiente paso exacto (el comando o el archivo por donde seguir)
+Escribir `docs/REGLA_DE_DECISION.md` y hacerle commit antes de correr un modelo nuevo.
+
+## Decisiones tomadas (fecha, quién, con sus palabras, y por qué)
+- 2026-12-02 · Laura: «Las filas sin área se descartan y se cuentan». Son pocas, y el
+  área es la variable principal.
+
+## Decisiones abiertas (las toman Laura y Andrés)
+- ¿Se modela el canon o su logaritmo?
+
+## Lo que no sirvió (para no repetirlo)
+- Leer el CSV con el separador por defecto. Venía con punto y coma y cargaba una columna.
+
+## Cómo correr (comandos; variables de entorno sin sus valores)
+python scripts/01_limpiar.py
+python scripts/02_linea_base.py
+
+---------------- BITÁCORA (solo agregar al final)
+### 2026-12-01 19:10 · Andrés · DECISIÓN
+«Aprobada la limpieza como está en el conteo.» Evidencia: `resultados/01_limpieza.json`.
+
+### 2026-12-02 20:05 · Antigravity · RESULTADO
+Línea base lista. Error absoluto medio en prueba: mediana, 412.000 pesos; regresión
+lineal, 298.000 pesos. Evidencia: `resultados/02_linea_base.json`, recalculado al correr
+el script dos veces. Necesita: que una persona mire `resultados/02_linea_base.png`.
+
+### 2026-12-03 21:15 · Antigravity · AVISO
+Se acabó la cuota en el paso 2 del encargo de modelos. No quedó nada corriendo
+(comprobado a las 21:14). Lo escrito hasta ahí está en el commit c09d1f4.
+
+### 2026-12-03 21:40 · Laura, con Codex · HECHO
+Retomé desde esta torre. Leí `AGENTS.md` y el encargo, y actualicé el tablero.
+Evidencia: commit e5f7a10. Necesita: la decisión abierta sobre el logaritmo.
+\end{Verbatim}
+\end{caja}
+
+\subsection{Pasar de una herramienta a otra}
+
+La torre es lo que les permite cambiar de herramienta cuando se acaba la cuota. El estado del proyecto está en archivos de texto dentro de la carpeta, y no depende de la conversación ni de la marca del agente. Las dos últimas entradas del ejemplo muestran ese cambio. Una sesión se quedó sin cuota, dejó un AVISO con el commit, y otra herramienta retomó veinticinco minutos después leyendo los mismos archivos.
+
+Para eso sirve la última sección de la plantilla, «Cómo retomar desde otra sesión, cuenta o herramienta». Le dice al recién llegado qué leer, qué reglas respetar y cómo dejar constancia de que pasó por ahí. La escribí una sola vez en mis proyectos, y es la pieza que más se parece a lo que ustedes van a necesitar. También sirve cuando la herramienta nueva son ustedes mismos, trabajando a mano.
+
+\subsection{Cómo crece cuando hay varias sesiones}
+
+En pareja, la misma torre aguanta. Cada uno firma sus entradas, hace \cmd{git pull} antes de empezar y commit al terminar, y como la bitácora solo crece por el final, los cruces son raros.
+
+Con varias sesiones a la vez, la torre se divide. En mis primeros proyectos con agentes en paralelo, una sola sesión escribía la torre y las demás entregaban sus reportes en carpetas propias. Después tuve sesiones que necesitaban escribir al mismo tiempo, y empezaron a chocar. Ese día le di a cada una su torre y agregué un archivo común, el canal, que todas sincronizaban con git. El canal apareció unas tres horas después de la plantilla. Sus entradas son de pocas líneas, van dirigidas a alguien y llevan un tipo como LISTO, PREGUNTA o BLOQUEO. El detalle se queda en la torre de cada sesión, y cada archivo tiene un solo dueño.
+
+Para el proyecto final no necesitan nada de eso. Si un día lo necesitan, empiecen por la pregunta de quién escribe cada archivo.
+
+\section{Traspaso y relevo}
+
+El traspaso es la nota que deja una sesión para la siguiente. La torre dice cómo está el proyecto. El traspaso dice además cómo quedó el trabajo de hoy, con el detalle que mañana ya nadie recuerda. Yo lo escribo cuando la conversación se agotó, cuando voy a cambiar de herramienta o cuando otra persona va a seguir.
+
+Mis traspasos tienen casi siempre los mismos campos y en el mismo orden. Empiezan con el estado en una frase. Siguen lo hecho con su prueba, lo que está en curso y el siguiente paso exacto. Después van las decisiones con su porqué y lo que espera decisión mía. Cierran con lo que no se pudo comprobar, lo que ya se intentó y no sirvió, los archivos que hay que leer primero y cómo correr. La plantilla de la sección 12 los trae todos.
+
+Dos campos merecen cuidado. «Lo que ya se intentó y no sirvió» evita que la sesión de mañana gaste cuota repitiendo el mismo camino. «Siguiente paso exacto» tiene que ser un comando o un archivo. Si dice «seguir con el modelo», pidan que lo reescriban.
+
+El traspaso lo redacta el agente y lo revisan ustedes. Pídanlo así, y léanlo antes de cerrar:
+
+\begin{codigo}
+\begin{Verbatim}
+Prepara el traspaso para otra sesión con la plantilla docs/traspasos/TRASPASO.md.
+Guárdalo en docs/traspasos/ con la fecha de hoy. Donde tengas una cifra, pon el archivo.
+\end{Verbatim}
+\end{codigo}
+
+La cabecera de mis traspasos lleva una frase que resuelve las dudas: donde hay un archivo de resultados, ese archivo manda sobre lo que diga la nota. La plantilla termina con el primer mensaje para la sesión siguiente, listo para copiar. Antigravity guarda el historial de conversaciones y deja buscar en él \rf{A12}, pero yo no me apoyo en eso, porque el historial no viaja a otra herramienta ni al computador de su compañero.
+
+En un proyecto pequeño y de una sola persona, la torre bien cerrada puede bastar. Escriban un traspaso cuando cambien de herramienta, cuando su pareja reciba el trabajo o cuando vayan a dejarlo quieto más de unos días.
+
+\section{Verificar}
+
+Verificar es la parte del trabajo que no se delega entera. El agente ayuda a comprobar, y la decisión de creer es de ustedes. Tengo cinco hábitos.
+
+\textbf{Correr de principio a fin, y primero en pequeño.} Antes de lanzar algo grande pido la prueba con una muestra. Mi instrucción en un proyecto fue verificar de punta a punta con 3 tareas antes de lanzar las 200. Para ustedes, eso es correr todo con 500 filas antes de correrlo con la tabla completa, y hacerlo desde una terminal nueva, donde no queda ninguna variable de la sesión anterior.
+
+\textbf{Cada cifra sale de un archivo.} El informe y el cuaderno final leen los números de \cod{resultados/}, y nadie los copia a mano. En un artículo con cientos de cifras, yo hice que cada una entrara al texto por una clave que la leía de un archivo, con una prueba que exigía que todas estuvieran llenas. A cada número que el agente les reporte, pregúntenle cómo lo obtuvo. Hay tres respuestas válidas: lo recalculé, lo leí de un resumen, o no pude. Lo que solo se leyó no cuenta como comprobado. Y si un número nuevo contradice uno anterior, se reporta tal cual y arriba del informe.
+
+\textbf{Mirar las figuras como lector.} Abran el PNG. Yo tuve que regenerar una figura porque el texto salía a 4 o 5 puntos. Miren ejes, unidades, leyenda y tamaño de letra. Antes de cualquier modelo, pidan también ver el dato crudo.
+
+\textbf{Un segundo testigo.} El que hizo el trabajo no es buen juez de su trabajo, y eso vale para el agente. Ustedes tienen cuatro testigos baratos:
+\begin{itemize}
+\item Un clon limpio. Clonen el repositorio en otra carpeta, bajen los datos como dice \cod{docs/DATOS.md} y corran todo. A mí un clon limpio me encontró un error real.
+\item Su pareja, corriendo lo mismo en su computador.
+\item Una conversación nueva que no participó. Denle solo los resultados y el encargo, y empiecen con «No participaste en generar esto».
+\item Una segunda cuenta hecha por otro camino. Calculen a mano, con veinte filas en una hoja de cálculo, la misma métrica que reporta el script.
+\end{itemize}
+
+\textbf{Decir lo que no se pudo comprobar.} Mis reportes de varios proyectos tienen una sección con ese título, junto a otra con las decisiones que esperan mi aprobación. La plantilla del encargo pide las dos.
+
+Al terminar una tarea, Antigravity escribe un resumen de los cambios que llama \emph{walkthrough} \rf{A18}. Léanlo como punto de partida para revisar. Lo escribió el mismo agente que hizo el trabajo, así que no cuenta como segundo testigo.
+
+\section{Lo propio de ciencia de datos}
+
+\subsection{Cuadernos}
+
+Yo casi no edito cuadernos con el agente. En las sesiones que revisé para esta guía no hay una sola edición de cuaderno. Mi trabajo va en scripts numerados, con un archivo de configuración que es la única fuente de las rutas. El cuaderno me aparece en dos lugares: como punto de partida que después se vuelve scripts, o como producto para la clase. Los cuadernos de este taller, por ejemplo, se generan con un script.
+
+Para ustedes, que piensan en cuadernos, propongo un reparto. El agente trabaja en \cod{scripts/}. El cuaderno final es delgado: importa los scripts, lee \cod{resultados/} y muestra tablas y figuras con su explicación. Ese cuaderno lo corren ustedes en Jupyter o en Colab, donde siempre.
+
+El reparto encaja con lo que hace la herramienta. En la aplicación de Antigravity, el agente puede crear un cuaderno y modificar sus celdas, pero no las ejecuta de forma interactiva. Para correrlo usa la terminal, con un comando como este \rf{A11}:
+
+\begin{codigo}
+\begin{Verbatim}
+jupyter nbconvert --to notebook --execute --inplace cuadernos/final.ipynb
+\end{Verbatim}
+\end{codigo}
+
+Hay otro detalle de la revisión. Las diferencias que muestra Antigravity entre un turno y otro quitan las salidas de las celdas, así que ahí solo verán cambios de código y de texto \rf{A11}. El visor de la aplicación sí muestra el cuaderno con sus salidas de texto, sus errores y sus imágenes \rf{A11}. Si un día el agente tiene que tocar un cuaderno, hagan commit antes, pídanle que lo corra entero después y ábranlo ustedes.
+
+\subsection{Datos que no caben en git}
+
+Los datos se quedan en el disco, y en git queda la manera de regenerarlos. En mis proyectos hay carpetas de varios gigas que git ignora, junto a un script de descarga y un documento con la fuente, la fecha y la licencia. Para ustedes ese documento es \cod{docs/DATOS.md}, con el enlace de la tabla pública, la fecha en que la bajaron y el diccionario de columnas.
+
+Las tablas intermedias funcionan como caché. Si \cod{01_limpiar.py} guarda su salida en \cod{datos/procesados/}, el paso siguiente no repite la limpieza, y retomar después de un corte no cuesta nada en lo que ya estaba hecho.
+
+\subsection{Semillas y entorno fijo}
+
+Un resultado que cambia cada vez que se corre no se puede verificar. Usen una sola semilla, escrita en \cod{AGENTS.md}, y pásenla a todo lo que tenga azar: la partición, el modelo y el remuestreo. Una de las condiciones de terminado del encargo de ejemplo es que correr dos veces produzca el mismo archivo.
+
+El entorno también se fija. Guarden las versiones en \cod{requirements.txt} y escriban en \cod{AGENTS.md} cómo se crea y se activa el entorno. La documentación de Antigravity sobre cuadernos no explica cómo escoge el agente el entorno de Python \rf{A11}, así que díganselo ustedes. A mí me pasó que el agente usó el Python del sistema, que no tenía la librería.
+
+\subsection{La regla de decisión, escrita antes de ver el resultado}
+
+Antes de correr el experimento que importa, yo escribo cómo voy a decidir. Ustedes conocen la razón mejor que nadie: con el resultado a la vista, cualquiera encuentra un motivo para que gane su modelo favorito. En mis proyectos la regla queda en un archivo con su hora, sellada con una huella digital del texto, y mis programas se niegan a correr si falta mi aprobación escrita.
+
+La versión de ustedes es más liviana y tiene la misma idea. Escriban \cod{docs/REGLA_DE_DECISION.md} y háganle commit \emph{antes} de mirar el conjunto de prueba. La fecha del commit es el sello.
+
+\begin{caja}{Ejemplo de regla de decisión (inventado)}
+\begin{Verbatim}
+# Regla de decisión · fijada el 2026-12-04, antes de entrenar modelos nuevos
+- Métrica: error absoluto medio de `canon_mensual`, en pesos.
+- Datos: validación cruzada de 5 pliegues sobre el entrenamiento, semilla 2026.
+- Decisión: un modelo reemplaza a la regresión lineal si baja el error de validación
+  en más del 5 %. Si ninguno lo logra, se entrega la regresión lineal.
+- El conjunto de prueba se mira una sola vez, al final, con el modelo ya escogido.
+- Lo que ya se vio antes de escribir esto: el error de las dos líneas base en prueba.
+- Cambios: se agregan abajo como enmienda con fecha. Lo de arriba no se edita.
+\end{Verbatim}
+\end{caja}
+
+La línea «lo que ya se vio» es de honestidad. En uno de mis proyectos todas las reglas cierran con ella.
+
+\section{Cómo corregir al agente, y trampas que ya nos pasaron}
+
+Cuando el agente se equivoca, yo no lo regaño ni le repito la orden más fuerte. Le pido que se explique. Una de mis correcciones fue una pregunta: «¿Tú qué necesitas para hacer lo que debes hacer?». Otra fue «Háblame en español, es que no entiendo». Con la explicación se ve si al encargo le faltaba un dato o si el agente supuso algo.
+
+Cuando los arreglos se amontonan, corto. En un proyecto de datos el agente iba parche tras parche. Le escribí que detuviera los arreglos incrementales e hiciera un cálculo limpio desde cero, y eso lo arregló.
+
+Después de corregir, la corrección se vuelve regla. Va a «Trampas que ya nos pasaron» en \cod{AGENTS.md}, con la fecha, lo que pasó y lo que se hace ahora. Estas son trampas mías que les pueden pasar a ustedes:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash}p{0.44\linewidth} >{\RaggedRight\arraybackslash}X}
+\toprule
+\textbf{La trampa} & \textbf{Lo que la arregló}\\
+\midrule
+Dice que algo sigue corriendo y no lo comprobó & «Está corriendo» solo con comprobación y hora\\
+Rellena con ceros donde falló un cálculo, y el fallo no se ve & Prohibido rellenar; parar, reportar y reanudar desde lo guardado\\
+Falla una fuente de datos y usa otra sin avisar & Reportarlo de forma explícita en vez de cambiar en silencio\\
+Parche tras parche & Detener los arreglos y recalcular desde cero\\
+El encargo nombra rutas que no existen & Revisar el disco y preguntar antes de suponer\\
+Afirma cosas sobre el entorno o sobre fechas sin mirarlas & «Recalculada, leída o no pude» para cada afirmación\\
+Promete que termina pronto & Pedir la hora de fin y corregirla con lo que se mida\\
+Entrega figuras recargadas o con letra ilegible & Abrir la figura y pedir el rediseño\\
+Un promedio sin su conteo, o una categoría mal clasificada & Todo promedio se reporta con su número de casos; mirar el dato crudo\\
+Una copia de respaldo que quedó incompleta & Abrir el respaldo y comprobar que sirve\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{La alternativa: OpenAI Codex}
+
+\begin{cajamorada}{Codex, para cuando se acabe la cuota de Antigravity}
+\textbf{Qué es hoy.} Codex es el agente de programación de OpenAI. En el escritorio aparece como un modo dentro de la aplicación de ChatGPT, que se descarga para macOS y para Windows \rf{C3}.
+
+\smallskip
+\textbf{Qué se puede usar sin pagar.} La ruta gratuita es estrecha. El centro de ayuda dice que Codex está incluido en todos los planes de ChatGPT, y nombra el gratuito \rf{C2}. La página de precios, en cambio, promete para ese plan un solo modelo, a velocidad estándar, en la aplicación de escritorio y «sujeto a despliegue» \rf{C1}. Esa página no da cifras de uso para el plan gratuito \rf{C1}, y las tareas en la nube no están incluidas \rf{C2}. El primer plan cuya descripción nombra la terminal y la extensión de editor es Plus, de 20 dólares al mes \rf{C1}. En la práctica, puede que su cuenta todavía no lo tenga activo o que rinda poco. Pruébenlo antes de contar con él, y miren en \rf{C1} qué dice hoy.
+
+\smallskip
+\textbf{Cómo se entra.} Se instala la aplicación de escritorio de ChatGPT desde el sitio oficial, se inicia sesión con la cuenta de ChatGPT, se escoge \ui{Codex} y se abre la carpeta del proyecto \rf{C3}.
+
+\smallskip
+\textbf{Qué cambia frente a Antigravity.}
+\begin{itemize}
+\item \emph{Reglas.} Lee el mismo \cod{AGENTS.md}. Lo busca desde la raíz del proyecto, que normalmente es la raíz de git, hasta la carpeta de trabajo, y deja de sumar archivos al llegar a 32 KiB \rf{C4}. Si las reglas parecen viejas, reinicien Codex en la carpeta \rf{C4}.
+\item \emph{Permisos.} El modo que la documentación recomienda para casi todo se llama \ui{Ask for approval}, que deja trabajar dentro de la carpeta y se detiene antes de salir de ella \rf{C6}. La red viene apagada \rf{C5}. Una carpeta sin git arranca en solo lectura, que es otra razón para tener git \rf{C5}. El acceso total no se usa. En la terminal es la opción \cmd{--dangerously-bypass-approvals-and-sandbox}, que la propia documentación marca como no recomendada \rf{C5}.
+\item \emph{Encargo.} OpenAI recomienda que cada instrucción tenga meta, contexto, restricciones y condición de terminado \rf{C7}. Es el esqueleto de la sección 5 con otros nombres. También existe \cmd{/plan} para planear antes de ejecutar \rf{C7}.
+\item \emph{Git.} La documentación pide lo mismo que yo: trabajar en una rama, tener \cmd{git status} limpio antes de delegar, hacer commits frecuentes y revisar las diferencias \rf{C5}.
+\item \emph{Privacidad.} En las cuentas personales, compartir datos para mejorar los modelos viene encendido. Se apaga en ChatGPT web, en \ui{Settings}, \ui{Data controls}, \ui{Improve the model for everyone} \rf{C8}. La regla de los datos personales es la misma de la sección 3.
+\end{itemize}
+
+\smallskip
+\textbf{Lo que no comprobé.} No encontré confirmación oficial de que la terminal y la extensión funcionen hoy con el plan gratuito, ni una página oficial sobre cómo trata Codex los cuadernos \cod{.ipynb}. Con Codex, trabajen en scripts y consulten la documentación oficial antes de copiar un comando de un tutorial, porque sus opciones cambian seguido.
+\end{cajamorada}
+
+La tabla que sigue pone lado a lado las tres herramientas. Solo tiene las filas que pude confirmar en las tres documentaciones.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\RaggedRight\arraybackslash\bfseries}p{0.14\linewidth} >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}X}
+\toprule
+ & \textbf{Claude Code} & \textbf{Antigravity (App)} & \textbf{Codex}\\
+\midrule
+Archivo de reglas & \cod{CLAUDE.md}. Lee \cod{AGENTS.md} si no hay \cod{CLAUDE.md} \rf{K1} & \cod{AGENTS.md} o \cod{GEMINI.md}, en el proyecto y carpetas superiores \rf{A8} & \cod{AGENTS.md}, de la raíz de git a la carpeta actual \rf{C4}\\
+Planear sin tocar & Modo \cod{plan} \rf{K2} & \cmd{/plan} y botón \ui{Proceed} \rf{A13} & \cmd{/plan} \rf{C7}\\
+Permisos para empezar & \ui{Manual}: solo lee sin preguntar \rf{K2} & \ui{Default} o \ui{Request Review} \rf{A9} & \ui{Ask for approval} \rf{C6}\\
+Modo que no se usa & \cod{bypassPermissions} \rf{K2} & \ui{Turbo} \rf{A9} & Acceso total, sin sandbox ni aprobaciones \rf{C5}\\
+Sin pagar & El artículo de ayuda lo describe para planes de pago \rf{K3} & Plan gratuito con cuenta personal y cuota semanal sin cifra \rf{A5}\rf{A6} & Un modelo en la aplicación de escritorio, sujeto a despliegue \rf{C1}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Hay una diferencia de memoria que la tabla no recoge. Claude Code guarda por su cuenta notas entre sesiones \rf{K1}, y Antigravity no recuerda conversaciones \rf{A14}. Para Codex no lo comprobé. La torre de control cubre esa diferencia, porque el estado queda en un archivo que cualquiera de las tres puede leer.
+
+\section{Plantillas para copiar}
+
+Las cuatro plantillas están también como archivos sueltos en la carpeta \cod{plantillas/} que acompaña esta guía. Cópienlas así: \cod{AGENTS.md} en la raíz del repositorio, \cod{TORRE_DE_CONTROL.md} en \cod{docs/}, \cod{ENCARGO.md} en \cod{docs/encargos/} y \cod{TRASPASO.md} en \cod{docs/traspasos/}. Lo que va entre \cmd{< >} se reemplaza.
+
+\begin{caja}{\texttt{AGENTS.md} \textperiodcentered{} reglas permanentes del proyecto (sección 4)}
+\VerbatimInput{plantillas/AGENTS.md}
+\end{caja}
+
+\begin{caja}{\texttt{ENCARGO.md} \textperiodcentered{} el primer mensaje de una sesión (sección 5)}
+\VerbatimInput{plantillas/ENCARGO.md}
+\end{caja}
+
+\begin{caja}{\texttt{TORRE\_DE\_CONTROL.md} \textperiodcentered{} estado, canal y decisiones (sección 6)}
+\VerbatimInput{plantillas/TORRE_DE_CONTROL.md}
+\end{caja}
+
+\begin{caja}{\texttt{TRASPASO.md} \textperiodcentered{} la nota para la sesión de mañana (sección 7)}
+\VerbatimInput{plantillas/TRASPASO.md}
+\end{caja}
+
+\section{Referencias}
+
+Todas las páginas se consultaron el 28 de noviembre de 2026. Las de letra A son la documentación oficial de Google Antigravity, las C son de OpenAI, las K de Anthropic y la P es prensa.
+
+{\small
+\begin{description}[leftmargin=2.6em,labelwidth=2.1em,labelsep=0.5em,itemsep=1pt,font=\normalfont]
+\refitem{A1}{Antigravity, visión general y productos. \url{https://antigravity.google/docs/overview}}
+\refitem{A2}{Blog de Antigravity, «Introducing Google Antigravity 2.0», 19 de mayo de 2026. \url{https://www.antigravity.google/blog/introducing-google-antigravity-2}}
+\refitem{A3}{Antigravity, primeros pasos: requisitos, instalación, perfil y primer proyecto. \url{https://antigravity.google/docs/getting-started}}
+\refitem{A4}{Antigravity, instalación e inicio de sesión. \url{https://antigravity.google/docs/install}}
+\refitem{A5}{Antigravity, planes y cuotas. \url{https://antigravity.google/docs/plans.md}}
+\refitem{A6}{Antigravity, preguntas frecuentes: cuentas, edad, países y datos. \url{https://antigravity.google/docs/faq}}
+\refitem{A7}{Antigravity, cuentas de Google Workspace. \url{https://antigravity.google/docs/workspace/}}
+\refitem{A8}{Antigravity, reglas (\texttt{AGENTS.md}). \url{https://antigravity.google/docs/rules}}
+\refitem{A9}{Antigravity, permisos. \url{https://antigravity.google/docs/permissions}}
+\refitem{A10}{Antigravity, sandbox de terminal. \url{https://antigravity.google/docs/sandbox/}}
+\refitem{A11}{Antigravity, cuadernos de Jupyter. \url{https://antigravity.google/docs/jupyter-notebooks}}
+\refitem{A12}{Antigravity, funciones de la aplicación: panel de revisión, búsqueda, visores y terminal. \url{https://antigravity.google/docs/features}}
+\refitem{A13}{Antigravity, comando \texttt{/plan}. \url{https://antigravity.google/docs/plan/}}
+\refitem{A14}{Antigravity, comando \texttt{/learn}. \url{https://antigravity.google/docs/commands/learn/}}
+\refitem{A15}{Antigravity, términos de servicio. \url{https://www.antigravity.google/terms}}
+\refitem{A16}{Antigravity, ajustes. \url{https://antigravity.google/docs/settings.md}}
+\refitem{A17}{Antigravity, revisión de artefactos. \url{https://www.antigravity.google/docs/artifact-review}}
+\refitem{A18}{Antigravity, \emph{walkthrough}. \url{https://www.antigravity.google/docs/walkthrough}}
+\refitem{C1}{OpenAI, precios y planes de Codex. \url{https://learn.chatgpt.com/docs/pricing.md}}
+\refitem{C2}{OpenAI, centro de ayuda, «Using Codex with your ChatGPT plan». \url{https://help.openai.com/en/articles/11369540}}
+\refitem{C3}{OpenAI, aplicación de escritorio de ChatGPT. \url{https://learn.chatgpt.com/docs/app.md}}
+\refitem{C4}{OpenAI, \texttt{AGENTS.md} en Codex. \url{https://learn.chatgpt.com/docs/agent-configuration/agents-md.md}}
+\refitem{C5}{OpenAI, aprobaciones y seguridad del agente. \url{https://learn.chatgpt.com/docs/agent-approvals-security.md}}
+\refitem{C6}{OpenAI, modos de permisos. \url{https://learn.chatgpt.com/docs/permission-modes.md}}
+\refitem{C7}{OpenAI, buenas prácticas de Codex. \url{https://learn.chatgpt.com/guides/best-practices}}
+\refitem{C8}{OpenAI, centro de ayuda, controles de datos en ChatGPT. \url{https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt}}
+\refitem{K1}{Anthropic, cómo recuerda Claude Code el proyecto. \url{https://code.claude.com/docs/en/memory}}
+\refitem{K2}{Anthropic, modos de permisos de Claude Code. \url{https://code.claude.com/docs/en/permission-modes}}
+\refitem{K3}{Anthropic, centro de ayuda, Claude Code con los planes individuales. \url{https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan}}
+\refitem{P1}{TechRadar, nota del 4 de diciembre de 2025 sobre el borrado de una unidad de disco. \url{https://www.techradar.com/ai-platforms-assistants/googles-antigravity-ai-deleted-a-developers-drive-and-then-apologized}}
+\end{description}
+}
+
+\begin{caja}{Lo que busqué y no pude confirmar en una página oficial}
+\begin{itemize}
+\item De cuánto es la cuota semanal del plan gratuito de Antigravity. Google no publica la cifra \rf{A5}.
+\item Cuánto recibe una cuenta institucional de educación. La documentación habla de cuentas de Workspace en general \rf{A7}.
+\item Qué deja de recogerse al apagar \ui{Enable Telemetry} \rf{A16}.
+\item Si Antigravity exige abrir una conversación nueva para que un \cod{AGENTS.md} editado surta efecto. La página de reglas no lo dice \rf{A8}. Por si acaso, abran una nueva.
+\item Si la terminal y la extensión de Codex funcionan hoy con el plan gratuito, y cómo trata Codex los cuadernos.
+\end{itemize}
+\end{caja}
+
+\end{document}
