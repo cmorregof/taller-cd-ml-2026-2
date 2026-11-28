@@ -7,3 +7,5 @@ _profesor/
 __pycache__/
 .ipynb_checkpoints/
 *.pyc
+# Llaves y secretos locales
+.env
