@@ -16,9 +16,14 @@ def serif(tam, peso):
     f = ImageFont.truetype(FU + 'SourceSerif4.ttf', tam); f.set_variation_by_axes([peso, min(60, tam)]); return f
 def cond(tam, cual='SemiBold'): return ImageFont.truetype(FU + f'FiraSansCondensed-{cual}.ttf', tam)
 
-def portada(foto, salida, etiqueta, contexto, lineas, bajada, firma, fuente, desliza, velo=700, desplazar=0):
+def portada(foto, salida, etiqueta, contexto, lineas, bajada, firma, fuente, desliza, velo=700, desplazar=0, bajar=0):
     im = Image.open(foto).convert('RGB')
     im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+    if bajar:      # baja la foto y rellena arriba estirando su primera franja (queda bajo el velo del título)
+        from PIL import ImageFilter
+        lienzo = Image.new('RGB', (W, im.height + bajar))
+        lienzo.paste(im.crop((0, 0, W, 60)).resize((W, bajar + 60), Image.BICUBIC).filter(ImageFilter.GaussianBlur(18)), (0, 0))
+        lienzo.paste(im, (0, bajar)); im = lienzo.crop((0, 0, W, max(H, im.height)))
     y0 = min(max(0, (im.height - H) // 2 + desplazar), im.height - H)
     im = im.crop((0, y0, W, y0 + H)).convert('RGBA')
     capa = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(capa)
@@ -60,6 +65,11 @@ PORTADAS = {
                    lineas=["¿Quién pronostica", "mejor el dengue?"],
                    bajada=["Un modelo de epidemias contra el", "aprendizaje automático"],
                    firma="Carlos Manuel Orrego Franco", fuente="Datos: SIVIGILA, Alcaldía de Bucaramanga", desliza="Desliza  →", velo=600),
+    "dengue_caldas": dict(foto="documentos/posts/fotos/dengue_caldas_mosquito.png", salida="documentos/posts/dengue_caldas/01.png",
+                   etiqueta="DENGUE EN CALDAS", contexto="11.020 casos, 2007 a 2024",
+                   lineas=["¿Quién pronostica", "mejor el dengue?"],
+                   bajada=["Un modelo de epidemias contra quince", "modelos de aprendizaje automático"],
+                   firma="Carlos Manuel Orrego Franco", fuente="Datos: SIVIGILA, Instituto Nacional de Salud", desliza="Desliza  →", velo=560, bajar=300, desplazar=-999),
 }
 
 if __name__ == '__main__':

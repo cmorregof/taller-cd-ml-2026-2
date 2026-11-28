@@ -2,7 +2,7 @@
 
 Lee lo que dejan herramientas/posts/dengue_caldas/{serie,competencia,r0}.py en documentos/posts/dengue_caldas/.
 
-    python herramientas/posts/laminas_dengue_caldas.py     -> documentos/posts/dengue_caldas/01.png … 08.png y el PDF
+    python herramientas/posts/laminas_dengue_caldas.py     -> documentos/posts/dengue_caldas/02.png … 08.png y el PDF
 """
 import sys, warnings
 from pathlib import Path
@@ -35,17 +35,7 @@ y2024 = serie["2023-12-31":"2024-12-22"]; total_2024 = int(y2024.sum()); total =
 pico, cuando = int(y2024.max()), y2024.idxmax()
 pico_2010, cuando_2010 = int(serie["2010"].max()), serie["2010"].idxmax()
 
-# 1. Portada tipográfica
-fig = plt.figure(figsize=(10.8, 13.5), dpi=100, facecolor=c.FONDO)
-fig.patches.append(plt.Rectangle((0, 0.9926), 1, 0.0074, transform=fig.transFigure, color=ROJO))
-fig.text(0.067, 0.80, " DENGUE EN CALDAS ", fontsize=21, family=c.COND, weight="semibold", color="white", va="center", bbox=dict(boxstyle="square,pad=0.35", fc=ROJO, ec="none"))
-fig.text(0.067, 0.74, "¿Quién pronostica\nmejor el dengue?", fontsize=78, family=c.SERIF, weight="bold", color=TINTA, va="top", linespacing=1.02)
-fig.text(0.067, 0.47, "Un modelo de epidemias contra quince\nmodelos de aprendizaje automático", fontsize=32, family=c.SERIF, color="#2B2B2B", va="top", linespacing=1.25)
-fig.text(0.067, 0.33, f"{num(total)} casos en todo el departamento, 2007 a 2024", fontsize=22, family=c.COND, color="#5F6B7A", va="top")
-fig.text(0.067, 0.06, "Carlos Manuel Orrego Franco", fontsize=20, family=c.COND, weight="semibold", color=TINTA, va="bottom")
-fig.text(0.067, 0.035, "Datos: SIVIGILA, Instituto Nacional de Salud", fontsize=15, family=c.COND, color="#5F6B7A", va="bottom")
-fig.text(0.933, 0.06, "Desliza  →", fontsize=20, family=c.COND, weight="semibold", color=ROJO, ha="right", va="bottom")
-guardar(fig, 1)
+# 1. La portada lleva foto y se arma con: python herramientas/posts/portada.py dengue_caldas
 
 # 2. Dieciocho años de casos
 parte = total_2024 / total * 100
