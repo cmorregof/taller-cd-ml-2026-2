@@ -117,3 +117,35 @@ Si trabajan en vigilancia en salud, ¿con cuántas semanas de anticipación les 
 #CienciaDeDatos #Epidemiología #Dengue #Estadística #Colombia
 
 Notas: carrusel `carrusel_quien_pronostica_el_dengue.pdf` (8 láminas, `herramientas/posts/laminas_dengue.py`); cifras de `herramientas/posts/dengue/` y del cuaderno `posts/a_proposito_de_un_modelo_de_matematica_aplicada.ipynb`. El relevo de 15 a 17 días es de Aldstadt y colaboradores (2012), doi 10.1111/j.1365-3156.2012.03040.x.
+
+---
+
+## Mar 1 dic · ¿Quién pronostica mejor el dengue? (Caldas)
+
+Título del documento en LinkedIn: **¿Quién pronostica mejor el dengue en Caldas?**
+
+Repetí para todo Caldas la competencia que hice con el dengue de Bucaramanga, y esta vez con quince modelos de aprendizaje automático en lugar de tres. A dos semanas, ninguno le ganó a repetir el último dato.
+
+Usé los conteos semanales que el Instituto Nacional de Salud publica en datos.gov.co, de 2007 a 2024. Son 11.020 casos en todo el departamento. En 2024 llegó uno de cada cuatro, aunque la semana más alta de la serie sigue siendo una de 2010.
+
+La pregunta fue la misma: ¿cuántos casos habrá en dos semanas? La respondieron un método que repite el último dato, quince modelos de aprendizaje automático y un modelo SIR, que describe con ecuaciones diferenciales cómo la gente se contagia y se recupera. Cada uno pronosticó cada semana de 2023 y 2024 con lo conocido hasta ese día.
+
+En esas semanas hubo unos 28 casos en promedio. Repetir el último dato falló por 7. El mejor de los quince, vecinos más cercanos, falló también por 7, y el SIR por 8. Medí la diferencia de cada uno frente a repetir el último dato, con su margen de incertidumbre. Ninguno quedó por debajo, y en seis modelos el margen completo quedó del lado del error.
+
+Tener quince modelos tampoco ayudó a escoger. El orden que tuvieron en 2019 y 2020 no anticipó el orden de la prueba.
+
+En Bucaramanga el SIR había empatado con el mejor. En Caldas quedó atrás, y la razón se ve en la curva. El 2024 de Caldas tuvo dos crestas y el SIR solo sabe dibujar una, así que entre las dos anunció un pico que no llegó. Un departamento suma municipios con epidemias distintas, y un solo SIR las trata como una.
+
+El SIR conserva una ventaja. Cuando la epidemia bajó, todos anunciaron casos de más, y el SIR fue el que menos, con unos 7 por semana.
+
+Sus parámetros también se leen. Al comienzo de 2024 los casos se duplicaban cada cinco semanas. Si entre un caso y los que contagia pasan 16 días, cada diez enfermos dejaban unos trece nuevos. Ese número depende del supuesto de los 16 días, porque la curva admite casi igual de bien un R0 de 1,03 o de 6,5.
+
+Una salvedad. Usé la serie ya consolidada, y en tiempo real las últimas semanas llegan incompletas.
+
+Sale del Taller de Ciencia de Datos de la Especialización en Estadística de la Universidad Nacional, sede Manizales. Código y datos: https://github.com/cmorregof/taller-cd-ml-2026-2
+
+Si trabajan en vigilancia en salud en Caldas, ¿qué municipio miran primero cuando empieza a subir el dengue?
+
+#CienciaDeDatos #Epidemiología #Dengue #Caldas #Estadística
+
+Notas: carrusel `carrusel_dengue_caldas.pdf` (8 láminas, `herramientas/posts/laminas_dengue_caldas.py` y `portada.py dengue_caldas`); cifras de `herramientas/posts/dengue_caldas/` (`analisis.py`, `r0.py`). Fuente: conjuntos 4hyg-wa9d y wns8-p38i del INS en datos.gov.co.
