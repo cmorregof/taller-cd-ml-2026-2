@@ -70,6 +70,11 @@ PORTADAS = {
                    lineas=["¿Quién pronostica", "mejor el dengue?"],
                    bajada=["Un modelo de epidemias contra quince", "modelos de aprendizaje automático"],
                    firma="Carlos Manuel Orrego Franco", fuente="Datos: SIVIGILA, Instituto Nacional de Salud", desliza="Desliza  →", velo=560, bajar=300, desplazar=-999),
+    "qatar": dict(foto="documentos/posts/fotos/qatar_pase.png", salida="documentos/posts/qatar/01.png",
+                  etiqueta="MUNDIAL DE QATAR 2022", contexto="1.430 remates, 64 partidos",
+                  lineas=["¿A quién fichar", "si urge un gol?"],
+                  bajada=["Lo que el Mundial dice de quien remata", "la ocasión y de quien la crea"],
+                  firma="Carlos Manuel Orrego Franco", fuente="Datos: StatsBomb Open Data", desliza="Desliza  →", velo=590, bajar=190, desplazar=-999),
 }
 
 if __name__ == '__main__':
