@@ -52,7 +52,7 @@ fig, ax = c._lienzo("LOS QUE REMATAN", "A los que más ocasiones tuvieron\nse la
 ax.barh(range(8), top.xg - top.xg_sin_pase, color=AZUL, height=0.62, label="Se la puso un compañero")
 ax.barh(range(8), top.xg_sin_pase, left=top.xg - top.xg_sin_pase, color=ROJO, height=0.62, label="Sin pase previo")
 ax.set_yticks(range(8)); ax.set_yticklabels([CORTO[n] for n in top.jugador], fontsize=20); ax.set_xlabel("goles esperados en el torneo", fontsize=18, family=c.COND, color="#3A3A3A")
-ax.set_xlim(0, 4.3); ax.legend(loc="center right", frameon=False, prop={"family": c.COND, "size": 18}); ax.grid(axis="y", visible=False); c._fuente_ejes(ax)
+ax.set_xlim(0, 4.6); ax.legend(loc="lower right", frameon=False, prop={"family": c.COND, "size": 18}); ax.grid(axis="y", visible=False); c._fuente_ejes(ax)
 for e in ax.get_yticklabels(): e.set_fontsize(20)
 import matplotlib.ticker as mt
 ax.xaxis.set_major_formatter(mt.FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", ",")))
@@ -68,7 +68,7 @@ fig, ax = c._lienzo("DOS OFICIOS", "El que remata y el que crea\ncasi nunca son 
 for linea, color in (("defensa", GRIS), ("mediocampista", MORADO), ("delantero", AZUL)):
     f = m[m.linea == linea]; ax.scatter(f.xg_90, f.crea_90, s=70, color=color, alpha=0.6, lw=0, label=linea.capitalize() + "s")
 for nombre, dx, dy, ha in (("Kylian Mbappé Lottin", -10, 10, "right"), ("Antoine Griezmann", 10, 2, "left"), ("Lionel Andrés Messi Cuccittini", 10, 4, "left"),
-                           ("Raphael Dias Belloli", 10, 4, "left"), ("Theo Bernard François Hernández", 10, 2, "left"), ("Olivier Giroud", -8, 10, "right")):
+                           ("Raphael Dias Belloli", 10, 4, "left"), ("Theo Bernard François Hernández", -10, 10, "right"), ("Olivier Giroud", -8, 10, "right")):
     f = m.set_index("jugador").loc[nombre]
     ax.scatter([f.xg_90], [f.crea_90], s=130, color=ROJO, zorder=3)
     ax.annotate(CORTO[nombre], (f.xg_90, f.crea_90), xytext=(dx, dy), textcoords="offset points", fontsize=18, family=c.SERIF, weight="bold", color=TINTA, ha=ha)
