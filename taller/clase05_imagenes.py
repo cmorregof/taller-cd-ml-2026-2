@@ -205,11 +205,13 @@ def empacar_respaldo(nombre: str) -> Path:
     return destino
 
 
-def rasgos_guardados(nombre: str, filas: int):
+def rasgos_guardados(nombre: str, filas: int, ids=None):
     """Devuelve las características ya calculadas (matriz de numpy) o None si no existen.
 
-    Busca primero en la caché de la sesión y después en respaldo/. Solo las acepta si
-    tienen tantas filas como fotos hay en la tabla.
+    Busca en la caché de la sesión, en respaldo/ y en datos/rasgos/, donde el curso
+    deja versionadas las que tardan mucho en calcularse. Solo las acepta si tienen
+    tantas filas como fotos hay en la tabla y, cuando se pasa `ids`, si vienen en el
+    mismo orden de las fotos.
     """
     import numpy as np
 
@@ -220,6 +222,14 @@ def rasgos_guardados(nombre: str, filas: int):
             if len(matriz) == filas:
                 print(f"[{nombre}] Características ya calculadas en {origen}: {matriz.shape}.")
                 return matriz
+    archivo = RAIZ / "datos" / "rasgos" / f"{nombre}.npz"
+    if archivo.exists():
+        guardado = np.load(archivo)
+        matriz = guardado["X"]
+        orden_igual = ids is None or list(guardado["image_id"]) == [str(i) for i in ids]
+        if len(matriz) == filas and orden_igual:
+            print(f"[{nombre}] Características ya calculadas en el repositorio: {matriz.shape}.")
+            return matriz
     return None
 
 

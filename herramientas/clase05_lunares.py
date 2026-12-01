@@ -208,7 +208,7 @@ $$\phi:\ \mathbb{R}^{224\times224\times3}\longrightarrow\mathbb{R}^{512},\qquad 
 
 Los pesos de $\phi$ quedan congelados: no se entrena nada de la red. Cada foto pasa una sola vez y sale convertida en una fila de 512 columnas. Sobre esa tabla trabajan los modelos de siempre, y por eso todo corre sin GPU. A esto se le llama usar la red como **extractor fijo de características**. La alternativa, reentrenar también los pesos de $\phi$ con nuestras fotos, se llama ajuste fino. Suele rendir más y pide GPU y más cuidado.
 
-La celda tarda cerca de un cuarto de hora en un computador sin GPU y con un solo procesador, y algo menos en Colab. Guarda el resultado, así que la segunda vez es inmediata.
+Pasar las diez mil fotos por la red tarda cerca de un cuarto de hora en un computador sin GPU. Por eso dejé las características ya calculadas en el repositorio, en `datos/rasgos/`, y la celda las lee en un segundo. La función `extraer` queda escrita para que vean cómo se calcularon, y es la que corre si el archivo no está.
 '''),
 ("code", r'''
 import torch, torchvision
@@ -231,7 +231,7 @@ def extraer(rutas, lote=64):
     return np.concatenate(partes)
 
 inicio = time.time()
-X = rasgos_guardados("ham10000_resnet18", len(rutas))
+X = rasgos_guardados("ham10000_resnet18", len(rutas), ids=muestra["image_id"])
 if X is None:
     X = extraer(rutas)
     guardar_rasgos("ham10000_resnet18", X)
