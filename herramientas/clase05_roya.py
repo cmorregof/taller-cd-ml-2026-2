@@ -628,10 +628,10 @@ Llenen las filas vacías. La primera va de ejemplo.
 
 ### 4.4 Riesgos y mantenimiento
 
-- Las fotos son de café robusta en Manabí, Ecuador. En Caldas se siembra sobre todo café arábigo. ¿Qué habría que hacer antes de usar este modelo en una finca de Chinchiná?
-- Casi todas las plantas tienen hojas sanas y enfermas porque así se diseñó la toma. ¿Qué le pasa al costo calculado si en la finca solo una de cada veinte hojas está enferma?
-- El valor de $c$ lo pusimos nosotros. ¿Quién debería ponerlo y con qué información?
-- Si las características delatan el número `C`, ¿qué prueba harían antes de confiar en el modelo en un lote nuevo?
+- Las fotos son de café robusta en Manabí, Ecuador. En Caldas se siembra sobre todo café arábigo. ¿Qué habría que hacer antes de usar este modelo en una finca de Chinchiná? **Mi respuesta:**
+- Casi todas las plantas tienen hojas sanas y enfermas porque así se diseñó la toma. ¿Qué le pasa al costo calculado si en la finca solo una de cada veinte hojas está enferma? **Mi respuesta:**
+- El valor de $c$ lo pusimos nosotros. ¿Quién debería ponerlo y con qué información? **Mi respuesta:**
+- Si las características delatan el número `C`, ¿qué prueba harían antes de confiar en el modelo en un lote nuevo? **Mi respuesta:**
 
 ### 4.5 Cambien una línea
 

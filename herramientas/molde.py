@@ -5,6 +5,13 @@ de arranque y la función `cuaderno`. En el código de las celdas, lo que va ent
 « » es un hueco: en el cuaderno del estudiante sale como ____ y en la solución
 sale lleno. Los comentarios `HUECO n:` se renumeran solos en orden de aparición.
 """
+# Convención de las preguntas (desde el 1 de diciembre de 2026). Toda pregunta que el
+# estudiante deba contestar vive en el cuaderno y trae su campo al lado, en la misma
+# línea o en la viñeta: **Mi apuesta:** para las predicciones escritas y
+# **Pregunta.** ... **Mi respuesta:** para lo demás. Una lista de preguntas lleva
+# **Preguntas.** al comienzo y **Mi respuesta:** al final de cada viñeta. La hoja de
+# bitácora impresa repite las preguntas; nunca es el único lugar donde existen.
+
 import re
 from pathlib import Path
 

@@ -117,7 +117,7 @@ print("Rutas con más pasajeros en todo el periodo:", {f"{r} ({nombres[r]})": in
 # Limpieza (qué vuelos entran), tabla mensual completa por ruta, decisión sobre lo que falta y exploración.
 '''),
 ("md", r'''
-**Mi lectura** (¿qué se decidió con los meses y las celdas que no venían, y qué otra interpretación tienen?):
+**Pregunta.** ¿Qué se decidió con los meses y las celdas que no venían, y qué otra interpretación tienen? **Mi respuesta:**
 
 ### 3.2 La pérdida de cada ruta, con su intervalo
 '''),
@@ -152,7 +152,7 @@ print(f"Últimos 12 meses: de {str(recientes.index[0].date())[:7]} a {str(recien
 # combinadas y porcentaje de pérdida. Una tabla ordenada de mayor a menor pérdida.
 '''),
 ("md", r'''
-**Mi lectura** (¿qué ruta perdió más?, ¿su intervalo deja por fuera el cero?):
+**Pregunta.** ¿Qué ruta perdió más? ¿Su intervalo deja por fuera el cero? **Mi respuesta:**
 
 ### 3.3 La trampa: comparar años calendario cuando el último está incompleto
 '''),
@@ -205,7 +205,7 @@ print(f"Error mediano en prueba de «el mejor año visto»: {resumen.loc['el mej
 # porcentual. Separar los cortes en validación y prueba, en orden de tiempo. Comparar con el intervalo de 3.2.
 '''),
 ("md", r'''
-**Mi lectura** (el intervalo de 3.2 mide cuánto varían los meses; este error mide cuánto falla el supuesto de «si nada hubiera cambiado». ¿Cuál de las dos dudas es mayor, y cuál debe ir en la página?):
+**Pregunta.** El intervalo de 3.2 mide cuánto varían los meses; este error mide cuánto falla el supuesto de «si nada hubiera cambiado». ¿Cuál de las dos dudas es mayor, y cuál debe ir en la página? **Mi respuesta:**
 
 ### 3.5 Explicar: ¿qué pasó con la ruta que más perdió?
 '''),
@@ -220,7 +220,7 @@ print("El dato dice quién dejó de reportar pasajeros y cuándo. No dice por qu
 # Para la ruta que más perdió: pasajeros por año y aerolínea, y último mes con pasajeros de cada aerolínea.
 '''),
 ("md", r'''
-**Mi lectura** (¿qué muestra el dato y qué habría que preguntarle a alguien para saber el porqué?):
+**Pregunta.** ¿Qué muestra el dato y qué habría que preguntarle a alguien para saber el porqué? **Mi respuesta:**
 
 ### 3.6 El tablero
 '''),
@@ -274,7 +274,9 @@ tablero.show()
 # serie mensual por ruta, un título que diga el hallazgo con su intervalo y una nota de lectura con la fuente.
 '''),
 ("md", r'''
-Abran `tablero_vuelos.html` en otra pestaña, fuera del cuaderno, y léanlo como lo leería alguien que no estuvo en la clase. ¿Entiende la cifra? ¿Sabe qué no dice?
+Abran `tablero_vuelos.html` en otra pestaña, fuera del cuaderno, y léanlo como lo leería alguien que no estuvo en la clase.
+
+**Pregunta.** ¿Entiende la cifra? ¿Sabe qué no dice? **Mi respuesta:**
 
 ### La decisión en tres frases
 
@@ -294,10 +296,10 @@ Para quien se va a sentar con las aerolíneas.
 
 **Riesgos y mantenimiento.** Respondan en dos o tres líneas cada una.
 
-- Un mes que no aparece en el dato se contó como cero. ¿En qué caso eso es falso, y cómo lo comprobarían con la Aeronáutica Civil?
-- La cifra es de pasajeros que volaron. ¿Qué diferencia hay entre «pasajeros perdidos» y «demanda perdida»? ¿A dónde pudieron irse esos pasajeros?
-- El mejor año de una ruta puede ser un año raro. ¿Qué le pasa a la pérdida si la referencia fue un pico que no se iba a repetir?
-- El conjunto se actualiza. ¿Qué parte del tablero queda vieja primero y cómo sabría el lector de qué fecha es?
+- Un mes que no aparece en el dato se contó como cero. ¿En qué caso eso es falso, y cómo lo comprobarían con la Aeronáutica Civil? **Mi respuesta:**
+- La cifra es de pasajeros que volaron. ¿Qué diferencia hay entre «pasajeros perdidos» y «demanda perdida»? ¿A dónde pudieron irse esos pasajeros? **Mi respuesta:**
+- El mejor año de una ruta puede ser un año raro. ¿Qué le pasa a la pérdida si la referencia fue un pico que no se iba a repetir? **Mi respuesta:**
+- El conjunto se actualiza. ¿Qué parte del tablero queda vieja primero y cómo sabría el lector de qué fecha es? **Mi respuesta:**
 
 **Cambien una línea.** Pongan `AEROPUERTO = "PEI"` (Matecaña, en Pereira), corran todo y llenen la tabla.
 

@@ -688,11 +688,11 @@ Escríbanla para la gerente del hospital, que no sabe qué es un AUC. Una frase 
 
 Este dato es de personas. Respondan en dos o tres líneas cada pregunta.
 
-- Los trazos son de pacientes alemanes de 1989 a 1996, tomados con aparatos de un solo fabricante. ¿Qué habría que medir antes de usar este modelo en un hospital de Caldas en 2026?
-- Vimos que la proporción de infarto cambia según el aparato. ¿Cómo comprobarían si el modelo aprendió algo del aparato y no solo del corazón?
-- El modelo nunca vio trazos con otros diagnósticos. ¿Qué creen que hará con un trastorno de conducción, y cómo lo medirían con los 7.261 registros que dejamos por fuera?
-- ¿Quién responde si la alerta no se prende y el trazo era un infarto? ¿Qué debe decir el protocolo del hospital para que la alerta ordene la fila sin reemplazar la lectura?
-- Los datos son anónimos y públicos. ¿Qué cambiaría en el manejo del dato si el hospital quisiera reentrenar el modelo con sus propios pacientes?
+- Los trazos son de pacientes alemanes de 1989 a 1996, tomados con aparatos de un solo fabricante. ¿Qué habría que medir antes de usar este modelo en un hospital de Caldas en 2026? **Mi respuesta:**
+- Vimos que la proporción de infarto cambia según el aparato. ¿Cómo comprobarían si el modelo aprendió algo del aparato y no solo del corazón? **Mi respuesta:**
+- El modelo nunca vio trazos con otros diagnósticos. ¿Qué creen que hará con un trastorno de conducción, y cómo lo medirían con los 7.261 registros que dejamos por fuera? **Mi respuesta:**
+- ¿Quién responde si la alerta no se prende y el trazo era un infarto? ¿Qué debe decir el protocolo del hospital para que la alerta ordene la fila sin reemplazar la lectura? **Mi respuesta:**
+- Los datos son anónimos y públicos. ¿Qué cambiaría en el manejo del dato si el hospital quisiera reentrenar el modelo con sus propios pacientes? **Mi respuesta:**
 
 ### 4.4 Cambien una línea
 

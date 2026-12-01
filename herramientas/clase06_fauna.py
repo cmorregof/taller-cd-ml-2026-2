@@ -533,10 +533,10 @@ Llenen las filas vacías. La primera va de ejemplo.
 
 ### 4.4 Riesgos y mantenimiento
 
-- El subconjunto no tiene fotos vacías ni especies raras, y en el conjunto completo una de cada cinco fotos está vacía. ¿Qué hará el modelo con una foto vacía o con un puma? ¿Qué hará la regla de confianza?
-- Las reservas son privadas y las cámaras también fotografían personas. Quienes publicaron el dato retiraron esas fotos. ¿Qué deberían hacer ustedes con las fotos de personas si montan este sistema para la próxima temporada?
-- La ubicación de especies amenazadas es información sensible. ¿Qué parte de una tabla como esta no publicarían?
-- Las cámaras nuevas de la prueba están en las mismas dos reservas y en los mismos meses. ¿Qué cambio de dominio queda sin medir?
+- El subconjunto no tiene fotos vacías ni especies raras, y en el conjunto completo una de cada cinco fotos está vacía. ¿Qué hará el modelo con una foto vacía o con un puma? ¿Qué hará la regla de confianza? **Mi respuesta:**
+- Las reservas son privadas y las cámaras también fotografían personas. Quienes publicaron el dato retiraron esas fotos. ¿Qué deberían hacer ustedes con las fotos de personas si montan este sistema para la próxima temporada? **Mi respuesta:**
+- La ubicación de especies amenazadas es información sensible. ¿Qué parte de una tabla como esta no publicarían? **Mi respuesta:**
+- Las cámaras nuevas de la prueba están en las mismas dos reservas y en los mismos meses. ¿Qué cambio de dominio queda sin medir? **Mi respuesta:**
 
 ### 4.5 Cambien una línea
 

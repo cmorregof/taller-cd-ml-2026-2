@@ -538,11 +538,11 @@ Esta vez la decisión es una frase. Escriban la que pondrían en el informe, par
 
 Respondan en dos o tres líneas cada una.
 
-- **Personas.** El DANE anonimizó estos datos. ¿Qué cruce con otra base podría volver a identificar a alguien, y por qué no se hace aunque se pueda?
-- **Palabras.** ¿Qué cambia entre escribir «casos», «registros» y «víctimas»? ¿Cuál corresponde a cada una de las tres cifras?
-- **Supuestos.** La imputación supone que, entre registros parecidos, los que no tienen edad se comportan como los que sí. Vimos que los registros sin edad vienen sobre todo de unas pocas fuentes. ¿Qué tan cómodos quedan con ese supuesto?
-- **Lectura.** Alguien toma la cifra documentada de un departamento y concluye que allí «hubo menos reclutamiento». ¿Qué otra explicación tiene un número bajo en un dato hecho de listas?
-- **Mantenimiento.** Si mañana aparece una fuente nueva con mil registros, ¿qué habría que rehacer: la cuenta, la imputación, la estimación?
+- **Personas.** El DANE anonimizó estos datos. ¿Qué cruce con otra base podría volver a identificar a alguien, y por qué no se hace aunque se pueda? **Mi respuesta:**
+- **Palabras.** ¿Qué cambia entre escribir «casos», «registros» y «víctimas»? ¿Cuál corresponde a cada una de las tres cifras? **Mi respuesta:**
+- **Supuestos.** La imputación supone que, entre registros parecidos, los que no tienen edad se comportan como los que sí. Vimos que los registros sin edad vienen sobre todo de unas pocas fuentes. ¿Qué tan cómodos quedan con ese supuesto? **Mi respuesta:**
+- **Lectura.** Alguien toma la cifra documentada de un departamento y concluye que allí «hubo menos reclutamiento». ¿Qué otra explicación tiene un número bajo en un dato hecho de listas? **Mi respuesta:**
+- **Mantenimiento.** Si mañana aparece una fuente nueva con mil registros, ¿qué habría que rehacer: la cuenta, la imputación, la estimación? **Mi respuesta:**
 
 ### 4.5 Cambien una línea
 

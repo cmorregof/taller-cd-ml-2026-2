@@ -497,11 +497,11 @@ Llenen las filas vacías. La primera va de ejemplo.
 
 ### 4.4 Riesgos y mantenimiento
 
-- Una prórroga no es una irregularidad. ¿Cómo le presentarían la lista a la jefatura para que nadie la lea como una lista de sospechosos?
-- El objeto del contrato lo redacta la entidad. Si se sabe que un modelo lee esas palabras, ¿qué puede pasar con la redacción?
-- Los contratos firmados al final de 2023 han tenido menos tiempo para registrar prórrogas que los de 2022. ¿Hacia qué lado sesga eso la respuesta, y cómo lo comprobarían?
-- El objeto a veces nombra personas. ¿Qué cuidado tendrían al publicar ejemplos?
-- ¿Cada cuánto habría que reentrenar, y con qué examen comprobarían que el modelo sigue sirviendo?
+- Una prórroga no es una irregularidad. ¿Cómo le presentarían la lista a la jefatura para que nadie la lea como una lista de sospechosos? **Mi respuesta:**
+- El objeto del contrato lo redacta la entidad. Si se sabe que un modelo lee esas palabras, ¿qué puede pasar con la redacción? **Mi respuesta:**
+- Los contratos firmados al final de 2023 han tenido menos tiempo para registrar prórrogas que los de 2022. ¿Hacia qué lado sesga eso la respuesta, y cómo lo comprobarían? **Mi respuesta:**
+- El objeto a veces nombra personas. ¿Qué cuidado tendrían al publicar ejemplos? **Mi respuesta:**
+- ¿Cada cuánto habría que reentrenar, y con qué examen comprobarían que el modelo sigue sirviendo? **Mi respuesta:**
 
 ### 4.5 Cambien una línea
 

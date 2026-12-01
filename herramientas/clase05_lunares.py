@@ -271,7 +271,9 @@ plt.tight_layout(); plt.show()
 print(f"Los dos primeros componentes explican {acumulada[1]:.1f} % de la varianza; los 50 primeros, {acumulada[49]:.1f} %.")
 '''),
 ("md", r'''
-Comparen los dos paneles de colores con su apuesta. Ninguna de las dos variables se separa limpia en dos dimensiones, que apenas recogen una quinta parte de la varianza. Aun así hay estructura. Los melanomas se concentran a la izquierda, y la cola de la derecha, donde casi no hay melanomas, es casi toda de `vidir_molemax`. La red describe lo que hay en la foto, y en la foto están la lesión, la cámara, la iluminación y el encuadre. En las secciones 3.6 y 3.8 medimos con un número cuánto del origen quedó guardado en las características.
+**Pregunta.** Comparen los dos paneles de colores con su apuesta. ¿Qué se ve más separado? **Mi respuesta:**
+
+Ninguna de las dos variables se separa limpia en dos dimensiones, que apenas recogen una quinta parte de la varianza. Aun así hay estructura. Los melanomas se concentran a la izquierda, y la cola de la derecha, donde casi no hay melanomas, es casi toda de `vidir_molemax`. La red describe lo que hay en la foto, y en la foto están la lesión, la cámara, la iluminación y el encuadre. En las secciones 3.6 y 3.8 medimos con un número cuánto del origen quedó guardado en las características.
 
 Ahora la pregunta que prepara la trampa de hoy. Para cada foto busco su vecina más cercana en el espacio de características, con la distancia euclidiana $d(z_i,z_j)=\lVert z_i-z_j\rVert_2$, y pregunto si es otra foto de la misma lesión.
 '''),
@@ -354,7 +356,9 @@ resultados = {
 display(pd.DataFrame(resultados).T.round(3))
 '''),
 ("md", r'''
-Comparen con su primera y su cuarta apuesta. En la prueba, la edad sola llega a un AUC de 0,69 y la planilla a 0,74. Saber de qué clínica viene la foto da lo mismo que la planilla sin mirar una sola lesión, porque casi todos los lunares de `vidir_molemax` son benignos. Esas son las cifras que la foto tiene que vencer.
+**Pregunta.** ¿Qué tan lejos quedaron su primera y su cuarta apuesta? **Mi respuesta:**
+
+En la prueba, la edad sola llega a un AUC de 0,69 y la planilla a 0,74. Saber de qué clínica viene la foto da lo mismo que la planilla sin mirar una sola lesión, porque casi todos los lunares de `vidir_molemax` son benignos. Esas son las cifras que la foto tiene que vencer.
 
 ### 3.3 El catálogo de modelos
 
@@ -480,7 +484,9 @@ plt.ylim(0.5, 1); plt.ylabel("AUC"); plt.title("El mismo modelo, dos exámenes")
 display(trampa.round(3))
 '''),
 ("md", r'''
-Miren la columna `inflado`. Los modelos que suben no aprendieron nada nuevo sobre melanomas. Un solo sorteo puede tener suerte, así que repito el experimento 30 veces con los dos modelos más rápidos. Agrego el caso extremo, el vecino más cercano con $k=1$, que clasifica cada foto con la etiqueta de la foto de entrenamiento que más se le parece. Para ese modelo mido la exactitud, que es la fracción de fotos bien clasificadas, y la comparo en las lesiones que tienen varias fotos: cuando una hermana quedó en el entrenamiento y cuando no.
+**Pregunta.** Miren la columna `inflado`. ¿Cuál modelo se infló más? ¿Coincide con su apuesta? **Mi respuesta:**
+
+Los modelos que suben no aprendieron nada nuevo sobre melanomas. Un solo sorteo puede tener suerte, así que repito el experimento 30 veces con los dos modelos más rápidos. Agrego el caso extremo, el vecino más cercano con $k=1$, que clasifica cada foto con la etiqueta de la foto de entrenamiento que más se le parece. Para ese modelo mido la exactitud, que es la fracción de fotos bien clasificadas, y la comparo en las lesiones que tienen varias fotos: cuando una hermana quedó en el entrenamiento y cuando no.
 '''),
 ("code", r'''
 inicio = time.time()
@@ -618,7 +624,9 @@ comparacion.loc["foto + planilla"] = {"validación": roc_auc_score(y[V], combina
 display(comparacion.loc[["planilla (edad, sexo, sitio)", mejor, "foto + planilla"]].round(3))
 '''),
 ("md", r'''
-Comparen las tres filas. Si la combinación supera a las dos por separado, la foto aporta información que la planilla no tiene, y al revés. Para lo que sigue trabajo con el modelo que solo ve la foto, porque así podemos preguntarle en qué parte de la imagen se apoya. Repetir la decisión de la sección 4 con el modelo combinado queda como ejercicio.
+**Pregunta.** Comparen las tres filas. ¿La combinación supera a las dos por separado? **Mi respuesta:**
+
+Si la combinación supera a las dos por separado, la foto aporta información que la planilla no tiene, y al revés. Para lo que sigue trabajo con el modelo que solo ve la foto, porque así podemos preguntarle en qué parte de la imagen se apoya. Repetir la decisión de la sección 4 con el modelo combinado queda como ejercicio.
 
 ### 3.8 Explicar: ¿en qué se apoya el modelo?
 
@@ -668,7 +676,9 @@ for columna in ["dataset", "sex", "grupo_edad"]:
     print(por_subgrupo(columna).round(2).to_string())
 '''),
 ("md", r'''
-Busquen el subgrupo donde la especificidad se cae o donde la sensibilidad queda lejos de la que pedimos. Un filtro que trabaja distinto según la clínica de origen o según la edad del paciente no falla al azar, y eso hay que decírselo al cliente.
+**Pregunta.** ¿En qué subgrupo se cae la especificidad, o queda la sensibilidad lejos de la que pedimos? **Mi respuesta:**
+
+Un filtro que trabaja distinto según la clínica de origen o según la edad del paciente no falla al azar, y eso hay que decírselo al cliente.
 
 **Tercero, tapar pedazos de la foto.** Deslizo un parche gris sobre la imagen y mido cuánto cambia el puntaje. Si $x^{(k)}$ es la foto con la región $k$ tapada, la importancia de esa región es
 
@@ -714,7 +724,9 @@ for columna, i in enumerate(elegidas):
 plt.suptitle("Rojo: al tapar esa región el puntaje de melanoma baja. Azul: al taparla, sube"); plt.tight_layout(); plt.show()
 '''),
 ("md", r'''
-Miren si el rojo cae sobre la lesión o sobre los bordes de la foto. Cuando una esquina, una regla o el viñeteado del lente mueven el puntaje, el modelo está leyendo el equipo. Cuatro fotos no prueban nada por sí solas. Sirven para generar sospechas que después se miden, como hicimos con el origen.
+**Pregunta.** ¿El rojo cae sobre la lesión o sobre los bordes de la foto? **Mi respuesta:**
+
+ Cuando una esquina, una regla o el viñeteado del lente mueven el puntaje, el modelo está leyendo el equipo. Cuatro fotos no prueban nada por sí solas. Sirven para generar sospechas que después se miden, como hicimos con el origen.
 
 Ninguno de los tres caminos dice por qué una lesión es melanoma. Dicen en qué se apoya el modelo, que es lo que el cliente necesita saber antes de confiar en él.
 '''),
@@ -808,13 +820,12 @@ Escríbanla para el coordinador del programa, que no sabe qué es una curva ROC.
 
 ### 4.3 Riesgos y mantenimiento
 
-El dato es de personas. Respondan en dos o tres líneas cada una.
+El dato es de personas. **Preguntas.** Respondan en dos o tres líneas cada una.
 
-- El conjunto viene de una clínica de Viena y un consultorio de Queensland y no registra el tono de piel. ¿Qué habría que medir antes de usar este filtro en un puesto de salud de Caldas?
-- Buena parte del entrenamiento son lunares que nadie consideró sospechosos. ¿Qué cifra de la sección 3.6 le reportarían al programa, y por qué?
-- Las características delatan la cámara. ¿Qué harían el día que el programa cambie de dermatoscopio?
-- Un filtro con sensibilidad de 0,90 deja pasar uno de cada diez melanomas. ¿Quién responde por ese paciente, y cómo se le explica a quien usa el filtro que un «no se remite» no es un diagnóstico?
-- La licencia del dato es CC BY-NC 4.0. ¿Qué les permite y qué les prohíbe?
+- El conjunto viene de una clínica de Viena y un consultorio de Queensland y no registra el tono de piel. ¿Qué habría que medir antes de usar este filtro en un puesto de salud de Caldas? **Mi respuesta:**
+- Las características delatan la cámara. ¿Qué harían el día que el programa cambie de dermatoscopio? **Mi respuesta:**
+- Un filtro con sensibilidad de 0,90 deja pasar uno de cada diez melanomas. ¿Quién responde por ese paciente, y cómo se le explica a quien usa el filtro que un «no se remite» no es un diagnóstico? **Mi respuesta:**
+- La licencia del dato es CC BY-NC 4.0. ¿Qué les permite y qué les prohíbe? **Mi respuesta:**
 
 ### 4.4 Cambien una línea
 

@@ -116,11 +116,9 @@ print("Duración: mediana", aves["segundos"].median(), "s | menos de 5 s:", int(
 ("md", r'''
 **Preguntas de lectura.**
 
-- ¿Cuántas de las mil grabaciones se hicieron en Colombia o cerca? ¿Qué le dice eso sobre un modelo que se va a usar en el Magdalena Medio?
-- La calificación 0 no significa «mala». ¿De qué colección vienen esas grabaciones? Compruébenlo con una tabla cruzada antes de usar `rating` para algo.
-- Un mismo autor aporta varias grabaciones. ¿Por qué eso puede inflar el resultado, igual que el paciente repetido de la demostración?
-
-**Mi lectura:**
+- ¿Cuántas de las mil grabaciones se hicieron en Colombia o cerca? ¿Qué le dice eso sobre un modelo que se va a usar en el Magdalena Medio? **Mi respuesta:**
+- La calificación 0 no significa «mala». ¿De qué colección vienen esas grabaciones? Compruébenlo con una tabla cruzada antes de usar `rating` para algo. **Mi respuesta:**
+- Un mismo autor aporta varias grabaciones. ¿Por qué eso puede inflar el resultado, igual que el paciente repetido de la demostración? **Mi respuesta:**
 '''),
 ("code", r'''
 from IPython.display import Audio, display
@@ -241,7 +239,7 @@ print("Varianza de los dos primeros componentes (%):", (pca.explained_variance_r
 # este PCA no entra al modelo.
 '''),
 ("md", r'''
-**Mi lectura** (¿las cuatro especies forman grupos separados o se traslapan?):
+**Pregunta.** ¿Las cuatro especies forman grupos separados o se traslapan? **Mi respuesta:**
 '''),
 ("md", r'''
 ## 3. Modelado
@@ -380,7 +378,7 @@ print("Modelos empatados en el primer puesto de validación:", int((candidatos["
 #   (el nombre del ganador EN VALIDACIÓN). Si hay empate en el primer puesto, debe decir cuántos empataron.
 '''),
 ("md", r'''
-Comparen con su primera apuesta. **Mi lectura** (¿cuántas veces mejor que el azar?, ¿sirve para algo una exactitud así?):
+Comparen con su primera apuesta. **Pregunta.** ¿Cuántas veces mejor que el azar? ¿Sirve para algo una exactitud así? **Mi respuesta:**
 
 El ganador se escogió entre muchos candidatos, y eso tiene un costo que conviene mirar. Pidan una gráfica pequeña que ubique a cada modelo según su puesto en validación y su puesto en prueba.
 '''),
@@ -434,7 +432,7 @@ print(f"Al barajar, {compartidas} de las {len(set(de_grabacion[b]))} grabaciones
 # barajada tienen otra ventana suya en el entrenamiento.
 '''),
 ("md", r'''
-Comparen con su segunda apuesta. **Mi explicación** (¿qué aprendió el modelo cuando se barajaron las ventanas?, ¿cuál de las dos cifras le pasará al equipo de la reserva con una grabación nueva?):
+Comparen con su segunda apuesta. **Pregunta.** ¿Qué aprendió el modelo cuando se barajaron las ventanas? ¿Cuál de las dos cifras le pasará al equipo de la reserva con una grabación nueva? **Mi respuesta:**
 
 ### 3.4 Explicar
 
@@ -469,7 +467,7 @@ plt.title(f"Matriz de confusión en validación ({mejor})"); plt.xlabel("especie
 #     y cuántas no acierta nunca.
 '''),
 ("md", r'''
-**Mi lectura** (¿las especies que se confunden tienen algo en común?, ¿qué le preguntarían al ornitólogo?):
+**Pregunta.** ¿Las especies que se confunden tienen algo en común? ¿Qué le preguntarían al ornitólogo? **Mi respuesta:**
 '''),
 ("md", r'''
 ## 4. Comunicación
@@ -558,11 +556,11 @@ Llenen las filas vacías.
 
 ### 4.4 Riesgos y mantenimiento
 
-- Las grabaciones de entrenamiento son de alguien que apuntó el micrófono a un ave. Las de una grabadora fija en el bosque traen varias especies a la vez, lejos y con lluvia. ¿Qué le pasará a la exactitud?
-- Buena parte de las grabaciones se hicieron fuera de Colombia. ¿Por qué puede importar, si la especie es la misma?
-- Cada grabación tiene autor y licencia, casi todas de uso no comercial. ¿Qué debe hacer el equipo antes de publicar un producto con este modelo, y cómo se le da crédito a quien grabó?
-- Publicar dónde canta una especie amenazada puede ponerla en riesgo. ¿Qué parte de los resultados no pondrían en un mapa abierto?
-- El modelo solo conoce 50 especies. ¿Qué responde cuando canta la número 51, y cómo lo detectarían?
+- Las grabaciones de entrenamiento son de alguien que apuntó el micrófono a un ave. Las de una grabadora fija en el bosque traen varias especies a la vez, lejos y con lluvia. ¿Qué le pasará a la exactitud? **Mi respuesta:**
+- Buena parte de las grabaciones se hicieron fuera de Colombia. ¿Por qué puede importar, si la especie es la misma? **Mi respuesta:**
+- Cada grabación tiene autor y licencia, casi todas de uso no comercial. ¿Qué debe hacer el equipo antes de publicar un producto con este modelo, y cómo se le da crédito a quien grabó? **Mi respuesta:**
+- Publicar dónde canta una especie amenazada puede ponerla en riesgo. ¿Qué parte de los resultados no pondrían en un mapa abierto? **Mi respuesta:**
+- El modelo solo conoce 50 especies. ¿Qué responde cuando canta la número 51, y cómo lo detectarían? **Mi respuesta:**
 
 ### 4.5 Cambien una línea
 

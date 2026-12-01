@@ -563,11 +563,11 @@ Para la mesa de turismo, que no sabe qué es TF-IDF.
 
 Las reseñas las escribieron personas. Respondan en dos o tres líneas cada una.
 
-- Las reseñas pueden nombrar a un empleado. ¿Qué harían con esos nombres antes de mostrarle ejemplos a la mesa de turismo?
-- Escribe reseñas quien quiere escribirlas. ¿En qué se equivoca la mesa si lee estas proporciones como la satisfacción de todos los visitantes?
-- El modelo aprendió con reseñas de una plataforma. ¿Qué le pasa si lo usan con comentarios de redes sociales, que son más cortos y con otro vocabulario? Relaciónenlo con la clase 6.
-- El español de México, el de Cuba y el de Colombia no usan las mismas palabras. ¿Cómo comprobarían que el modelo no encuentra peor las quejas de un país?
-- El conjunto es de uso académico. ¿Qué pueden y qué no pueden hacer con él?
+- Las reseñas pueden nombrar a un empleado. ¿Qué harían con esos nombres antes de mostrarle ejemplos a la mesa de turismo? **Mi respuesta:**
+- Escribe reseñas quien quiere escribirlas. ¿En qué se equivoca la mesa si lee estas proporciones como la satisfacción de todos los visitantes? **Mi respuesta:**
+- El modelo aprendió con reseñas de una plataforma. ¿Qué le pasa si lo usan con comentarios de redes sociales, que son más cortos y con otro vocabulario? Relaciónenlo con la clase 6. **Mi respuesta:**
+- El español de México, el de Cuba y el de Colombia no usan las mismas palabras. ¿Cómo comprobarían que el modelo no encuentra peor las quejas de un país? **Mi respuesta:**
+- El conjunto es de uso académico. ¿Qué pueden y qué no pueden hacer con él? **Mi respuesta:**
 
 ### 4.5 Cambien una línea
 

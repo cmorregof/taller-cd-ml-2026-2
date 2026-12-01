@@ -533,12 +533,12 @@ Para la directora de la emisora, que no sabe qué es una API.
 
 ### 4.4 Riesgos y mantenimiento
 
-- **Verdad.** Un modelo de lenguaje puede escribir con soltura algo que la noticia no dice. ¿Qué control agregarían al de cifras? ¿Quién responde por lo que sale al aire?
-- **Derechos.** Las noticias son de El País y el corpus se publicó para investigación. ¿Puede una emisora leer al aire resúmenes de noticias de otro medio? ¿Qué habría que acordar y cómo se da el crédito?
-- **Voz.** La voz es sintética. ¿Debe saberlo el oyente? ¿Qué cambia si alguien propone clonar la voz de un locutor conocido?
+- **Verdad.** Un modelo de lenguaje puede escribir con soltura algo que la noticia no dice. ¿Qué control agregarían al de cifras? ¿Quién responde por lo que sale al aire? **Mi respuesta:**
+- **Derechos.** Las noticias son de El País y el corpus se publicó para investigación. ¿Puede una emisora leer al aire resúmenes de noticias de otro medio? ¿Qué habría que acordar y cómo se da el crédito? **Mi respuesta:**
+- **Voz.** La voz es sintética. ¿Debe saberlo el oyente? ¿Qué cambia si alguien propone clonar la voz de un locutor conocido? **Mi respuesta:**
 - **Plata y abuso.** La dirección de la API es pública y cada pedido cuesta. Lean en `main.py` qué hace `CLAVE_DEL_SALON` y propongan un control más.
-- **Dependencias.** El servicio depende de Hugging Face, de Anthropic y de ElevenLabs. ¿Qué ve el oyente cuando una de las tres falla, y qué debería ver?
-- **Mantenimiento.** Los nombres de los modelos cambian. ¿Dónde está escrito el modelo de Claude en este servicio y cómo se cambia sin tocar el código?
+- **Dependencias.** El servicio depende de Hugging Face, de Anthropic y de ElevenLabs. ¿Qué ve el oyente cuando una de las tres falla, y qué debería ver? **Mi respuesta:**
+- **Mantenimiento.** Los nombres de los modelos cambian. ¿Dónde está escrito el modelo de Claude en este servicio y cómo se cambia sin tocar el código? **Mi respuesta:**
 
 ### 4.5 Cambien una línea
 

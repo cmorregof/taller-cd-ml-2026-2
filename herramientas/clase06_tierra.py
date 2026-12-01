@@ -568,11 +568,11 @@ Para la persona que dirige la oficina de planeación, que no sabe qué es un dom
 
 ### 4.3 Riesgos y mantenimiento
 
-- La referencia llama arbolado al cafetal. ¿Qué le pasa a un mapa de cultivos de Caldas hecho con cualquiera de los modelos de hoy?
-- El examen local se hizo el mismo día y en la misma zona de donde salieron las etiquetas. ¿Qué cambio de dominio falta por medir si la oficina quiere un mapa cada año?
-- La confianza del modelo europeo bajó en Caldas. ¿Bastaría como única alarma en producción? ¿Qué otra pondrían que no dependa de la confianza?
-- WorldCover es de 2021 y la imagen de 2026. ¿En qué parches esperarían que la referencia esté vieja?
-- El intervalo de la sección 4.1 trata a parches vecinos como independientes. ¿Hacia qué lado se equivoca?
+- La referencia llama arbolado al cafetal. ¿Qué le pasa a un mapa de cultivos de Caldas hecho con cualquiera de los modelos de hoy? **Mi respuesta:**
+- El examen local se hizo el mismo día y en la misma zona de donde salieron las etiquetas. ¿Qué cambio de dominio falta por medir si la oficina quiere un mapa cada año? **Mi respuesta:**
+- La confianza del modelo europeo bajó en Caldas. ¿Bastaría como única alarma en producción? ¿Qué otra pondrían que no dependa de la confianza? **Mi respuesta:**
+- WorldCover es de 2021 y la imagen de 2026. ¿En qué parches esperarían que la referencia esté vieja? **Mi respuesta:**
+- El intervalo de la sección 4.1 trata a parches vecinos como independientes. ¿Hacia qué lado se equivoca? **Mi respuesta:**
 
 ### 4.4 Cambien una línea
 

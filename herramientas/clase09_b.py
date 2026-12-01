@@ -115,7 +115,7 @@ print("Confianza: mediana", vegetacion["confidence"].median(), "| focos con conf
 # Limpieza (qué focos entran y por qué) y exploración: por año, por mes, por departamento, en el mapa.
 '''),
 ("md", r'''
-**Mi lectura** (¿cuándo y dónde se concentran los focos?, ¿qué decisión de limpieza tomaron y por qué?):
+**Pregunta.** ¿Cuándo y dónde se concentran los focos? ¿Qué decisión de limpieza tomaron y por qué? **Mi respuesta:**
 
 ### 3.2 Un análisis no supervisado: ¿todos los departamentos tienen la misma temporada?
 
@@ -145,7 +145,7 @@ print("Varianza explicada (%):", (pca.explained_variance_ratio_ * 100).round(1),
 # Perfil estacional por departamento (fracción de focos en cada mes), PCA de los perfiles y su lectura.
 '''),
 ("md", r'''
-**Mi lectura** (¿hay una sola temporada de incendios en el país?):
+**Pregunta.** ¿Hay una sola temporada de incendios en el país? **Mi respuesta:**
 
 ### 3.3 Modelado: la tabla semanal, la línea base y los candidatos
 
@@ -279,7 +279,7 @@ print(f"Ventaja sobre la línea base en prueba: {dif.mean() * 100:+.1f} puntos (
 # EN VALIDACIÓN y su ventaja sobre la línea base en prueba, con intervalo.
 '''),
 ("md", r'''
-**Mi lectura** (¿quién gana?, ¿la ventaja se distingue del ruido?, ¿qué tan lejos queda del techo?):
+**Pregunta.** ¿Quién gana? ¿La ventaja se distingue del ruido? ¿Qué tan lejos queda del techo? **Mi respuesta:**
 
 El ganador se escogió entre muchos candidatos, y eso tiene un costo que conviene mirar. Hagan una gráfica pequeña que ubique a cada candidato según su puesto en validación y su puesto en prueba.
 '''),
@@ -437,10 +437,10 @@ Dirección de mi repositorio:
 
 **Riesgos y mantenimiento.** Respondan en dos o tres líneas cada una.
 
-- Un foco no es un incendio, y bajo nubes el satélite no ve. ¿Qué error comete quien lee «cero focos» como «cero incendios»?
-- Los departamentos con más focos son siempre los mismos. Si las brigadas van siempre allá, ¿quién queda sin atención? ¿Qué otra métrica propondrían para que la decisión no dependa solo del conteo?
-- La fecha del archivo es universal y los límites vienen de OpenStreetMap. ¿En qué casos cambia eso el parte de un departamento?
-- Su API calcula `/brigadas` con datos hasta 2025. ¿Qué habría que hacer para que sirva un lunes de 2027, y cómo se enteraría alguien de que los datos están viejos?
+- Un foco no es un incendio, y bajo nubes el satélite no ve. ¿Qué error comete quien lee «cero focos» como «cero incendios»? **Mi respuesta:**
+- Los departamentos con más focos son siempre los mismos. Si las brigadas van siempre allá, ¿quién queda sin atención? ¿Qué otra métrica propondrían para que la decisión no dependa solo del conteo? **Mi respuesta:**
+- La fecha del archivo es universal y los límites vienen de OpenStreetMap. ¿En qué casos cambia eso el parte de un departamento? **Mi respuesta:**
+- Su API calcula `/brigadas` con datos hasta 2025. ¿Qué habría que hacer para que sirva un lunes de 2027, y cómo se enteraría alguien de que los datos están viejos? **Mi respuesta:**
 
 **Cambien una línea.** Pongan `N_BRIGADAS = 3`, corran todo y llenen la tabla.
 
