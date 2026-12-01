@@ -24,25 +24,18 @@ def ham_metadatos() -> pd.DataFrame:
     return pd.read_csv(io.BytesIO(pedir(DATAVERSE.format(HAM_METADATOS)).content), sep="\t")
 
 
-def ham_en_muestra(tabla: pd.DataFrame) -> pd.Series:
-    """El subconjunto del curso: melanomas y nevus confirmados por histopatología."""
-    return tabla["dx"].isin(["mel", "nv"]) & (tabla["dx_type"] == "histo")
-
-
 def construir_ham10000() -> pd.DataFrame:
-    """Metadatos completos de HAM10000 y las fotos del subconjunto del curso.
+    """Metadatos y fotos de HAM10000 completo: 10.015 imágenes de 7.470 lesiones.
 
-    Los dos ZIP de imágenes pesan 2,8 GB. Aquí se baja solo el subconjunto
-    (3.611 fotos, cerca de 1 GB de tráfico) leyendo cada foto del ZIP remoto por
-    rango de bytes. Las filas fuera del subconjunto quedan en la tabla, sin foto,
-    para poder explorar el conjunto entero.
+    Los dos ZIP de imágenes pesan 2,8 GB. Cada foto se lee del ZIP remoto por
+    rango de bytes y se guarda reducida a 256 píxeles de lado corto, así que en
+    disco quedan unos 200 MB.
     """
     tabla = ham_metadatos()
-    tabla["en_muestra"] = ham_en_muestra(tabla)
-    tabla["archivo"] = (tabla["image_id"] + ".jpg").where(tabla["en_muestra"], "")
+    tabla["archivo"] = tabla["image_id"] + ".jpg"
     carpeta = CACHE / "ham10000"
     carpeta.mkdir(parents=True, exist_ok=True)
-    pendientes = [a for a in tabla.loc[tabla["en_muestra"], "archivo"] if not (carpeta / a).exists()]
+    pendientes = [a for a in tabla["archivo"] if not (carpeta / a).exists()]
     if pendientes:
         print("   Dataverse: leo el índice de los dos ZIP de imágenes…", flush=True)
         partes = [ZipRemoto(DATAVERSE.format(p)) for p in HAM_PARTES]
@@ -51,7 +44,7 @@ def construir_ham10000() -> pd.DataFrame:
             parte = next(p for p in partes if nombre in p.indice)
             (carpeta / nombre).write_bytes(reducir(parte.leer(nombre)))
 
-        en_paralelo(bajar, pendientes, hilos=16, aviso="fotos de HAM10000", cada=500)
+        en_paralelo(bajar, pendientes, hilos=16, aviso="fotos de HAM10000", cada=1000)
     return tabla.sort_values(["lesion_id", "image_id"]).reset_index(drop=True)
 
 
@@ -132,13 +125,13 @@ def construir_rocole() -> pd.DataFrame:
 
 FICHAS = {
     "ham10000": {
-        "titulo": "HAM10000: imágenes dermatoscópicas de lesiones pigmentadas (subconjunto: melanoma y nevus con histopatología)",
+        "titulo": "HAM10000: 10.015 imágenes dermatoscópicas de lesiones pigmentadas",
         "fuente": "Tschandl, Rosendahl y Kittler (2018), Harvard Dataverse, doi:10.7910/DVN/DBW86T",
         "url": "https://doi.org/10.7910/DVN/DBW86T",
         "documentacion": "https://doi.org/10.1038/sdata.2018.161",   # el artículo de los autores en Scientific Data
         "licencia": "CC BY-NC 4.0. Uso no comercial con cita a los autores.",
         "constructor": construir_ham10000,
-        "md5": "16d84359162849ef638313c51e5f6345",   # MD5 de la tabla de metadatos; las fotos se verifican con el CRC32 del ZIP
+        "md5": "19c746c591fde50a2909033e91fdf7df",   # MD5 de la tabla de metadatos; las fotos se verifican con el CRC32 del ZIP
     },
     "rocole": {
         "titulo": "RoCoLe: 1.560 fotos de hojas de café robusta, sanas y enfermas",

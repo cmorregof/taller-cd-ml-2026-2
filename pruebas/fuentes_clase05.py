@@ -19,14 +19,13 @@ def _ham10000():
     esperadas = ["lesion_id", "image_id", "dx", "dx_type", "age", "sex", "localization", "dataset"]
     assert list(tabla.columns) == esperadas, f"HAM10000: las columnas ahora son {list(tabla.columns)}"
     assert len(tabla) == 10_015, f"HAM10000: había 10.015 imágenes y ahora hay {len(tabla)}"
-    muestra = tabla[f.ham_en_muestra(tabla)]
-    assert len(muestra) == 3_611, f"HAM10000: el subconjunto del curso tenía 3.611 imágenes y ahora tiene {len(muestra)}"
+    assert (tabla["dx"] == "mel").sum() == 1_113, f"HAM10000: había 1.113 melanomas y ahora hay {(tabla['dx'] == 'mel').sum()}"
     parte = ZipRemoto(f.DATAVERSE.format(f.HAM_PARTES[0]))
     assert len(parte.indice) == 5_000, f"HAM10000: la parte 1 tenía 5.000 fotos y ahora tiene {len(parte.indice)}"
-    nombre = next(n for n in muestra["image_id"] + ".jpg" if n in parte.indice)
+    nombre = next(n for n in tabla["image_id"] + ".jpg" if n in parte.indice)
     foto = reducir(parte.leer(nombre))
     assert foto[:2] == b"\xff\xd8", "HAM10000: lo que llegó del ZIP remoto no es un JPEG"
-    return f"HAM10000 (Dataverse): 10.015 filas, subconjunto de 3.611, lectura por rangos del ZIP correcta ({nombre})"
+    return f"HAM10000 (Dataverse): 10.015 filas, 1.113 melanomas, lectura por rangos del ZIP correcta ({nombre})"
 
 
 def _rocole():

@@ -12,10 +12,10 @@ Este cuaderno lo resuelvo yo en vivo durante la primera mitad de la clase. Usted
 
 | Ficha | |
 |---|---|
-| **Objetivo pedagógico** | Clasificar imágenes con una red preentrenada usada como extractor fijo de características, comparar un catálogo de clasificadores contra una línea base seria y medir con números cuánto se infla el resultado cuando dos fotos de la misma lesión caen a lados distintos de la partición. |
+| **Objetivo pedagógico** | Clasificar imágenes con una red preentrenada usada como extractor fijo de características, comparar un catálogo de clasificadores contra una línea base seria y medir con números dos maneras de inflar el resultado: dejar fotos de la misma lesión a lados distintos de la partición, y dejar que el modelo reconozca la clínica de origen en vez de la lesión. |
 | **Enfoque** | Machine Learning. |
 | **Resultados de aprendizaje** | 1 (formular el problema y la métrica), 2 (seleccionar y preparar datos), 4 (implementar y evaluar un modelo), 5 (comunicar a quien no es técnico) y 6 (reflexión ética, técnica y operativa). |
-| **Uso de IA** | Pueden pedirle a Claude que explique una celda, que escriba una gráfica o que proponga otro clasificador. Deben poder explicar sin ayuda qué es una característica extraída por una red preentrenada, por qué se parte por lesión y no por imagen, cuánto cambió el resultado al partir mal y qué significan la sensibilidad y la especificidad que reportan. |
+| **Uso de IA** | Pueden pedirle a Claude que explique una celda, que escriba una gráfica o que proponga otro clasificador. Deben poder explicar sin ayuda qué es una característica extraída por una red preentrenada, por qué se parte por lesión y no por imagen, cuánto cambió el resultado al partir mal, qué es un atajo y qué significan la sensibilidad y la especificidad que reportan. |
 | **Entregable** | Este cuaderno corrido de principio a fin en su portafolio, con las predicciones escritas, la decisión en tres frases y la tabla de la variante llenas. |
 '''),
 ("md", r'''
@@ -53,7 +53,7 @@ El programa necesita tres respuestas:
 
 $$\text{sensibilidad}=\frac{VP}{VP+FN},\qquad \text{especificidad}=\frac{VN}{VN+FP}.$$
 
-La sensibilidad cuenta los melanomas que el filtro atrapa. La especificidad cuenta los lunares benignos que deja tranquilos. Para comparar modelos sin casarnos todavía con un umbral usamos el área bajo la curva ROC, que tiene una lectura directa: es la probabilidad de que un melanoma tomado al azar reciba un puntaje mayor que un nevus tomado al azar,
+La sensibilidad cuenta los melanomas que el filtro atrapa. La especificidad cuenta los lunares benignos que deja tranquilos. Para comparar modelos sin casarnos todavía con un umbral usamos el área bajo la curva ROC, que tiene una lectura directa: es la probabilidad de que un melanoma tomado al azar reciba un puntaje mayor que una lesión que no es melanoma, tomada también al azar,
 
 $$\text{AUC}=P\bigl(s(X^+)>s(X^-)\bigr).$$
 
@@ -66,15 +66,16 @@ Escriban su apuesta antes de ver un solo dato. Después la comparamos con lo que
 - Si a un modelo solo le digo la **edad** del paciente, sin foto, ¿qué AUC alcanza? **Mi apuesta:**
 - ¿Qué AUC alcanza un modelo que sí ve la foto, a través de una red que nunca vio un lunar? **Mi apuesta:**
 - Hay lesiones con dos o tres fotos. Si parto al azar por imagen, sin fijarme en eso, ¿el AUC sube, baja o queda igual? ¿Cuánto? **Mi apuesta:**
+- Si a un modelo solo le digo de **qué clínica** viene la foto, sin foto y sin paciente, ¿qué AUC alcanza? **Mi apuesta:**
 '''),
 ("md", r'''
 ## 2. Datos
 
-Una línea trae el dato. La tabla llega completa, con una fila por cada imagen del conjunto. Las fotos que la acompañan son solo las del subconjunto que vamos a modelar, que defino y justifico más abajo. Les aviso que no trabajamos con todas las fotos del conjunto, porque pasarlas todas por una red neuronal sin GPU tarda más de lo que dura la clase. La primera vez la celda tarda entre dos y tres minutos.
+Una línea trae el dato completo: la tabla, con una fila por imagen, y las 10.015 fotos. Las fotos viajan reducidas a 256 píxeles de lado, así que ocupan unos 200 MB. La primera vez la celda tarda entre cinco y diez minutos. Después queda guardada.
 '''),
 ("code", r'''
 tabla = descargar("ham10000")
-print(len(tabla), "imágenes |", tabla["lesion_id"].nunique(), "lesiones |", int(tabla["en_muestra"].sum()), "fotos descargadas")
+print(len(tabla), "imágenes |", tabla["lesion_id"].nunique(), "lesiones")
 tabla.head()
 '''),
 ("md", r'''
@@ -90,7 +91,7 @@ Los nombres son los del archivo original. El significado de los códigos sale de
 | `dx_type` | Cómo se confirmó el diagnóstico: `histo` histopatología (se extirpó y se miró al microscopio), `follow_up` seguimiento en el tiempo, `consensus` acuerdo de expertos, `confocal` microscopía confocal |
 | `age`, `sex`, `localization` | Edad, sexo y sitio del cuerpo |
 | `dataset` | De dónde viene la imagen: `rosendahl` es el consultorio de Queensland; `vidir_modern`, `vidir_molemax` y `vienna_dias` son tres épocas y equipos del grupo de Viena |
-| `en_muestra`, `archivo` | Las agregué yo: si la foto está en el subconjunto del curso y cómo se llama su archivo |
+| `archivo` | La agregué yo: el nombre del archivo de cada foto |
 '''),
 ("code", r'''
 print("Imágenes por diagnóstico:")
@@ -103,21 +104,21 @@ display(pd.crosstab(tabla["dataset"], tabla["dx"]))
 ("md", r'''
 Estas dos tablas cruzadas traen una trampa que conviene ver antes de entrenar nada.
 
-Miren la fila `vidir_molemax`. Tiene 3.720 nevus y 24 melanomas. Casi todos esos nevus se confirmaron por seguimiento: son lunares que alguien vigiló en el tiempo y que nunca dieron motivo para extirparlos. Si entrenáramos con todo, el modelo podría aprender que una foto con el aspecto de ese equipo es un nevus, y acertaría sin mirar la lesión. Eso se llama un **atajo**.
+Miren la fila `vidir_molemax`. Tiene 3.720 nevus y 24 melanomas. Casi todos esos nevus se confirmaron por seguimiento: son lunares que alguien vigiló en el tiempo y que nunca dieron motivo para extirparlos. Un modelo que reconozca el aspecto de las fotos de ese equipo puede responder «no es melanoma» sin mirar la lesión, y acertar casi siempre. Eso se llama un **atajo**.
 
-Miren también la columna `mel`. Todos los melanomas tienen histopatología, porque un melanoma solo se confirma al microscopio. En cambio, buena parte de los nevus nunca se extirpó. Comparar melanomas extirpados con lunares que nadie consideró sospechosos responde una pregunta fácil, y el dermatólogo tiene la difícil: de las lesiones que alguien decidió extirpar, cuáles eran melanoma.
+Miren también la columna `mel`. Todos los melanomas tienen histopatología, porque un melanoma solo se confirma al microscopio. En cambio, cerca de dos de cada tres nevus nunca se extirparon. Distinguir melanomas extirpados de lunares que nadie consideró sospechosos es más fácil que lo que hace el dermatólogo, que tiene que decidir cuáles de las lesiones sospechosas son melanoma.
 
-**Decisión de modelación.** Me quedo con los melanomas y los nevus confirmados por histopatología. Así los dos grupos pasaron por el mismo filtro clínico y el atajo de `vidir_molemax` casi desaparece. La decisión va a la bitácora de la sección 4, con su costo: el modelo queda entrenado en lesiones que un médico ya consideró dignas de biopsia.
+**Decisión de modelación.** Trabajo con las 10.015 imágenes y con una pregunta de dos salidas: melanoma contra todo lo demás. No escondo el atajo quitando datos. Lo dejo adentro y lo mido en la sección 3.6, donde examino al modelo también con las lesiones que se biopsiaron, que son las de la pregunta difícil. La tabla siguiente muestra cómo se confirmó el diagnóstico en cada clínica.
 '''),
 ("code", r'''
-muestra = tabla[tabla["en_muestra"]].reset_index(drop=True)
+muestra = tabla
 muestra["melanoma"] = (muestra["dx"] == "mel").astype(int)
 y = muestra["melanoma"].to_numpy()
 lesion = muestra["lesion_id"].to_numpy()
 
 print(len(muestra), "imágenes de", muestra["lesion_id"].nunique(), "lesiones")
 print(f"Melanomas: {y.sum()} imágenes ({y.mean() * 100:.1f} %)")
-display(pd.crosstab(muestra["dataset"], muestra["dx"]))
+display(pd.crosstab(muestra["dataset"], muestra["dx_type"], margins=True, margins_name="total"))
 '''),
 ("md", r'''
 ### 2.2 La estructura que no se ve en la tabla: varias fotos por lesión
@@ -164,8 +165,8 @@ print("Faltantes por columna:")
 print(muestra[["age", "sex", "localization"]].isna().sum().to_string(), "| sexo 'unknown':", (muestra["sex"] == "unknown").sum(), "| sitio 'unknown':", (muestra["localization"] == "unknown").sum())
 
 fig, (izq, centro, der) = plt.subplots(1, 3, figsize=(14, 4))
-for etiqueta, color in [("nv", "#1D4E89"), ("mel", "#D7263D")]:
-    muestra.loc[muestra["dx"] == etiqueta, "age"].plot.hist(ax=izq, bins=range(0, 91, 5), alpha=0.6, color=color, density=True, label=etiqueta)
+for valor, nombre, color in [(0, "otras lesiones", "#1D4E89"), (1, "melanoma", "#D7263D")]:
+    muestra.loc[muestra["melanoma"] == valor, "age"].plot.hist(ax=izq, bins=range(0, 91, 5), alpha=0.6, color=color, density=True, label=nombre)
 izq.set(title="Edad según el diagnóstico", xlabel="años", ylabel="densidad"); izq.legend()
 
 por_sexo = muestra[muestra["sex"] != "unknown"].groupby("sex")["melanoma"].mean() * 100
@@ -179,19 +180,19 @@ plt.tight_layout(); plt.show()
 print(muestra.groupby("dx")["age"].describe()[["count", "mean", "25%", "50%", "75%"]].round(1))
 '''),
 ("md", r'''
-La edad separa bastante: los melanomas de este conjunto son de pacientes mayores. El sexo y el sitio también se asocian con el diagnóstico. Dos advertencias. La primera es que estas proporciones describen a los pacientes de dos clínicas, una de Austria y una de Australia, y no a la población de ningún país. La segunda es que el conjunto no trae el tono de piel, así que no podemos medir si el modelo funciona igual en pieles distintas. Esa ausencia vuelve en la sección de riesgos.
+La edad separa, aunque menos de lo que parece. Los melanomas son de pacientes mayores que los nevus, con medianas de 60 y 45 años. Las queratosis y los carcinomas, en cambio, son de pacientes todavía mayores, así que la edad sola confunde un melanoma con ellos. El sexo y el sitio también se asocian con el diagnóstico. Dos advertencias. La primera es que estas proporciones describen a los pacientes de dos clínicas, una de Austria y una de Australia, y no a la población de ningún país. La segunda es que el conjunto no trae el tono de piel, así que no podemos medir si el modelo funciona igual en pieles distintas. Esa ausencia vuelve en la sección de riesgos.
 
 ### 2.4 Las fotos
 '''),
 ("code", r'''
 rng = np.random.default_rng(SEMILLA)
 fig, ejes = plt.subplots(2, 7, figsize=(14, 4.4))
-for fila, (etiqueta, nombre) in enumerate([("mel", "melanoma"), ("nv", "nevus")]):
-    elegidas = rng.choice(np.flatnonzero((muestra["dx"] == etiqueta).to_numpy()), 7, replace=False)
+for fila, (valor, nombre) in enumerate([(1, "melanoma"), (0, "otras")]):
+    elegidas = rng.choice(np.flatnonzero(y == valor), 7, replace=False)
     for eje, i in zip(ejes[fila], elegidas):
-        eje.imshow(abrir(rutas[i])); eje.axis("off"); eje.set_title(muestra["dataset"][i], fontsize=7)
+        eje.imshow(abrir(rutas[i])); eje.axis("off"); eje.set_title(f"{muestra['dx'][i]} · {muestra['dataset'][i]}", fontsize=7)
     ejes[fila, 0].text(-0.1, 0.5, nombre, transform=ejes[fila, 0].transAxes, rotation=90, va="center", ha="right", fontsize=11)
-plt.suptitle("Arriba, melanomas. Abajo, nevus. El título de cada foto es su origen"); plt.tight_layout(); plt.show()
+plt.suptitle("Arriba, melanomas. Abajo, otras lesiones. El título dice el diagnóstico y el origen"); plt.tight_layout(); plt.show()
 print("Tamaño de una foto guardada:", abrir(rutas[0]).size, "píxeles")
 '''),
 ("md", r'''
@@ -199,7 +200,7 @@ Intenten separarlos a ojo. A un dermatólogo le toma años de entrenamiento, y a
 
 ### 2.5 De píxeles a características: aprendizaje por transferencia
 
-Una foto de $224\times224$ píxeles en tres colores son 150.528 números. Con 3.611 fotos no alcanza para entrenar desde cero una red que los entienda. La salida es pedir prestado. ResNet18 es una red convolucional que ya fue entrenada con 1,28 millones de fotos de ImageNet para distinguir mil clases de objetos. Nunca vio un lunar, pero para distinguir perros de teteras tuvo que aprender bordes, texturas, manchas y formas. Esas piezas sirven para otras fotos.
+Una foto de $224\times224$ píxeles en tres colores son 150.528 números. Con diez mil fotos no alcanza para entrenar desde cero una red que los entienda. La salida es pedir prestado. ResNet18 es una red convolucional que ya fue entrenada con 1,28 millones de fotos de ImageNet para distinguir mil clases de objetos. Nunca vio un lunar, pero para distinguir perros de teteras tuvo que aprender bordes, texturas, manchas y formas. Esas piezas sirven para otras fotos.
 
 La red es una composición de capas, $f=g\circ\phi$. La parte $\phi$ convierte la imagen en un vector de 512 números y la última capa $g$ convierte ese vector en mil puntajes. Le quitamos $g$ y nos quedamos con
 
@@ -207,7 +208,7 @@ $$\phi:\ \mathbb{R}^{224\times224\times3}\longrightarrow\mathbb{R}^{512},\qquad 
 
 Los pesos de $\phi$ quedan congelados: no se entrena nada de la red. Cada foto pasa una sola vez y sale convertida en una fila de 512 columnas. Sobre esa tabla trabajan los modelos de siempre, y por eso todo corre sin GPU. A esto se le llama usar la red como **extractor fijo de características**. La alternativa, reentrenar también los pesos de $\phi$ con nuestras fotos, se llama ajuste fino. Suele rendir más y pide GPU y más cuidado.
 
-La celda tarda entre dos y cuatro minutos en un computador sin GPU. Guarda el resultado, así que la segunda vez es inmediata.
+La celda tarda cerca de un cuarto de hora en un computador sin GPU y con un solo procesador, y algo menos en Colab. Guarda el resultado, así que la segunda vez es inmediata.
 '''),
 ("code", r'''
 import torch, torchvision
@@ -245,7 +246,7 @@ $$\Sigma=\frac{1}{n-1}Z^\top Z=V\Lambda V^\top,$$
 
 y proyecto cada foto sobre las dos primeras columnas de $V$. La pregunta es qué separa a las fotos en ese plano: el diagnóstico o el origen de la imagen.
 
-**Predicción escrita:** ¿qué se verá más separado, melanoma contra nevus o un origen contra otro? **Mi apuesta:**
+**Predicción escrita:** ¿qué se verá más separado, melanoma contra lo demás o un origen contra otro? **Mi apuesta:**
 '''),
 ("code", r'''
 from sklearn.decomposition import PCA
@@ -258,9 +259,9 @@ acumulada = pca.explained_variance_ratio_.cumsum() * 100
 
 fig, (izq, centro, der) = plt.subplots(1, 3, figsize=(15, 4.3))
 izq.plot(range(1, 51), acumulada, color="#1D4E89"); izq.set(title="Varianza acumulada", xlabel="componentes", ylabel="%")
-for etiqueta, color in [("nv", "#1D4E89"), ("mel", "#D7263D")]:
-    cuales = (muestra["dx"] == etiqueta).to_numpy()
-    centro.scatter(plano[cuales, 0], plano[cuales, 1], s=5, alpha=0.4, color=color, label=etiqueta)
+for valor, nombre, color in [(0, "otras lesiones", "#1D4E89"), (1, "melanoma", "#D7263D")]:
+    cuales = y == valor
+    centro.scatter(plano[cuales, 0], plano[cuales, 1], s=4, alpha=0.3, color=color, label=nombre)
 centro.set(title="Coloreado por diagnóstico", xlabel="CP1", ylabel="CP2"); centro.legend(markerscale=3)
 for origen, color in zip(sorted(muestra["dataset"].unique()), ["#D7263D", "#1D4E89", "#1B998B", "#5B7DB1"]):
     cuales = (muestra["dataset"] == origen).to_numpy()
@@ -270,7 +271,7 @@ plt.tight_layout(); plt.show()
 print(f"Los dos primeros componentes explican {acumulada[1]:.1f} % de la varianza; los 50 primeros, {acumulada[49]:.1f} %.")
 '''),
 ("md", r'''
-Comparen los dos paneles de colores con su apuesta. Ninguna de las dos variables se separa limpia en dos dimensiones, que apenas recogen una sexta parte de la varianza. Aun así hay estructura: los melanomas se cargan hacia la izquierda, y las fotos de `rosendahl` también. La red describe lo que hay en la foto, y en la foto están la lesión, la cámara, la iluminación y el encuadre. En la sección 3.7 medimos con un número cuánto del origen quedó guardado en las características.
+Comparen los dos paneles de colores con su apuesta. Ninguna de las dos variables se separa limpia en dos dimensiones, que apenas recogen una quinta parte de la varianza. Aun así hay estructura. Los melanomas se concentran a la izquierda, y la cola de la derecha, donde casi no hay melanomas, es casi toda de `vidir_molemax`. La red describe lo que hay en la foto, y en la foto están la lesión, la cámara, la iluminación y el encuadre. En las secciones 3.6 y 3.8 medimos con un número cuánto del origen quedó guardado en las características.
 
 Ahora la pregunta que prepara la trampa de hoy. Para cada foto busco su vecina más cercana en el espacio de características, con la distancia euclidiana $d(z_i,z_j)=\lVert z_i-z_j\rVert_2$, y pregunto si es otra foto de la misma lesión.
 '''),
@@ -283,11 +284,12 @@ tiene_hermana = (fotos_por_lesion[muestra["lesion_id"]] > 1).to_numpy()
 misma_lesion = lesion[vecina] == lesion
 
 print(f"Fotos con hermanas cuya vecina más cercana es de su misma lesión: {misma_lesion[tiene_hermana].mean() * 100:.0f} %")
-print(f"Si la vecina se escogiera al azar, eso pasaría en menos de {100 * 5 / len(muestra):.2f} % de los casos (cada foto tiene a lo sumo 5 hermanas entre {len(muestra)}).")
+hermanas = int(fotos_por_lesion.max()) - 1
+print(f"Si la vecina se escogiera al azar, eso pasaría en menos de {100 * hermanas / len(muestra):.2f} % de los casos (cada foto tiene a lo sumo {hermanas} hermanas entre {len(muestra)}).")
 print(f"Fotos cuya vecina más cercana tiene su mismo diagnóstico: {(y[vecina] == y).mean() * 100:.0f} %")
 '''),
 ("md", r'''
-Entre más de tres mil fotos, la red encuentra a la hermana en cerca de la mitad de los casos. Para un modelo que decide por parecido, tener a la hermana en el entrenamiento es tener la respuesta.
+Entre diez mil fotos, la red encuentra a la hermana en cerca de la mitad de los casos. Para un modelo que decide por parecido, tener a la hermana en el entrenamiento es tener la respuesta.
 '''),
 ("md", r'''
 ## 3. Modelado
@@ -339,15 +341,20 @@ base = make_pipeline(
 base.fit(planilla.iloc[E], y[E])
 
 edad = muestra["age"].fillna(muestra["age"].iloc[E].median()).to_numpy()
+clinica = make_pipeline(OneHotEncoder(handle_unknown="ignore"), LogisticRegression(max_iter=1000))
+clinica.fit(muestra[["dataset"]].iloc[E], y[E])                  # solo sabe de qué clínica viene la foto
+
 resultados = {
     "solo edad": {"validación": roc_auc_score(y[V], edad[V]), "prueba": roc_auc_score(y[P], edad[P])},
+    "solo la clínica": {"validación": roc_auc_score(y[V], clinica.predict_proba(muestra[["dataset"]].iloc[V])[:, 1]),
+                        "prueba": roc_auc_score(y[P], clinica.predict_proba(muestra[["dataset"]].iloc[P])[:, 1])},
     "planilla (edad, sexo, sitio)": {"validación": roc_auc_score(y[V], base.predict_proba(planilla.iloc[V])[:, 1]),
                                      "prueba": roc_auc_score(y[P], base.predict_proba(planilla.iloc[P])[:, 1])},
 }
 display(pd.DataFrame(resultados).T.round(3))
 '''),
 ("md", r'''
-Comparen con su primera apuesta. La edad sola ordena bastante bien a estos pacientes. Esa es la cifra que la foto tiene que vencer.
+Comparen con su primera y su cuarta apuesta. En la prueba, la edad sola llega a un AUC de 0,69 y la planilla a 0,74. Saber de qué clínica viene la foto da lo mismo que la planilla sin mirar una sola lesión, porque casi todos los lunares de `vidir_molemax` son benignos. Esas son las cifras que la foto tiene que vencer.
 
 ### 3.3 El catálogo de modelos
 
@@ -438,7 +445,7 @@ plt.tight_layout(); plt.show()
 display(comparacion.sort_values("validación", ascending=False).round(3))
 '''),
 ("md", r'''
-Lean la tabla con dos preguntas. La primera es cuánto le ganan las fotos a la planilla, y la respuesta honesta es que le ganan por poco: una red que nunca vio un lunar, sin reentrenar, queda apenas por encima de preguntar la edad. La segunda es cuánto se diferencian entre sí los modelos del catálogo. Cuenten cuántos quedan por debajo de la planilla, que no ve la foto. Miren también qué tan cerca quedan los primeros entre sí, y comparen esa distancia con la que hay entre la validación y la prueba de un mismo modelo.
+Lean la tabla con dos preguntas. La primera es cuánto le ganan las fotos a la planilla. Le ganan con holgura: el mejor queda cerca de 0,86 en la prueba y la planilla en 0,74. Antes de celebrar, recuerden que la clínica sola ya llega a 0,74 y que la foto lleva la marca de la clínica. En la sección 3.6 separamos las dos cosas. La segunda pregunta es cuánto se diferencian entre sí los modelos del catálogo. Cuenten cuántos no le ganan a la clínica sola. Miren también qué tan cerca quedan los primeros entre sí, y comparen esa distancia con la que hay entre la validación y la prueba de un mismo modelo.
 
 ### 3.4 La trampa de hoy: partir al azar por imagen
 
@@ -473,7 +480,7 @@ plt.ylim(0.5, 1); plt.ylabel("AUC"); plt.title("El mismo modelo, dos exámenes")
 display(trampa.round(3))
 '''),
 ("md", r'''
-Miren la columna `inflado`. Los modelos que suben no aprendieron nada nuevo sobre melanomas. Un solo sorteo puede tener suerte, así que repito el experimento 30 veces con los dos modelos más rápidos. Agrego el caso extremo, el vecino más cercano con $k=1$, que clasifica cada foto con la etiqueta de la foto de entrenamiento que más se le parece. Para ese modelo mido la exactitud, que es la fracción de fotos bien clasificadas, y la separo según la foto tenga o no una hermana en el entrenamiento.
+Miren la columna `inflado`. Los modelos que suben no aprendieron nada nuevo sobre melanomas. Un solo sorteo puede tener suerte, así que repito el experimento 30 veces con los dos modelos más rápidos. Agrego el caso extremo, el vecino más cercano con $k=1$, que clasifica cada foto con la etiqueta de la foto de entrenamiento que más se le parece. Para ese modelo mido la exactitud, que es la fracción de fotos bien clasificadas, y la comparo en las lesiones que tienen varias fotos: cuando una hermana quedó en el entrenamiento y cuando no.
 '''),
 ("code", r'''
 inicio = time.time()
@@ -486,12 +493,14 @@ for semilla in range(30):
     fila["logística, por lesión"] = roc_auc_score(y[prueba_l], puntaje(logistica.fit(X[entren_l], y[entren_l]), X[prueba_l]))
     fila["logística, al azar"] = roc_auc_score(y[prueba_a], puntaje(logistica.fit(X[entren_a], y[entren_a]), X[prueba_a]))
     un_vecino = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=1))
-    fila["1 vecino, por lesión"] = (un_vecino.fit(X[entren_l], y[entren_l]).predict(X[prueba_l]) == y[prueba_l]).mean()
+    acierta_l = un_vecino.fit(X[entren_l], y[entren_l]).predict(X[prueba_l]) == y[prueba_l]
+    varias_l = (fotos_por_lesion[lesion[prueba_l]] > 1).to_numpy()            # lesiones con varias fotos, todas en la prueba
     acierta = un_vecino.fit(X[entren_a], y[entren_a]).predict(X[prueba_a]) == y[prueba_a]
-    con_hermana = np.isin(lesion[prueba_a], lesion[entren_a])
+    con_hermana = np.isin(lesion[prueba_a], lesion[entren_a])                 # alguna hermana quedó en el entrenamiento
+    fila["1 vecino, por lesión"] = acierta_l.mean()
     fila["1 vecino, al azar"] = acierta.mean()
-    fila["1 vecino, al azar, con hermana en entrenamiento"] = acierta[con_hermana].mean()
-    fila["1 vecino, al azar, sin hermana"] = acierta[~con_hermana].mean()
+    fila["1 vecino, varias fotos, sin hermana en entrenamiento"] = acierta_l[varias_l].mean()
+    fila["1 vecino, varias fotos, con hermana en entrenamiento"] = acierta[con_hermana].mean()
     repeticiones.append(fila)
 repeticiones = pd.DataFrame(repeticiones)
 print(f"Tiempo: {time.time() - inicio:.0f} s")
@@ -505,10 +514,12 @@ plt.tight_layout(); plt.show()
 
 resumen_fuga = repeticiones.agg(["mean", "std"]).T.round(3)
 display(resumen_fuga)
-print(f"Exactitud de responder siempre 'nevus': {1 - y.mean():.3f}")
+print(f"Exactitud de responder siempre 'no es melanoma': {1 - y.mean():.3f}")
 '''),
 ("md", r'''
-Lean las tres últimas filas de la tabla. Cuando la foto de prueba tiene una hermana en el entrenamiento, el vecino más cercano acierta mucho más que cuando no la tiene. Ahí está el mecanismo de la fuga: el modelo reconoce la lesión y repite su etiqueta. Cuando no hay hermana, vuelve a su nivel de verdad, que queda cerca del de responder siempre «nevus».
+Lean las dos últimas filas de la tabla. Las dos hablan de lesiones con varias fotos, y lo único que cambia es si una hermana quedó en el entrenamiento. Cuando quedó, el vecino más cercano acierta doce puntos más, de cerca de 75 a cerca de 87 fotos de cada cien. Ahí está el mecanismo de la fuga: el modelo reconoce la lesión y repite su etiqueta.
+
+La comparación se hace solo con lesiones de varias fotos por una razón. Las fotos sueltas son en su mayoría lunares de `vidir_molemax`, y casi ninguna es melanoma, así que se aciertan con facilidad. Ponerlas al lado de las que tienen hermana mezclaría la fuga con el atajo de la clínica, que medimos en la sección 3.6.
 
 Esto tiene nombre. La validación supone que las observaciones de prueba son independientes de las de entrenamiento. Aquí las observaciones vienen en grupos, y dentro de un grupo están correlacionadas. Si $g(i)$ es la lesión de la foto $i$, la partición correcta exige
 
@@ -527,7 +538,7 @@ solo_imagen = comparacion.loc[list(MODELOS)]
 mejor = solo_imagen["validación"].idxmax()
 ganador = entrenados[mejor]
 print(f"Ganador en validación: {mejor}")
-print(f"AUC en prueba: {comparacion.loc[mejor, 'prueba']:.3f} | planilla: {comparacion.loc['planilla (edad, sexo, sitio)', 'prueba']:.3f} | solo edad: {comparacion.loc['solo edad', 'prueba']:.3f}")
+print(f"AUC en prueba: {comparacion.loc[mejor, 'prueba']:.3f} | planilla: {comparacion.loc['planilla (edad, sexo, sitio)', 'prueba']:.3f} | solo edad: {comparacion.loc['solo edad', 'prueba']:.3f} | solo la clínica: {comparacion.loc['solo la clínica', 'prueba']:.3f}")
 '''),
 ("md", r'''
 El ganador salió de una lista larga, y eso tiene un costo que conviene mirar. La gráfica siguiente pone cada modelo del catálogo según su puesto en validación y su puesto en prueba. Si el orden de validación fuera una propiedad firme de los modelos, los puntos caerían sobre la diagonal.
@@ -551,7 +562,45 @@ El punto rojo es el ganador. Miren cuánto se alejan los puntos de la diagonal y
 
 **Pregunta.** Con tantos candidatos, ¿cuánto del ganador es azar? Respondan con los puestos de la gráfica y con la ventaja del primero sobre el segundo. **Mi respuesta:**
 
-### 3.6 La foto y la planilla juntas
+### 3.6 La segunda trampa: la clínica de origen
+
+En la sección 2 dejé adentro los lunares vigilados de `vidir_molemax` y quedé de medir el atajo. Lo mido examinando al mismo ganador, ya entrenado, con tres exámenes sacados de la misma prueba. El primero es la prueba entera. El segundo deja solo las lesiones que se biopsiaron, que es la pregunta difícil del dermatólogo. El tercero quita las fotos de `vidir_molemax`.
+
+Agrego una comparación más, la que justifica usar todo el dato. Entreno una copia del ganador solo con las lesiones biopsiadas del entrenamiento y la examino con las biopsiadas de la prueba. Si el ganador entrenado con todo le gana, los lunares vigilados le enseñaron algo útil para la pregunta difícil. Si pierde, lo único que le enseñaron fue el atajo.
+
+**Predicción escrita:** ¿en cuál de los tres exámenes cae más el AUC del ganador? **Mi apuesta:**
+'''),
+("code", r'''
+histo = (muestra["dx_type"] == "histo").to_numpy()            # lesiones confirmadas al microscopio
+fuera_molemax = (muestra["dataset"] != "vidir_molemax").to_numpy()
+E_histo, P_histo = E[histo[E]], P[histo[P]]
+solo_biopsias = clone(MODELOS[mejor]).fit(X[E_histo], y[E_histo])  # el mismo modelo, entrenado solo con biopsiadas
+
+examenes = {"toda la prueba": P, "solo lesiones biopsiadas": P_histo, "sin vidir_molemax": P[fuera_molemax[P]]}
+filas = {}
+for nombre, tramo in examenes.items():
+    filas[nombre] = {"imágenes": len(tramo), "melanomas (%)": 100 * y[tramo].mean(),
+                     "solo la clínica": roc_auc_score(y[tramo], clinica.predict_proba(muestra[["dataset"]].iloc[tramo])[:, 1]),
+                     "planilla": roc_auc_score(y[tramo], base.predict_proba(planilla.iloc[tramo])[:, 1]),
+                     "ganador, entrenado con todo": roc_auc_score(y[tramo], puntaje(ganador, X[tramo]))}
+filas["solo lesiones biopsiadas"]["ganador, entrenado solo con biopsiadas"] = roc_auc_score(y[P_histo], puntaje(solo_biopsias, X[P_histo]))
+segunda_trampa = pd.DataFrame(filas).T
+print(f"Ganador: {mejor}. Lesiones biopsiadas en el entrenamiento: {len(set(lesion[E_histo]))} de {len(set(lesion[E]))}")
+
+aucs = segunda_trampa.drop(columns=["imágenes", "melanomas (%)"])
+aucs.plot.barh(figsize=(10, 4), color=["#9AA5B1", "#1B998B", "#1D4E89", "#D7263D"])
+plt.axvline(0.5, color="gray", ls=":"); plt.xlim(0.45, 1); plt.xlabel("AUC en la prueba")
+plt.title("El mismo ganador, tres exámenes"); plt.gca().invert_yaxis(); plt.legend(fontsize=8, loc="lower right"); plt.show()
+display(segunda_trampa.round(3))
+'''),
+("md", r'''
+El ganador baja de un AUC cercano a 0,86 en la prueba entera a 0,76 cuando solo lo examinan con lesiones biopsiadas, y a 0,77 cuando se quitan las fotos de `vidir_molemax`. Unas diez centésimas del AUC venían de reconocer lunares vigilados, que casi nunca son melanoma. La clínica sola se desploma en los dos exámenes, a 0,58 y 0,55, cerca de tirar una moneda, porque su ventaja estaba entera en ese atajo. La planilla también baja, aunque menos.
+
+La última columna responde la pregunta de fondo. Con las lesiones biopsiadas, el ganador entrenado con todo saca 0,76 y la copia entrenada solo con biopsiadas saca 0,77. Los lunares vigilados no mejoraron la respuesta a la pregunta difícil. Es un solo sorteo y la diferencia es de una centésima, así que lo que se puede afirmar es que no se ve mejora, y no que el dato extra estorbe.
+
+**Pregunta.** El programa va a recibir lesiones de todo tipo, no solo las que un médico ya quiso biopsiar. ¿Qué AUC le reportarían, 0,86 o 0,76, y por qué? **Mi respuesta:**
+
+### 3.7 La foto y la planilla juntas
 
 La foto y la planilla quedaron cerca, y eso deja una pregunta abierta: ¿saben lo mismo o saben cosas distintas? Si saben cosas distintas, juntarlas debe mejorar. Entreno una regresión logística con las 512 características y con la edad, el sexo y el sitio.
 '''),
@@ -571,7 +620,7 @@ display(comparacion.loc[["planilla (edad, sexo, sitio)", mejor, "foto + planilla
 ("md", r'''
 Comparen las tres filas. Si la combinación supera a las dos por separado, la foto aporta información que la planilla no tiene, y al revés. Para lo que sigue trabajo con el modelo que solo ve la foto, porque así podemos preguntarle en qué parte de la imagen se apoya. Repetir la decisión de la sección 4 con el modelo combinado queda como ejercicio.
 
-### 3.7 Explicar: ¿en qué se apoya el modelo?
+### 3.8 Explicar: ¿en qué se apoya el modelo?
 
 Las 512 características no tienen nombre, así que los coeficientes no se pueden leer como en una regresión sobre edad y sexo. Uso tres caminos que sí dan evidencia.
 
@@ -610,12 +659,12 @@ def por_subgrupo(columna):
         positivos, negativos = cuales & (y[V] == 1), cuales & (y[V] == 0)
         if positivos.sum() >= 15 and negativos.sum() >= 15:
             filas[valor] = {"melanomas": positivos.sum(), "sensibilidad": remite_V[positivos].mean(),
-                            "nevus": negativos.sum(), "especificidad": (~remite_V[negativos]).mean()}
+                            "otras lesiones": negativos.sum(), "especificidad": (~remite_V[negativos]).mean()}
     return pd.DataFrame(filas).T
 
 muestra["grupo_edad"] = pd.cut(muestra["age"], [0, 40, 60, 100], labels=["hasta 40", "41 a 60", "más de 60"], include_lowest=True).astype(str)
 for columna in ["dataset", "sex", "grupo_edad"]:
-    print(f"\nPor {columna} (grupos con al menos 15 melanomas y 15 nevus en validación):")
+    print(f"\nPor {columna} (grupos con al menos 15 melanomas y 15 lesiones de otro tipo en validación):")
     print(por_subgrupo(columna).round(2).to_string())
 '''),
 ("md", r'''
@@ -649,7 +698,7 @@ def recorte(ruta):
     izquierda, arriba = (foto.width - 224) // 2, (foto.height - 224) // 2
     return foto.crop((izquierda, arriba, izquierda + 224, arriba + 224))
 
-# Dos melanomas con puntaje alto y dos nevus con puntaje alto (falsas alarmas), todos de validación
+# Dos melanomas con puntaje alto y dos lesiones de otro tipo con puntaje alto (falsas alarmas), todos de validación
 orden = np.argsort(-puntaje_V)
 elegidas = [V[i] for i in orden if y[V][i] == 1][:2] + [V[i] for i in orden if y[V][i] == 0][:2]
 
@@ -712,16 +761,16 @@ informe = pd.DataFrame({"validación": cifras(y[V], remite_V, puntaje_V), "prueb
 print(f"Modelo: {mejor} | Sensibilidad exigida: {SENSIBILIDAD:.2f} | Umbral escogido en validación: {umbral:.3f}")
 display(informe.round(3))
 
-matriz = pd.crosstab(pd.Series(np.where(y[P] == 1, "melanoma", "nevus"), name="histopatología"),
+matriz = pd.crosstab(pd.Series(np.where(y[P] == 1, "melanoma", "otra lesión"), name="diagnóstico"),
                      pd.Series(np.where(remite_P, "se remite", "no se remite"), name="filtro"))
 display(matriz)
 escapan = int(matriz.loc["melanoma", "no se remite"]) if "no se remite" in matriz.columns else 0
-print(f"En la prueba, el filtro dejó sin remitir {escapan} imágenes de melanoma de {int((y[P] == 1).sum())}, y le ahorró al dermatólogo {int((~remite_P & (y[P] == 0)).sum())} de {int((y[P] == 0).sum())} nevus.")
+print(f"En la prueba, el filtro dejó sin remitir {escapan} imágenes de melanoma de {int((y[P] == 1).sum())}, y le ahorró al dermatólogo {int((~remite_P & (y[P] == 0)).sum())} de {int((y[P] == 0).sum())} lesiones que no eran melanoma.")
 '''),
 ("md", r'''
 Lean la tabla como la leería el coordinador del programa. La sensibilidad dice cuántos melanomas atrapa el filtro. La especificidad dice cuánta fila le quita al dermatólogo, y con una sensibilidad alta esa cifra es modesta. Miren el ancho de los intervalos antes de prometer nada.
 
-**Una advertencia sobre la prevalencia.** En este conjunto cerca de un tercio de las imágenes son melanomas, porque todas las lesiones se extirparon por sospecha. En una fila general de teledermatología el melanoma es mucho más raro. La sensibilidad y la especificidad no dependen de la prevalencia $\pi$, pero la fracción de melanomas entre las lesiones remitidas sí:
+**Una advertencia sobre la prevalencia.** En este conjunto cerca de una de cada nueve imágenes es un melanoma. La cifra sale de dos centros especializados y no de una fila general de teledermatología, donde el melanoma es mucho más raro. La sensibilidad y la especificidad no dependen de la prevalencia $\pi$, pero la fracción de melanomas entre las lesiones remitidas sí:
 
 $$\text{VPP}=\frac{S\,\pi}{S\,\pi+(1-E)(1-\pi)}.$$
 
@@ -746,8 +795,8 @@ Escríbanla para el coordinador del programa, que no sabe qué es una curva ROC.
 
 | Decisión | Alternativa descartada | Por qué |
 |---|---|---|
-| Melanoma contra nevus | Las siete clases | Es la pregunta clínica difícil y da una decisión de dos salidas |
-| Solo lesiones con histopatología (3.611 imágenes) | Todas las imágenes de melanoma y nevus | Los nevus sin biopsia vienen casi todos de un solo equipo y nunca fueron sospechosos: el modelo aprendería un atajo |
+| Melanoma contra todo lo demás | Las siete clases | Es el diagnóstico que no se puede perder y da una decisión de dos salidas |
+| Las 10.015 imágenes, con el atajo medido | Solo melanomas y nevus con histopatología (3.611 imágenes) | Se usa todo el dato; el atajo de `vidir_molemax` se mide en la sección 3.6 en vez de esconderlo |
 | Fotos reducidas a 256 píxeles y recorte central de 224 | Resolución original (600 × 450) | Es la entrada que espera ResNet18 y cabe en un computador sin GPU |
 | Red preentrenada como extractor fijo | Ajuste fino de la red | Corre en CPU en minutos; el costo es un AUC menor |
 | Partición por lesión en tres tramos | Partición al azar por imagen | Las fotos de una lesión no son independientes; al azar el resultado se infla |
@@ -762,7 +811,7 @@ Escríbanla para el coordinador del programa, que no sabe qué es una curva ROC.
 El dato es de personas. Respondan en dos o tres líneas cada una.
 
 - El conjunto viene de una clínica de Viena y un consultorio de Queensland y no registra el tono de piel. ¿Qué habría que medir antes de usar este filtro en un puesto de salud de Caldas?
-- El modelo se entrenó con lesiones que un médico ya había decidido extirpar. ¿Qué le pasa a la fracción de melanomas entre las remitidas cuando el filtro recibe todos los lunares que llegan?
+- Buena parte del entrenamiento son lunares que nadie consideró sospechosos. ¿Qué cifra de la sección 3.6 le reportarían al programa, y por qué?
 - Las características delatan la cámara. ¿Qué harían el día que el programa cambie de dermatoscopio?
 - Un filtro con sensibilidad de 0,90 deja pasar uno de cada diez melanomas. ¿Quién responde por ese paciente, y cómo se le explica a quien usa el filtro que un «no se remite» no es un diagnóstico?
 - La licencia del dato es CC BY-NC 4.0. ¿Qué les permite y qué les prohíbe?

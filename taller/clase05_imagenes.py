@@ -128,7 +128,7 @@ class ZipRemoto:
         ultimo = None
         for intento in range(4):
             try:
-                respuesta = requests.get(self.directa, timeout=120,
+                respuesta = requests.get(self.directa, timeout=(10, 30),   # una foto pesa ~250 kB: si tarda más, la firma venció o la conexión se colgó
                                          headers={**AGENTE, "Range": f"bytes={info.header_offset}-{hasta}"})
                 respuesta.raise_for_status()
                 bloque = respuesta.content
