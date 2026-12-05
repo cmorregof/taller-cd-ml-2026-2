@@ -1,9 +1,9 @@
 """Genera los cuadernos de la clase 5 (imágenes, transferencia y fuga de datos).
 
-La demostración (Lunares) sale completa. El gemelo (La roya) tiene el andamiaje de
-las clases 5 a 8: cada celda de código del estudiante trae solo un comentario que
-dice qué debe lograr, y la solución agrega el código debajo del mismo comentario.
-Por eso las celdas del gemelo se escriben como ("tarea", comentario, solución).
+La demostración (Lunares) sale completa. Las celdas del gemelo (La roya) se escriben
+como ("tarea", comentario, solución). Desde el 4 de diciembre de 2026 el gemelo es
+guiado: el cuaderno del estudiante trae el comentario y el código completo, salvo los
+huecos marcados entre « », que salen como ____. La solución sale con todo lleno.
 """
 import sys
 from pathlib import Path
@@ -22,10 +22,10 @@ def gemelo(celdas, estudiante):
     for celda in celdas:
         if celda[0] == "tarea":
             comentario, solucion = celda[1].strip("\n"), celda[2].strip("\n")
-            salida.append(("code", comentario if estudiante else comentario + "\n" + solucion))
+            salida.append(("code", comentario + "\n" + solucion))
         else:
             salida.append(celda)
-    return cuaderno(salida, False)
+    return cuaderno(salida, estudiante)
 
 
 if __name__ == "__main__":

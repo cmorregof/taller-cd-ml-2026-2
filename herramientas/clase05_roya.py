@@ -19,13 +19,13 @@ Este cuaderno lo resuelve cada uno, de forma individual, en la segunda mitad de 
 | **Objetivo pedagógico** | Repetir por cuenta propia el camino de la clase con fotos de hojas de café: extraer características con una red preentrenada, comparar un catálogo de clasificadores contra una línea base, medir si partir al azar infla el resultado y convertir una probabilidad en una decisión con costos. |
 | **Enfoque** | Machine Learning. |
 | **Resultados de aprendizaje** | 1 (formular), 2 (seleccionar y preparar datos), 3 (flujo reproducible), 4 (implementar y evaluar), 5 (comunicar) y 6 (reflexión ética, técnica y operativa). |
-| **Uso de IA** | Desde esta clase el código lo escribe Claude y ustedes lo auditan. Pídanle el código de cada celda, léanlo y córranlo. Deben poder explicar sin ayuda por qué se parte por planta, qué midieron al comparar las particiones, de dónde sale el umbral y qué significa cada cifra que reportan. |
+| **Uso de IA** | El código ya viene escrito. Ustedes lo leen, lo corren y llenan los pocos huecos marcados con `____`. Si una línea no se entiende, pídanle a Claude que se la explique. Deben poder explicar sin ayuda por qué se parte por planta, qué midieron al comparar las particiones, de dónde sale el umbral y qué significa cada cifra que reportan. |
 | **Entregable** | El cuaderno completo y corrido en su portafolio de GitHub, con las predicciones escritas, las respuestas a las preguntas, la sección de auditoría, la decisión en tres frases y la tabla de la variante llenas. |
 
-**Cómo se trabaja.** Cada celda de código trae solo un comentario que dice qué debe lograr. Ustedes le piden el código a Claude, celda por celda o por secciones. Antes de pedirlo, péguenle el bloque «Lo que Claude necesita saber», porque Claude no conoce las funciones de este curso. Después de cada celda respondan la pregunta que la acompaña con sus propias palabras. Un cuaderno con código perfecto y preguntas sin responder no cumple el entregable.
+**Cómo se trabaja.** Cada celda de código trae un comentario que dice qué hace y el código completo, salvo unos pocos huecos marcados con `____`. Encima de cada hueco hay un comentario `HUECO n:` con una pista, y la respuesta sale del texto que acompaña a la celda. Lean cada celda antes de correrla. Si algo no se entiende, péguenle a Claude el bloque «Lo que Claude necesita saber» junto con la celda y pídanle que se la explique línea por línea, porque Claude no conoce las funciones de este curso. Después de cada celda respondan la pregunta que la acompaña con sus propias palabras. Un cuaderno que corre de principio a fin pero tiene las preguntas sin responder no cumple el entregable.
 '''),
 ("md", r'''
-> **Antes de empezar: conozcan la fuente.** Las fotos de hoy salen de [RoCoLe en Mendeley Data](https://data.mendeley.com/datasets/c5yvn32dzg/2). Los autores cuentan cómo las tomaron y cómo las etiquetaron en [su artículo de *Data in Brief*](https://doi.org/10.1016/j.dib.2019.104414). Abran los dos enlaces y explórenlos cinco minutos antes de pedirle código a Claude. Respondan mirando la fuente:
+> **Antes de empezar: conozcan la fuente.** Las fotos de hoy salen de [RoCoLe en Mendeley Data](https://data.mendeley.com/datasets/c5yvn32dzg/2). Los autores cuentan cómo las tomaron y cómo las etiquetaron en [su artículo de *Data in Brief*](https://doi.org/10.1016/j.dib.2019.104414). Abran los dos enlaces y explórenlos cinco minutos antes de correr el cuaderno. Respondan mirando la fuente:
 >
 > - ¿Quién publica el conjunto y en qué versión va?
 > - ¿Qué archivos trae además de las fotos, y cuál de ellos tiene las etiquetas?
@@ -42,7 +42,7 @@ from taller.clase05_imagenes import imagenes, rasgos_guardados, guardar_rasgos
 ("md", r'''
 ### Lo que Claude necesita saber
 
-Copien este bloque al comienzo de su conversación con Claude.
+Copien este bloque al comienzo de su conversación con Claude cuando le pidan que les explique una celda o que les ayude a agregar un modelo.
 
 > Trabajo en un cuaderno de Colab sin GPU. Ya están importados `numpy as np`, `pandas as pd`, `matplotlib.pyplot as plt` y `time`, y definidas las constantes `COSTO_FALSO_NEGATIVO` y `SEMILLA`.
 >
@@ -110,7 +110,8 @@ tabla.head()
 # TAREA 2. Cuenten: fotos por estado y por clase; fotos por planta; plantas según cuántas hojas
 # enfermas tienen (0, 1, 2, 3 o 4); y las tablas cruzadas de `letras` contra `estado` y de `c` contra `estado`.
 ''', r'''
-tabla["enferma"] = (tabla["estado"] == "unhealthy").astype(int)
+# HUECO 1: ¿qué valor de la columna `estado` marca una hoja enferma? Mírenlo en las primeras filas que mostró la tarea 1.
+tabla["enferma"] = (tabla["estado"] == «"unhealthy"»).astype(int)
 y = tabla["enferma"].to_numpy()
 planta = tabla["planta"].to_numpy()
 
@@ -186,8 +187,9 @@ import torch, torchvision
 
 pesos = torchvision.models.ResNet18_Weights.IMAGENET1K_V1
 red = torchvision.models.resnet18(weights=pesos, progress=False)
-red.fc = torch.nn.Identity()
-red.eval()
+red.fc = torch.nn.Identity()                  # quitamos la última capa: la red entrega 512 números por foto
+# HUECO 2: pongan la red en modo de evaluación, como pide la auditoría 3 de la sección 4.2.
+red.«eval()»
 preparar = pesos.transforms()
 
 def extraer(rutas, lote=64):
@@ -277,8 +279,10 @@ def partir_por_grupo(indices, grupos, fraccion, semilla):
     return indices[a], indices[b]
 
 todas = np.arange(len(tabla))
-resto, P = partir_por_grupo(todas, planta, 0.20, SEMILLA)
-E, V = partir_por_grupo(resto, planta, 0.25, SEMILLA)
+# HUECO 3: ¿por qué columna se sortea? Todas las fotos de una planta deben ir al mismo tramo.
+resto, P = partir_por_grupo(todas, «planta», 0.20, SEMILLA)          # 20 % de las plantas a la prueba
+# HUECO 4: ¿qué fracción del 80 % que queda equivale al 20 % del total?
+E, V = partir_por_grupo(resto, planta, «0.25», SEMILLA)
 for nombre, tramo in [("Entrenamiento", E), ("Validación", V), ("Prueba", P)]:
     print(f"{nombre:14s} {len(tramo):5d} fotos | {len(set(planta[tramo])):4d} plantas | {y[tramo].mean() * 100:.1f} % enfermas")
 assert not set(planta[E]) & set(planta[V]) and not set(planta[E]) & set(planta[P]) and not set(planta[V]) & set(planta[P])
@@ -357,7 +361,8 @@ def puntaje(modelo, entradas):
 inicio = time.time()
 entrenados, curvas = {}, {}
 for nombre, receta in MODELOS.items():
-    modelo = clone(receta).fit(X[E], y[E])
+    # HUECO 5: ¿con qué tramo se entrena? Escriban las características y las etiquetas de ese tramo.
+    modelo = clone(receta).fit(«X[E], y[E]»)
     entrenados[nombre] = modelo
     resultados[nombre] = {"validación": roc_auc_score(y[V], puntaje(modelo, X[V])),
                           "prueba": roc_auc_score(y[P], puntaje(modelo, X[P]))}
@@ -404,7 +409,8 @@ for semilla in range(30):
         entren, prueba = particiones[nombre]
         logistica = clone(MODELOS["logística"]).fit(X[entren], y[entren])
         fila[f"logística (AUC), {nombre}"] = roc_auc_score(y[prueba], puntaje(logistica, X[prueba]))
-        un_vecino = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=1)).fit(X[entren], y[entren])
+        # HUECO 6: el clasificador de un solo vecino.
+        un_vecino = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=«1»)).fit(X[entren], y[entren])
         fila[f"1 vecino (exactitud), {nombre}"] = (un_vecino.predict(X[prueba]) == y[prueba]).mean()
     repeticiones.append(fila)
 repeticiones = pd.DataFrame(repeticiones)
@@ -434,7 +440,8 @@ display(repeticiones.agg(["mean", "std"]).T.round(3))
 # en validación (eje horizontal) contra su puesto en prueba (eje vertical), con la diagonal y el ganador en rojo.
 ''', r'''
 del_catalogo = comparacion.loc[list(MODELOS)]
-mejor = del_catalogo["validación"].idxmax()
+# HUECO 7: ¿con qué tramo se escoge el ganador? La prueba no se puede mirar para escoger.
+mejor = del_catalogo[«"validación"»].idxmax()
 ganador = entrenados[mejor]
 print(f"Ganador en validación: {mejor}")
 print(f"AUC en prueba: {comparacion.loc[mejor, 'prueba']:.3f} | color: {comparacion.loc['color (6 números)', 'prueba']:.3f}")
@@ -471,7 +478,8 @@ print(f"Responder siempre el C más común: {pd.Series(c[E]).value_counts(normal
 # usen la regresión logística), calculen en validación qué fracción de las hojas de cada `clase` se manda
 # a revisar. Muestren también cuántas hojas hay de cada clase.
 ''', r'''
-umbral = 1 / (1 + COSTO_FALSO_NEGATIVO)
+# HUECO 8: el umbral de la sección 1, escrito con COSTO_FALSO_NEGATIVO.
+umbral = «1 / (1 + COSTO_FALSO_NEGATIVO)»
 decisor_nombre = mejor if hasattr(ganador, "predict_proba") else "logística"
 decisor = entrenados[decisor_nombre]
 prob_V, prob_P = decisor.predict_proba(X[V])[:, 1], decisor.predict_proba(X[P])[:, 1]
@@ -484,7 +492,7 @@ display(por_clase.round(2))
 '''),
 ("tarea", r'''
 # TAREA 15. Mapa de oclusión: tapen la foto por parches de 32 píxeles (sobre el recorte de 224 x 224 que ve
-# la red), midan cuánto baja la probabilidad de «enferma» al tapar cada parche y dibújenlo sobre la foto.
+# la red), midan cuánto baja la probabilidad de enferma al tapar cada parche y dibújenlo sobre la foto.
 # Háganlo para dos hojas enfermas con probabilidad alta y dos hojas sanas con probabilidad alta, de validación.
 ''', r'''
 def mapa_de_oclusion(ruta, lado=32):
@@ -517,7 +525,7 @@ for columna, i in enumerate(elegidas):
     ejes[1, columna].imshow(recorte(rutas[i]))
     ejes[1, columna].imshow(mapa, cmap="RdBu_r", vmin=-tope, vmax=tope, alpha=0.6, extent=(0, 224, 224, 0), interpolation="nearest")
     ejes[1, columna].axis("off")
-plt.suptitle("Rojo: al tapar esa región la probabilidad de «enferma» baja. Azul: al taparla, sube"); plt.tight_layout(); plt.show()
+plt.suptitle("Rojo: al tapar esa región la probabilidad de enferma baja. Azul: al taparla, sube"); plt.tight_layout(); plt.show()
 '''),
 ("md", r'''
 **Preguntas.**
@@ -552,14 +560,15 @@ display(calibracion.round(2))
 ("tarea", r'''
 # TAREA 17. En la prueba, con el umbral 1/(1 + COSTO_FALSO_NEGATIVO): matriz de confusión, sensibilidad,
 # especificidad, hojas revisadas por cada 100 y costo por cada 100 hojas, con intervalos de 95 % por
-# bootstrap de plantas (1.000 réplicas). Comparen el costo con «revisar todo» y «no revisar nada».
+# bootstrap de plantas (1.000 réplicas). Comparen el costo con revisar todo y no revisar nada.
 ''', r'''
 def cifras(etiquetas, revisar):
     vp, fn = (revisar & (etiquetas == 1)).sum(), (~revisar & (etiquetas == 1)).sum()
     vn, fp = (~revisar & (etiquetas == 0)).sum(), (revisar & (etiquetas == 0)).sum()
     n = len(etiquetas)
     return {"sensibilidad": vp / (vp + fn), "especificidad": vn / (vn + fp), "revisadas por cada 100": 100 * revisar.mean(),
-            "costo por cada 100 (modelo)": 100 * (fp + COSTO_FALSO_NEGATIVO * fn) / n,
+            # HUECO 9: el costo de la sección 4.1. Cada falso positivo cuesta 1 y cada falso negativo, COSTO_FALSO_NEGATIVO.
+            "costo por cada 100 (modelo)": 100 * («fp + COSTO_FALSO_NEGATIVO * fn») / n,
             "costo por cada 100 (revisar todo)": 100 * (vn + fp) / n,
             "costo por cada 100 (no revisar nada)": 100 * COSTO_FALSO_NEGATIVO * (vp + fn) / n}
 
@@ -594,7 +603,7 @@ Para el agrónomo, que no sabe qué es una curva ROC.
 
 ### 4.2 Auditoría del código que les dio la IA
 
-El código lo escribió Claude y la firma es de ustedes. Comprueben estas tres cosas y escriban qué encontraron y en qué celda.
+El código venía escrito y la firma es de ustedes. Comprueben estas tres cosas y escriban qué encontraron y en qué celda.
 
 1. **La partición no tiene fuga.** Ninguna planta aparece en dos tramos, y hay un `assert` que lo comprueba. Los pasos que aprenden del dato (estandarización, PCA) están dentro de un `Pipeline` y se ajustan solo con el entrenamiento. **Lo que encontré:**
 2. **La prueba se usó una sola vez.** El modelo ganador y el umbral se escogieron sin mirar la prueba. Busquen en el código cualquier decisión que dependa de `P`. **Lo que encontré:**
