@@ -35,10 +35,10 @@ ejes[2].hist(sismos["depth"], bins=40)
 ejes[2].set(title="Profundidad", xlabel="km", ylabel="sismos")
 plt.tight_layout(); plt.show()
 ''',
-    base_md="La unidad es un año: cuántos sismos de magnitud `UMBRAL` o más hubo dentro de la caja. Los años sin sismos cuentan como cero. El año en curso no entra, porque está incompleto. La partición sigue al calendario: entrenamiento de `INICIO` a 2010, validación de 2011 a 2018 y prueba de 2019 al último año completo. `INICIO` es una decisión tuya, que depende de desde cuándo creas que el catálogo está completo para esa magnitud. La métrica es el error absoluto medio en sismos por año. Hay dos líneas base: el promedio anual del entrenamiento y «el año entrante igual que este año».",
+    base_md="La unidad es un año: cuántos sismos de magnitud `UMBRAL` o más hubo dentro de la caja. Los años sin sismos cuentan como cero. El año en curso no entra, porque está incompleto. La partición sigue al calendario: entrenamiento de `INICIO` a 2010, validación de 2011 a 2018 y prueba de 2019 a 2025. `INICIO` es una decisión tuya, que depende de desde cuándo creas que el catálogo está completo para esa magnitud. La métrica es el error absoluto medio en sismos por año. Hay dos líneas base: el promedio anual del entrenamiento y «el año entrante igual que este año». Las dos se miden sobre los mismos años, así que el primer año, que no tiene año anterior, queda por fuera. Ojo con las réplicas: un sismo grande trae varios más en pocos días, y los conteos de ese año no son independientes.",
     base='''
 UMBRAL, INICIO = 4.0, 1973
-ULTIMO = pd.Timestamp.now().year - 1          # el último año completo
+ULTIMO = 2025          # el último año completo; fijo, para que la prueba no cambie con el día en que corras
 
 anios = pd.RangeIndex(INICIO, ULTIMO + 1, name="anio")
 conteo = (sismos[sismos["mag"] >= UMBRAL].groupby(sismos["time"].dt.year).size()
@@ -48,15 +48,18 @@ periodo = pd.Series(np.where(anios <= 2010, "entrenamiento", np.where(anios <= 2
 promedio = conteo[periodo == "entrenamiento"].mean()
 pronosticos = pd.DataFrame({"real": conteo, "promedio del entrenamiento": promedio,
                             "igual que el año anterior": conteo.shift(1)})
-errores = pronosticos.drop(columns="real").sub(pronosticos["real"], axis=0).abs()
+errores = pronosticos.drop(columns="real").sub(pronosticos["real"], axis=0).abs().dropna()   # los mismos años para las dos
 tabla = errores.groupby(periodo).mean().loc[["entrenamiento", "validación", "prueba"]].round(2)
-tabla["años"] = periodo.value_counts()
+tabla["años evaluados"] = periodo[errores.index].value_counts()
 tabla["sismos por año, en promedio"] = conteo.groupby(periodo).mean().round(2)
 print(f"Promedio anual de sismos de magnitud {UMBRAL} o más, {INICIO} a 2010: {promedio:.2f}")
 display(tabla)
 
-conteo.plot.bar(figsize=(13, 3), color=[{"entrenamiento": PALETA[0], "validación": PALETA[2], "prueba": PALETA[1]}[p] for p in periodo])
+from matplotlib.patches import Patch
+colores = {"entrenamiento": PALETA[0], "validación": PALETA[2], "prueba": PALETA[1]}
+conteo.plot.bar(figsize=(13, 3), color=[colores[p] for p in periodo])
 plt.axhline(promedio, color="black", lw=1, ls="--")
+plt.legend(handles=[Patch(color=c, label=n) for n, c in colores.items()], fontsize=8)
 plt.title(f"Sismos de magnitud {UMBRAL} o más por año (línea: promedio del entrenamiento)"); plt.xlabel("")
 plt.xticks(range(0, len(anios), 5), anios[::5], rotation=0); plt.show()
 ''',
