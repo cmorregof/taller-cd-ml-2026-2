@@ -1,5 +1,7 @@
 # Datos descargados: cada quien los baja de la fuente oficial
 datos/cache/
+# Microdatos del DANE bajados a mano: no se pueden republicar
+datos/dane/
 # Copias de respaldo para el salón (no se publican)
 respaldo/
 # Material del profesor: soluciones y cuadernos corridos
