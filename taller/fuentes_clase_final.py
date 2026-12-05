@@ -141,6 +141,22 @@ def construir_soplos() -> pd.DataFrame:
     return tabla
 
 
+# ------------------------------------------------------------------ Variantes
+VARIANTES = "https://data.nextstrain.org/files/workflows/forecasts-ncov/open/nextstrain_clades/global.tsv.gz"
+
+
+def construir_variantes() -> pd.DataFrame:
+    """Conteos de secuencias de SARS-CoV-2 por país, día y clado de Nextstrain, datos abiertos (GenBank).
+
+    Es el archivo que prepara el proyecto forecasts-ncov de Nextstrain para sus modelos.
+    Se usa la versión abierta (GenBank) y no la de GISAID, que no permite redistribuir.
+    Nextstrain lo regenera a diario, así que el MD5 cambia de un día a otro.
+    """
+    tabla = pd.read_csv(io.BytesIO(_pedir(VARIANTES, timeout=300).content), sep="\t", compression="gzip")
+    _comprobar(tabla, ["location", "clade", "date", "sequences"], "variantes")
+    return tabla.sort_values(["location", "date", "clade"]).reset_index(drop=True)
+
+
 FICHAS = {
     "noticias_falsas": {
         "titulo": "Spanish Fake News Corpus: 1.543 noticias en español, verdaderas y falsas",
@@ -174,5 +190,13 @@ FICHAS = {
         "licencia": "Open Data Commons Attribution (ODC-By) 1.0. Citar a los autores y a PhysioNet.",
         "constructor": construir_soplos,
         "md5": None,
+    },
+    "variantes": {
+        "titulo": "Nextstrain: secuencias de SARS-CoV-2 por país, día y clado (datos abiertos de GenBank)",
+        "fuente": "Nextstrain, proyecto forecasts-ncov, open/nextstrain_clades/global.tsv.gz",
+        "url": "https://github.com/nextstrain/forecasts-ncov/blob/main/ingest/README.md",
+        "licencia": "Datos abiertos de Nextstrain (GenBank). Citar a Nextstrain y a los laboratorios que publicaron las secuencias.",
+        "constructor": construir_variantes,
+        "md5": None,    # Nextstrain lo regenera a diario
     },
 }

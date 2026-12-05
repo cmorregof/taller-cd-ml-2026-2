@@ -11,7 +11,8 @@ import importlib
 
 # Cada mundo vive en su archivo herramientas/final_<mundo>.py, en el orden de los enunciados.
 MODULOS = [("final_dolar", "DOLAR"), ("final_exoplanetas", "EXOPLANETAS"),
-           ("final_noticias", "NOTICIAS"), ("final_soplos", "SOPLOS")]
+           ("final_noticias", "NOTICIAS"), ("final_soplos", "SOPLOS"),
+           ("final_variantes", "VARIANTES")]
 MUNDOS = [getattr(importlib.import_module(modulo), nombre) for modulo, nombre in MODULOS]
 
 # Para generar uno solo: python herramientas/construir_final.py p02_el_dolar
