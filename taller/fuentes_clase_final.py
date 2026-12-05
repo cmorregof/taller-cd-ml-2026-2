@@ -157,6 +157,81 @@ def construir_variantes() -> pd.DataFrame:
     return tabla.sort_values(["location", "date", "clade"]).reset_index(drop=True)
 
 
+# -------------------------------------------------------------------- Ajedrez
+AJEDREZ_LICHESS = "https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst"
+AJEDREZ_HF = ("https://huggingface.co/datasets/Lichess/standard-chess-games/resolve/main/"
+              "data/year=2013/month=01/train-00000-of-00001.parquet")
+AJEDREZ_PLIES = 10      # cuántas jugadas (de cada bando, contadas por separado) se guardan al comienzo
+
+
+def _jugadas(texto: str) -> list[str]:
+    """Las jugadas de una partida, sin números, comentarios ni resultado."""
+    import re
+
+    texto = re.sub(r"\{[^}]*\}", " ", texto)            # comentarios y relojes, si los hay
+    texto = re.sub(r"\d+\.(\.\.)?", " ", texto)          # números de jugada: 1. y 1...
+    return [t for t in texto.split() if t not in {"1-0", "0-1", "1/2-1/2", "*"}]
+
+
+def _fila_partida(encabezado: dict, movimientos: str) -> dict:
+    jugadas = _jugadas(movimientos)
+    numero = lambda v: pd.to_numeric(v, errors="coerce")
+    return {
+        "partida": str(encabezado.get("Site", "")).rsplit("/", 1)[-1],
+        "evento": encabezado.get("Event"),
+        "fecha": str(encabezado.get("UTCDate", "")).replace(".", "-"),
+        "hora": str(encabezado.get("UTCTime", "")),
+        "blancas": encabezado.get("White"), "negras": encabezado.get("Black"),
+        "elo_blancas": numero(encabezado.get("WhiteElo")), "elo_negras": numero(encabezado.get("BlackElo")),
+        "cambio_elo_blancas": numero(encabezado.get("WhiteRatingDiff")),
+        "cambio_elo_negras": numero(encabezado.get("BlackRatingDiff")),
+        "eco": encabezado.get("ECO"), "apertura": encabezado.get("Opening"),
+        "control": encabezado.get("TimeControl"), "terminacion": encabezado.get("Termination"),
+        "resultado": encabezado.get("Result"),
+        "jugadas": len(jugadas), "primeras": " ".join(jugadas[:AJEDREZ_PLIES]),
+    }
+
+
+def _ajedrez_pgn(contenido: bytes) -> list[dict]:
+    """Lee el PGN comprimido con Zstandard de database.lichess.org."""
+    import re
+    import zstandard
+
+    texto = zstandard.ZstdDecompressor().stream_reader(io.BytesIO(contenido)).read().decode("utf-8")
+    filas = []
+    for bloque in re.split(r"\n\n(?=\[Event )", texto.strip()):
+        encabezado = dict(re.findall(r'^\[(\w+) "(.*)"\]$', bloque, flags=re.M))
+        movimientos = "\n".join(l for l in bloque.splitlines() if l and not l.startswith("["))
+        filas.append(_fila_partida(encabezado, movimientos))
+    return filas
+
+
+def construir_ajedrez() -> pd.DataFrame:
+    """Las partidas clasificadas de Lichess de enero de 2013, una fila por partida.
+
+    La fuente es el archivo PGN de database.lichess.org (17,8 MB comprimido, CC0). Si
+    ese servidor no responde, se usa la copia que la misma Lichess publica en Hugging
+    Face (Lichess/standard-chess-games), que trae las mismas partidas en Parquet. De
+    cada partida quedan los encabezados del PGN y las primeras jugadas; el resto de la
+    partida solo se cuenta.
+    """
+    try:
+        filas = _ajedrez_pgn(_pedir(AJEDREZ_LICHESS, intentos=2, timeout=300).content)
+        print("   Leí el PGN de database.lichess.org.")
+    except Exception as error:
+        print(f"   database.lichess.org no respondió ({type(error).__name__}). "
+              f"Uso la copia de Lichess en Hugging Face.", flush=True)
+        crudo = pd.read_parquet(io.BytesIO(_pedir(AJEDREZ_HF, timeout=300).content))
+        _comprobar(crudo, ["Site", "White", "Black", "Result", "WhiteElo", "BlackElo", "ECO", "Opening",
+                           "TimeControl", "Termination", "UTCDate", "movetext"], "ajedrez")
+        filas = [_fila_partida(r, r["movetext"]) for r in crudo.to_dict("records")]
+    tabla = pd.DataFrame(filas)
+    # Las partidas del archivo de enero son las que terminaron en enero: unas pocas empezaron el 31 de diciembre.
+    if tabla["resultado"].isna().any() or not tabla["fecha"].str[:7].isin(["2012-12", "2013-01"]).all():
+        raise ValueError("El archivo de partidas no tiene la forma esperada (resultado o fecha).")
+    return tabla.sort_values(["fecha", "hora", "partida"]).reset_index(drop=True)
+
+
 FICHAS = {
     "noticias_falsas": {
         "titulo": "Spanish Fake News Corpus: 1.543 noticias en español, verdaderas y falsas",
@@ -198,5 +273,13 @@ FICHAS = {
         "licencia": "Datos abiertos de Nextstrain (GenBank). Citar a Nextstrain y a los laboratorios que publicaron las secuencias.",
         "constructor": construir_variantes,
         "md5": None,    # Nextstrain lo regenera a diario
+    },
+    "ajedrez": {
+        "titulo": "Lichess: partidas clasificadas de enero de 2013, una fila por partida",
+        "fuente": "Base de datos abierta de Lichess, lichess_db_standard_rated_2013-01.pgn.zst",
+        "url": "https://database.lichess.org",
+        "licencia": "CC0. No exige cita, pero se cita a Lichess.",
+        "constructor": construir_ajedrez,
+        "md5": None,
     },
 }
