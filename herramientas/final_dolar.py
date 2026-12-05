@@ -38,29 +38,34 @@ izq.set(title="TRM diaria", xlabel="", ylabel="pesos por dólar")
 cambio = trm["valor"].pct_change() * 100
 der.hist(cambio.dropna(), bins=120, range=(-4, 4))
 der.set(title="Cambio de un intervalo al siguiente", xlabel="por ciento", ylabel="intervalos")
+print(f"Cambios de más de 4 % en valor absoluto, fuera de la gráfica: {(cambio.abs() > 4).sum()} (el mayor: {cambio.abs().max():.1f} %)")
 plt.tight_layout(); plt.show()
 ''',
-    base_md="En una serie de tiempo la partición va en el orden del calendario: se entrena con el pasado, se escoge con lo que sigue y se prueba con lo más reciente. Aquí el entrenamiento llega hasta 2019, la validación cubre 2020 a 2022 y la prueba va de 2023 en adelante. Cada pronóstico se asigna al periodo de la fecha que pronostica. La métrica es el error absoluto medio, en pesos. Hay dos líneas base y ninguna aprende nada: «igual que hoy», que a un día es «mañana igual que hoy», y el promedio de los últimos 20 datos de la serie. A un día, el pronóstico va de una tasa publicada a la siguiente, porque los fines de semana repiten la tasa del viernes y regalarían aciertos. A tres meses, va de un día del calendario al que está 91 días después.",
+    base_md="En una serie de tiempo la partición va en el orden del calendario: se entrena con el pasado, se escoge con lo que sigue y se prueba con lo más reciente. Aquí el entrenamiento llega hasta 2019, la validación cubre 2020 a 2022 y la prueba va de 2023 en adelante. Cada pronóstico se asigna al periodo de la fecha que pronostica. La métrica es el error absoluto medio, en pesos, y al lado va el error relativo medio, en por ciento. El error en pesos crece con el nivel de la tasa, que pasó de unos 640 pesos en 1991 a más de 3.500, así que entre periodos se compara el error relativo. Hay dos líneas base y ninguna aprende nada: «igual que hoy», que a un día es «mañana igual que hoy», y el promedio de los últimos 20 datos de la serie: 20 tasas publicadas a un día y 20 días del calendario a tres meses. Las dos se miden sobre los mismos pronósticos. A un día, el pronóstico va de una tasa publicada a la siguiente, porque la tasa que se certifica el viernes rige del sábado al lunes, y en la serie diaria esas repeticiones regalarían aciertos. A tres meses, va de un día del calendario al que está 91 días después.",
     base='''
 CORTES = {"entrenamiento": ("1991-12-02", "2019-12-31"), "validación": ("2020-01-01", "2022-12-31"),
           "prueba": ("2023-01-01", "2100-01-01")}
 
 def tabla_de_errores(serie, pasos):
-    """Error absoluto medio de las dos líneas base al pronosticar `pasos` posiciones adelante."""
+    """Error absoluto medio (pesos) y relativo medio (%) de las dos líneas base, `pasos` posiciones adelante."""
     objetivo = serie.shift(-pasos)
     fecha_objetivo = pd.Series(serie.index, index=serie.index).shift(-pasos)
     pronosticos = {"igual que hoy": serie, "promedio de los últimos 20 datos": serie.rolling(20).mean()}
+    comunes = objetivo.notna() & pronosticos["promedio de los últimos 20 datos"].notna()   # los mismos pronósticos para las dos
     filas = {}
     for periodo, (desde, hasta) in CORTES.items():
-        dentro = fecha_objetivo.between(desde, hasta) & objetivo.notna()
-        filas[periodo] = {nombre: float((objetivo[dentro] - p[dentro]).abs().mean()) for nombre, p in pronosticos.items()}
+        dentro = fecha_objetivo.between(desde, hasta) & comunes
+        for nombre, p in pronosticos.items():
+            error = (objetivo[dentro] - p[dentro]).abs()
+            filas.setdefault(periodo, {})[f"{nombre}, pesos"] = float(error.mean())
+            filas[periodo][f"{nombre}, %"] = float((error / objetivo[dentro]).mean() * 100)
         filas[periodo]["pronósticos"] = int(dentro.sum())
     return pd.DataFrame(filas).T.astype({"pronósticos": int})
 
 publicada = trm.set_index("vigenciadesde")["valor"].astype(float)     # una tasa por publicación
-print("A un día (de una tasa publicada a la siguiente), error absoluto medio en pesos:")
-display(tabla_de_errores(publicada, 1).round(1))
-print("A tres meses (91 días del calendario), error absoluto medio en pesos:")
-display(tabla_de_errores(diaria, 91).round(1))
+print("A un día (de una tasa publicada a la siguiente):")
+display(tabla_de_errores(publicada, 1).round(2))
+print("A tres meses (91 días del calendario):")
+display(tabla_de_errores(diaria, 91).round(2))
 ''',
 )
