@@ -7,6 +7,7 @@ statsmodels
 requests
 nbformat
 pyarrow
+openpyxl
 pillow
 plotly
 # Solo para algunas clases (en Colab ya vienen instalados o el cuaderno los instala):

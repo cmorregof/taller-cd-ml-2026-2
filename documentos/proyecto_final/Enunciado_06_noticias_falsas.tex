@@ -1,0 +1,105 @@
+\documentclass[11pt,letterpaper]{article}
+% Plantilla: la del Syllabus del curso. Compilar con pdflatex.
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{setspace}
+\geometry{letterpaper,left=2.2cm,right=2.2cm,top=1.7cm,bottom=1.8cm}
+\setstretch{1.04}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.2em}
+\renewcommand{\arraystretch}{1.2}
+\setlist{itemsep=0.15em,topsep=0.2em}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+    {\large \textbf{Universidad Nacional de Colombia, Sede Manizales}}\\
+    {\normalsize Departamento de Matemáticas y Estadística}\\[0.5em]
+    {\normalsize Taller en Ciencia de Datos y Aprendizaje Automático · 2026-II}\\[0.6em]
+    {\Large \textbf{Proyecto final}}\\[0.3em]
+    {\LARGE \textbf{Noticias falsas}}\\[0.2em]
+    {\normalsize Texto}
+\end{center}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.3cm}X>{\bfseries}p{1.9cm}p{5.6cm}}
+Estudiante: & \hrulefill & Profesor: & Carlos Manuel Orrego Franco\\
+\end{tabularx}
+
+\section{El encargo}
+Un medio regional recibe cada día decenas de noticias que circulan en redes. La jefa de verificación tiene dos personas y quiere una regla para decidir qué se bloquea, qué se etiqueta y qué se le manda a un verificador.
+
+El proyecto consiste en llevar este mundo de datos a producto. Es individual y vale el 40\,\% de la nota del curso.
+
+\section{Los datos}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.2cm}X}
+Fuente: & Spanish Fake News Corpus, Posadas-Durán y colaboradores (\url{https://github.com/jpposadas/FakeNewsCorpusSpanish}).\\
+Qué es una fila: & Una noticia en español, con titular, texto, tema, medio, enlace y su etiqueta: verdadera o falsa.\\
+Tamaño: & 1.543 noticias en tres archivos: 676 de entrenamiento, 295 de desarrollo y 572 de prueba.\\
+Licencia: & CC BY 4.0.\\
+Cómo se bajan: & Con el cuaderno de arranque, que está en la carpeta \texttt{proyectos/final} del repositorio del curso. La primera celda de datos es \texttt{descargar("noticias\_falsas")}.\\
+\end{tabularx}
+
+\section{Las tres preguntas}
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Predecir.} ¿Verdadera o falsa?
+    \item \textbf{Explicar.} ¿El modelo aprende el estilo o aprende el tema?
+    \item \textbf{Decidir.} ¿Bloqueas, etiquetas o mandas a un verificador?
+\end{enumerate}
+
+\section{Las trampas de este mundo}
+Estas son las condiciones que salieron al verificar los datos. Un proyecto que las ignore llega a resultados que no se sostienen.
+\begin{itemize}
+    \item El medio y el enlace delatan la respuesta, porque hay medios que solo publican noticias falsas. Hay que excluir las columnas \texttt{Source} y \texttt{Link}.
+    \item El espejo del corpus en Hugging Face trae solo 572 noticias. Se usa el repositorio original.
+    \item El archivo de prueba trae temas que no aparecen en el de entrenamiento. Conviene medir el acierto por tema antes de creerle al promedio.
+\end{itemize}
+
+\section{Lo que entregas}
+Todo queda en tu repositorio de GitHub.
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Repositorio.} Corre desde un clon limpio, trae el script que congela los datos y un README de una página escrito como memo para quien decide.
+    \item \textbf{Cuaderno.} Tiene las cuatro secciones del curso (formulación, datos, modelado y comunicación) y las salidas guardadas. En el modelado hay una línea base y al menos tres modelos comparados con una partición honesta.
+    \item \textbf{Pieza desplegada.} Un tablero en Streamlit con enlace público, donde quien decide pueda cambiar al menos una opción y ver el resultado.
+    \item \textbf{Cierre.} La decisión en tres frases y el borrador de un post de LinkedIn con una gráfica propia.
+\end{enumerate}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{4.6cm}X}
+\toprule
+Fecha & Qué pasa\\
+\midrule
+Sábado 12 de diciembre & Armado en clase. Al cierre, \textbf{primera entrega}: el repositorio corre desde un clon limpio y el cuaderno tiene completas la formulación, los datos y la línea base.\\
+Lunes 14 de diciembre & Parcial escrito.\\
+Martes 15 de diciembre & \textbf{Segunda entrega} y sustentación individual: 12 minutos de exposición y 8 de preguntas. El repositorio se congela al empezar la sesión.\\
+\bottomrule
+\end{tabularx}
+
+\section{Cómo se califica}
+La sustentación se califica sobre 100 puntos.
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{4.7cm}cX}
+\toprule
+Criterio & Puntos & Puntaje completo cuando\\
+\midrule
+Formulación y decisión & 15 & El problema tiene a alguien que decide y una métrica de éxito. La decisión en tres frases se sigue de los resultados.\\
+Datos & 15 & El repositorio corre desde un clon limpio, los datos están congelados con script y la limpieza se justifica.\\
+Modelado y validación & 20 & Hay línea base, al menos tres modelos y una partición sin fuga. Dices con franqueza cuánto le gana el modelo a la línea base.\\
+Pieza desplegada & 15 & El enlace funciona durante la sustentación y lo que muestra coincide con el cuaderno.\\
+Defensa del código & 25 & Cambias una línea en vivo, predices el efecto y explicas el resultado. Señalas un error o una duda real de la IA.\\
+Comunicación & 10 & Respetas los 12 minutos y las gráficas se leen solas.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Uso de IA.} Puedes pedirle a la IA todo el código que quieras. Se califica que sepas explicar cada decisión y auditar lo que la IA te entregó. Un repositorio que no corre desde un clon limpio no se sustenta.
+\end{document}
