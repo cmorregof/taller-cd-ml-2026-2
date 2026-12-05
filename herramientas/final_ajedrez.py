@@ -13,7 +13,7 @@ ajedrez = descargar("ajedrez")
 print("Filas:", len(ajedrez), "| columnas:", list(ajedrez.columns))
 ajedrez.head(3)
 ''',
-    vistazo_md="Cada fila es una partida. `primeras` trae las diez primeras jugadas (cinco de cada bando) y `jugadas` cuenta cuántas tuvo la partida. Antes de modelar hay que ver cómo se reparten los resultados, los ritmos de juego y la diferencia de Elo, y comprobar con los datos por qué el cambio de Elo está prohibido.",
+    vistazo_md="Cada fila es una partida. `primeras` trae las diez primeras jugadas (cinco de cada bando) y `jugadas` cuenta cuántas tuvo la partida. Antes de modelar hay que ver cómo se reparten los resultados, los ritmos de juego y la diferencia de Elo, y comprobar con los datos por qué el cambio de Elo está prohibido. Tampoco pueden entrar `jugadas` ni `terminacion`, que se conocen al terminar la partida: las tablas, por ejemplo, duran mucho más que el resto. Y en las partidas de menos de diez jugadas, `primeras` trae la partida entera. Una nota: Lichess llama Elo a la columna, pero su puntuación es Glicko-2, y por eso las cuentas nuevas cambian mucho en pocas partidas.",
     vistazo='''
 print("Resultados:")
 print(ajedrez["resultado"].value_counts().to_string())
@@ -30,6 +30,8 @@ coincide = ((decisivas["cambio_elo_blancas"] > 0) == (decisivas["resultado"] == 
 print(f"\\nPartidas decisivas en que el signo del cambio de Elo de las blancas delata al ganador: {coincide.mean():.1%}")
 
 jugadores = pd.concat([ajedrez["blancas"], ajedrez["negras"]]).value_counts()
+print("Jugadas promedio por resultado (se conocen solo al final):", ajedrez.groupby("resultado")["jugadas"].mean().round(0).to_dict())
+print(f"Partidas de menos de 10 jugadas, en las que «primeras» es la partida entera: {(ajedrez['jugadas'] < 10).sum()}")
 print(f"Jugadores distintos: {len(jugadores)} | partidas del jugador más activo: {jugadores.iloc[0]}")
 
 ajedrez["dif_elo"] = ajedrez["elo_blancas"] - ajedrez["elo_negras"]
@@ -42,7 +44,7 @@ gana_blancas.plot.bar(ax=der, rot=45)
 der.set(title="Fracción de partidas que ganan las blancas", xlabel="Elo de blancas menos Elo de negras", ylim=(0, 1))
 plt.tight_layout(); plt.show()
 ''',
-    base_md="La partición sigue al calendario, como se usaría en la plataforma: entrenamiento con las partidas que empezaron hasta el 20 de enero, validación del 21 al 25 y prueba del 26 en adelante. Partir por fechas no separa a los jugadores, y la celda mide cuántas partidas de prueba tienen a alguien que ya jugó en entrenamiento. La métrica es la exactitud al decir quién gana. Las tablas se cuentan como error, así que también se reporta la exactitud solo entre las partidas decisivas. Hay dos líneas base: «siempre ganan las blancas» y «gana el de mayor Elo».",
+    base_md="La partición sigue al calendario, como se usaría en la plataforma: entrenamiento con las partidas que empezaron hasta el 20 de enero, validación del 21 al 25 y prueba del 26 en adelante. Partir por fechas no separa a los jugadores, y la celda mide cuántas partidas de prueba tienen a alguien que ya jugó en entrenamiento. Como casi todas las partidas de prueba tienen a un jugador visto, la tabla también reporta la subprueba de partidas con los dos jugadores nuevos. Reporta tu modelo en las dos, o cambia la partición y justifícalo. La métrica es la exactitud al decir quién gana. Para la decisión de emparejar importan además probabilidades bien calibradas, así que considera también la pérdida logarítmica. Las tablas se cuentan como error, así que también se reporta la exactitud solo entre las partidas decisivas. Hay dos líneas base: «siempre ganan las blancas» y «gana el de mayor Elo».",
     base='''
 fecha = pd.to_datetime(ajedrez["fecha"])
 ajedrez["periodo"] = np.where(fecha <= "2013-01-20", "entrenamiento", np.where(fecha <= "2013-01-25", "validación", "prueba"))
@@ -57,6 +59,9 @@ def exactitud(t, dicho):
     real = t["resultado"]
     decisiva = real != "1/2-1/2"
     return {"todas": round((dicho == real).mean() * 100, 1), "solo decisivas": round((dicho == real)[decisiva].mean() * 100, 1)}
+
+nuevos = ~prueba["blancas"].isin(vistos) & ~prueba["negras"].isin(vistos)
+partes["prueba, solo jugadores nuevos"] = prueba[nuevos]
 
 filas = {}
 for nombre, t in partes.items():

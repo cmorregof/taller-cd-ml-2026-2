@@ -353,11 +353,17 @@ def construir_ajedrez() -> pd.DataFrame:
     partida solo se cuenta.
     """
     try:
+        import zstandard  # noqa: F401  (sin él no se puede leer el PGN comprimido)
+    except ImportError:
+        zstandard = None
+    try:
+        if zstandard is None:
+            raise ImportError("no está instalado el paquete zstandard")
         filas = _ajedrez_pgn(_pedir(AJEDREZ_LICHESS, intentos=2, timeout=300).content)
         print("   Leí el PGN de database.lichess.org.")
     except Exception as error:
-        print(f"   database.lichess.org no respondió ({type(error).__name__}). "
-              f"Uso la copia de Lichess en Hugging Face.", flush=True)
+        causa = "falta el paquete zstandard" if zstandard is None else f"database.lichess.org no respondió ({type(error).__name__})"
+        print(f"   {causa}. Uso la copia de Lichess en Hugging Face.", flush=True)
         crudo = pd.read_parquet(io.BytesIO(_pedir(AJEDREZ_HF, timeout=300).content))
         _comprobar(crudo, ["Site", "White", "Black", "Result", "WhiteElo", "BlackElo", "ECO", "Opening",
                            "TimeControl", "Termination", "UTCDate", "movetext"], "ajedrez")
