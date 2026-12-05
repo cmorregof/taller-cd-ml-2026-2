@@ -11,7 +11,7 @@ import importlib
 
 # Cada mundo vive en su archivo herramientas/final_<mundo>.py, en el orden de los enunciados.
 MODULOS = [("final_dolar", "DOLAR"), ("final_exoplanetas", "EXOPLANETAS"),
-           ("final_noticias", "NOTICIAS"), ("final_soplos", "SOPLOS"),
+           ("final_radiografias", "RADIOGRAFIAS"), ("final_noticias", "NOTICIAS"), ("final_soplos", "SOPLOS"),
            ("final_variantes", "VARIANTES"), ("final_ajedrez", "AJEDREZ"), ("final_sismos", "SISMOS")]
 MUNDOS = [getattr(importlib.import_module(modulo), nombre) for modulo, nombre in MODULOS]
 

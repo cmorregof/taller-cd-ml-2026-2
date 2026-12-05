@@ -100,6 +100,83 @@ def construir_kepler() -> pd.DataFrame:
     return tabla
 
 
+# --------------------------------------------------------------- Radiografías
+RADIOGRAFIAS_API = "https://data.mendeley.com/public-api/datasets/rscbjbr9sj/files?folder_id=root&version=2"
+RADIOGRAFIAS_ZIP = "ChestXRay2017.zip"
+
+
+def _paciente_radiografia(nombre: str, clase: str) -> str:
+    """El paciente sale del nombre del archivo, como lo publicaron los autores.
+
+    Neumonía: person<n>_bacteria_<k>.jpeg o person<n>_virus_<k>.jpeg, y el paciente es person<n>.
+    Normal: IM-<n>-<k>.jpeg o NORMAL2-IM-<n>-<k>.jpeg, y el paciente es IM-<n> o NORMAL2-IM-<n>.
+    Es la lectura prudente: si las placas de bacteria y las de virus numeran a sus pacientes
+    por separado, juntar person<n> une a dos niños distintos, pero nunca parte a uno en dos.
+    """
+    import re
+
+    if clase == "PNEUMONIA":
+        encontrado = re.match(r"^(person\d+)_", nombre)
+    else:
+        encontrado = re.match(r"^((?:NORMAL2-)?IM-\d+)-", nombre)
+    if not encontrado:
+        raise ValueError(f"No reconozco el paciente en el nombre {nombre}")
+    return f"{clase.lower()}_{encontrado.group(1)}"
+
+
+def construir_radiografias() -> pd.DataFrame:
+    """Las 5.856 radiografías de tórax pediátricas de Kermany y otros (Mendeley Data, versión 2).
+
+    El ZIP original pesa 1,2 GB. Cada placa se lee del ZIP remoto por rango de bytes, se
+    comprueba con su CRC32 y se guarda reducida a 256 píxeles en su lado corto, en JPEG,
+    dentro de `datos/cache/radiografias/`. No se descarta ninguna. La tabla trae una fila
+    por placa, con la partición original de los autores, la clase, el tipo de neumonía y
+    el paciente, que sale del nombre del archivo.
+    """
+    import zipfile
+    from .clase05_imagenes import CACHE, ZipRemoto, _ArchivoHTTP, en_paralelo, reducir
+
+    listado = _pedir(RADIOGRAFIAS_API, headers={"Accept": "application/json"}, timeout=120).json()
+    ficha = next((f for f in listado if f["filename"] == RADIOGRAFIAS_ZIP), None)
+    if ficha is None:
+        raise ValueError(f"Mendeley ya no publica {RADIOGRAFIAS_ZIP}. Archivos: {[f['filename'] for f in listado]}")
+
+    class ZipCompleto(ZipRemoto):          # el mismo lector de la clase 5, con la ruta completa como llave
+        def __init__(self, url):
+            self.url = url
+            self.resolver()
+            self.indice = {i.filename: i for i in zipfile.ZipFile(_ArchivoHTTP(self.directa)).infolist()
+                           if not i.is_dir()}
+
+    print("   Mendeley: leo el índice del ZIP de 1,2 GB…", flush=True)
+    remoto = ZipCompleto(ficha["content_details"]["download_url"])
+    filas = []
+    for ruta, info in remoto.indice.items():
+        partes = ruta.split("/")
+        if len(partes) != 4 or partes[0] != "chest_xray" or not ruta.endswith(".jpeg"):
+            continue                       # se saltan __MACOSX y los .DS_Store
+        _, particion, clase, nombre = partes
+        filas.append({"archivo": f"{particion}/{clase}/{nombre}", "ruta_zip": ruta,
+                      "particion_original": particion, "clase": clase,
+                      "tipo": "normal" if clase == "NORMAL" else ("bacteria" if "_bacteria_" in nombre else "virus"),
+                      "paciente": _paciente_radiografia(nombre, clase),
+                      "bytes_original": info.file_size})
+    tabla = pd.DataFrame(filas)
+    if len(tabla) != 5856:
+        print(f"   Aviso: el ZIP trae {len(tabla)} placas y se esperaban 5.856.")
+    carpeta = CACHE / "radiografias"
+    for sub in tabla["archivo"].str.rsplit("/", n=1).str[0].unique():
+        (carpeta / sub).mkdir(parents=True, exist_ok=True)
+
+    def bajar(fila):
+        (carpeta / fila[0]).write_bytes(reducir(remoto.leer(fila[1])))
+
+    pendientes = [(a, r) for a, r in zip(tabla["archivo"], tabla["ruta_zip"]) if not (carpeta / a).exists()]
+    en_paralelo(bajar, pendientes, hilos=16, aviso="placas", cada=500)
+    tabla = tabla.drop(columns="ruta_zip")
+    return tabla.sort_values(["particion_original", "clase", "archivo"]).reset_index(drop=True)
+
+
 # --------------------------------------------------------------------- Soplos
 CIRCOR = "https://physionet-open.s3.amazonaws.com/circor-heart-sound/1.0.3/"
 
@@ -288,6 +365,15 @@ FICHAS = {
         "url": "https://exoplanetarchive.ipac.caltech.edu/docs/API_kepcandidate_columns.html",
         "licencia": "Datos públicos de la NASA. Citar al NASA Exoplanet Archive y a la misión Kepler.",
         "constructor": construir_kepler,
+        "md5": None,
+    },
+    "radiografias": {
+        "titulo": "Radiografías de tórax pediátricas: 5.856 placas, normales y con neumonía",
+        "fuente": "Kermany, Zhang y Goldbaum (2018), Mendeley Data, doi:10.17632/rscbjbr9sj.2",
+        "url": "https://data.mendeley.com/datasets/rscbjbr9sj/2",
+        "documentacion": "https://doi.org/10.1016/j.cell.2018.02.010",
+        "licencia": "CC BY 4.0. Citar a los autores.",
+        "constructor": construir_radiografias,
         "md5": None,
     },
     "soplos": {
