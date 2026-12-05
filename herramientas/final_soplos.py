@@ -13,7 +13,7 @@ soplos = descargar("soplos")
 print("Pacientes:", len(soplos), "| columnas:", list(soplos.columns))
 soplos[["Patient ID", "Recording locations:", "Age", "Sex", "Murmur", "Outcome", "Campaign", "grabaciones"]].head(3)
 ''',
-    vistazo_md="La tabla tiene un paciente por fila y los audios quedaron en `datos/cache/soplos/`. Primero se mira la respuesta y se comprueba con los datos por qué las columnas del soplo están prohibidas. Después se revisa la columna `Additional ID`. Las filas que la tienen forman parejas que se señalan entre sí, con un identificador en cada campaña, y aquí se tratan como un mismo niño. Al final, la función `rasgos_soplos` convierte cada grabación en 79 números. Tarda un par de minutos la primera vez.",
+    vistazo_md="La tabla tiene un paciente por fila y los audios quedaron en `datos/cache/soplos/`. Primero se mira la respuesta y se comprueba con los datos por qué las columnas del soplo están prohibidas. Después se revisa la columna `Additional ID`. Las filas que la tienen forman parejas que se señalan entre sí, con un identificador en cada campaña, y aquí se tratan como un mismo niño. En una de cada cinco parejas la anotación del soplo cambia de una campaña a otra, y por eso las dos filas van siempre a la misma parte de la partición. Al final, la función `rasgos_soplos` convierte cada grabación en 79 números. Tarda un par de minutos la primera vez.",
     vistazo='''
 from taller.final_rasgos import rasgos_soplos
 import soundfile as sf
@@ -45,7 +45,7 @@ ejes[2].hist(audio["segundos"], bins=40)
 ejes[2].set(title="Duración de las grabaciones", xlabel="segundos", ylabel="grabaciones")
 plt.tight_layout(); plt.show()
 ''',
-    base_md="La respuesta es por paciente: soplo presente o ausente. Los pacientes con soplo `Unknown` quedan aparte, porque no tienen respuesta. La partición es 60, 20 y 20 por ciento por persona: los dos identificadores de un mismo niño cuentan como una sola persona y caen en la misma parte. Como en un tamizaje importan los dos errores, se reportan la sensibilidad (de los niños con soplo, cuántos se remiten) y la especificidad (de los niños sin soplo, cuántos no se remiten). Hay dos líneas base. «No remitir a nadie» tiene sensibilidad cero. La otra es una regla con una sola variable del audio, promediada sobre las grabaciones del paciente, con la variable y el umbral que mejor separan en entrenamiento.",
+    base_md="La respuesta es por paciente: soplo presente o ausente. Los pacientes con soplo `Unknown` quedan aparte, porque no tienen respuesta. La lista `PROHIBIDAS` reúne lo que no puede entrar al modelo: las columnas del soplo, que solo se llenan cuando hay soplo, y `Outcome`, que es el diagnóstico del cardiólogo y sale de la misma valoración clínica. La partición es 60, 20 y 20 por ciento por persona: los dos identificadores de un mismo niño cuentan como una sola persona y caen en la misma parte. Como en un tamizaje importan los dos errores, se reportan la sensibilidad (de los niños con soplo, cuántos se remiten) y la especificidad (de los niños sin soplo, cuántos no se remiten). Hay dos líneas base. «No remitir a nadie» tiene sensibilidad cero. La otra es una regla con una sola variable del audio, promediada sobre las grabaciones del paciente, con la variable y el umbral que mejor separan en entrenamiento.",
     base='''
 from sklearn.model_selection import GroupShuffleSplit
 
