@@ -81,6 +81,25 @@ def construir_trm() -> pd.DataFrame:
     return tabla[["vigenciadesde", "vigenciahasta", "valor", "unidad"]].reset_index(drop=True)
 
 
+# ---------------------------------------------------------------- Exoplanetas
+KEPLER = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
+
+
+def construir_kepler() -> pd.DataFrame:
+    """La tabla `cumulative` de objetos de interés de Kepler (KOI), completa, del NASA Exoplanet Archive.
+
+    Se pide por TAP, el protocolo de consultas del archivo, con todas sus columnas.
+    """
+    consulta = "select * from cumulative order by kepoi_name"
+    respuesta = _pedir(KEPLER, params={"query": consulta, "format": "csv"}, timeout=300)
+    tabla = pd.read_csv(io.StringIO(respuesta.text), low_memory=False)
+    _comprobar(tabla, ["kepid", "kepoi_name", "kepler_name", "koi_disposition", "koi_pdisposition",
+                       "koi_score", "koi_fpflag_nt", "koi_fpflag_ss", "koi_fpflag_co", "koi_fpflag_ec",
+                       "koi_period", "koi_depth", "koi_duration", "koi_prad", "koi_model_snr",
+                       "koi_steff", "koi_srad", "koi_kepmag"], "kepler")
+    return tabla
+
+
 FICHAS = {
     "noticias_falsas": {
         "titulo": "Spanish Fake News Corpus: 1.543 noticias en español, verdaderas y falsas",
@@ -97,5 +116,13 @@ FICHAS = {
         "licencia": "CC BY-SA 4.0. Citar a la Superintendencia Financiera y al portal de datos abiertos.",
         "constructor": construir_trm,
         "md5": None,    # la serie crece cada día hábil
+    },
+    "kepler": {
+        "titulo": "Kepler: tabla cumulative de los 9.564 objetos de interés (KOI)",
+        "fuente": "NASA Exoplanet Archive, tabla cumulative, consulta TAP",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/docs/API_kepcandidate_columns.html",
+        "licencia": "Datos públicos de la NASA. Citar al NASA Exoplanet Archive y a la misión Kepler.",
+        "constructor": construir_kepler,
+        "md5": None,
     },
 }
