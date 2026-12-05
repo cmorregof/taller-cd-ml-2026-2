@@ -8,7 +8,8 @@ viajan en dos partes:
   píxeles en su lado corto y guardadas como JPEG.
 
 `imagenes(nombre)` devuelve esa carpeta. Si la carpeta no existe (porque la fuente
-se cayó y la tabla salió del respaldo), la arma desde `respaldo/<nombre>_imagenes.zip`.
+se cayó y la tabla salió del respaldo), la arma desde `respaldo/<nombre>_imagenes.zip`,
+o la baja antes de la copia del profesor en Google Drive si la ficha la trae.
 
 Este módulo no importa `torch`: la red neuronal se carga en el cuaderno, a la vista.
 """
@@ -182,6 +183,12 @@ def imagenes(nombre: str, archivos=None) -> Path:
 
     if not completa():
         copia = RESPALDO / f"{nombre}_imagenes.zip"
+        if not copia.exists():
+            from .datos import CATALOGO       # aquí, para no crear una importación circular
+            ficha = CATALOGO.get(nombre, {})
+            if ficha.get("respaldo_drive_imagenes"):
+                print(f"[{nombre}] Bajo las fotos de la copia del profesor en Google Drive.")
+                _bajar_zip_drive(ficha["respaldo_drive_imagenes"], copia, ficha.get("sha256_imagenes"))
         if copia.exists():
             print(f"[{nombre}] Faltan fotos en la caché. Las saco de la copia de respaldo.")
             carpeta.mkdir(parents=True, exist_ok=True)
@@ -193,6 +200,36 @@ def imagenes(nombre: str, archivos=None) -> Path:
                 f"Corre descargar(\"{nombre}\", forzar=True) con buena conexión o avísale al profesor."
             )
     return carpeta
+
+
+def _bajar_zip_drive(partes, destino: Path, sha256: str | None = None) -> bool:
+    """Baja de Google Drive el ZIP de fotos del profesor. Devuelve True si quedó guardado.
+
+    `partes` es un identificador de Drive o una lista de ellos: un ZIP grande se sube
+    en pedazos y aquí se vuelven a pegar en orden. Si se da `sha256`, el ZIP pegado
+    debe tener esa huella.
+    """
+    import hashlib
+
+    if isinstance(partes, str):
+        partes = [partes]
+    try:
+        pedazos = []
+        for numero, identificador in enumerate(partes, 1):
+            url = f"https://drive.usercontent.google.com/download?id={identificador}&export=download&confirm=t"
+            pedazos.append(pedir(url, timeout=600).content)
+            if len(partes) > 1:
+                print(f"   parte {numero} de {len(partes)}", flush=True)
+        contenido = b"".join(pedazos)
+        if contenido[:2] != b"PK":            # un ZIP empieza así; si no, Drive devolvió otra cosa
+            return False
+        if sha256 and hashlib.sha256(contenido).hexdigest() != sha256:
+            return False
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_bytes(contenido)
+        return True
+    except Exception:
+        return False
 
 
 def empacar_respaldo(nombre: str) -> Path:

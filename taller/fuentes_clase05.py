@@ -141,5 +141,15 @@ FICHAS = {
         "licencia": "CC BY 4.0. Citar a los autores.",
         "constructor": construir_rocole,
         "md5": "d5e7fd580b8a3584fcc2e416bc7bea85",   # MD5 de la tabla; incluye el SHA-256 que Mendeley publica de cada foto
+        # Mendeley responde 502 a ratos, y a Colab más seguido. Copia del profesor en Google Drive:
+        # la tabla en un archivo y las 1.560 fotos reducidas en un ZIP partido en 11 pedazos.
+        "respaldo_drive": "14CM-5kskG2wE33OHQJB4VlxxLPkbsb0S",
+        "respaldo_drive_imagenes": [
+            "1eL7qdLB-HFVSr9ygDbQ4bd_BFnRbn84L", "17YparD9FJZ9Z4_9Nzuqp2NVe01siTSHC", "1Wv3DBgsWfsSF5RBJXvXHM3uD9KYSuNyo",
+            "1hwxStmtwkCQwt_Wl0lox5-AoIcHHwo8_", "1P1SznqmEPhsj68YOyjMk8m0n_rs_qVd4", "1fFtQAbSB5NmtXyFfxg5AnSnmixnBkpOs",
+            "1c3lUlBGZW5o42lJsUdt14C2c7047ASOP", "1Mq7v2qdMsOgxu8XUR7q7HlIAmREYANWI", "1vRQNveJFH-VsHW3Blz-K0mO2ZWjCbFYq",
+            "1tegkurVbaSD_meub_21SqLBIVcY1S6zI", "1iHZ-ZQZAVXovG4PMuqf4cRolgHGE_kbH",
+        ],
+        "sha256_imagenes": "519ff9e9e8a93b34db02bcc9e0ec1d3348f48fcf9d559fe4e954314b7d190989",
     },
 }
