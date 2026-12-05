@@ -61,7 +61,7 @@ Cómo se bajan: & Con el cuaderno de arranque, que está en la carpeta \texttt{p
 \section{Las trampas de este mundo}
 Estas son las condiciones que salieron al verificar los datos. Un proyecto que las ignore llega a resultados que no se sostienen.
 \begin{itemize}
-    \item Cada fila es un intervalo de vigencia y no un día. Los fines de semana y los festivos comparten una sola fila, así que hay que expandir la serie a días antes de modelar.
+    \item Cada fila es un intervalo de vigencia y no un día. Los fines de semana y los festivos comparten una sola fila. Para trabajar con fechas del calendario hay que expandir la serie a días. Para pronosticar a un día conviene ir de una publicación a la siguiente.
     \item La consulta al portal entrega mil filas si no se le pone límite. El cuaderno de arranque ya lo resuelve.
     \item Los datos no traen el costo de la cobertura. Hay que suponerlo, decir de dónde sale el supuesto y mostrar cómo cambia la decisión si el supuesto cambia.
 \end{itemize}

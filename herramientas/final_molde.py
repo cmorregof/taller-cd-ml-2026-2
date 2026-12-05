@@ -15,7 +15,7 @@ def celdas(m):
 **Taller en Ciencia de Datos y Aprendizaje Automático** · Especialización en Estadística · UNAL Manizales · 2026-II
 Profesor: Carlos Manuel Orrego Franco
 
-Este cuaderno es el punto de partida de tu proyecto final. Trae el dato ya descargado y probado, un primer vistazo, la partición y la línea base. De ahí en adelante el proyecto es tuyo. El enunciado completo, con las fechas y la rúbrica, está en el PDF de la tarea de Classroom.
+Este cuaderno es el punto de partida de tu proyecto final. {m.get("trae", "Trae el dato ya descargado y probado, un primer vistazo, la partición y la línea base.")} De ahí en adelante el proyecto es tuyo. El enunciado completo, con las fechas y la rúbrica, está en el PDF de la tarea de Classroom.
 
 | Ficha | |
 |---|---|

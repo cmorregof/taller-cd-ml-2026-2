@@ -4,6 +4,7 @@ from final_molde import del_enunciado
 NACIMIENTOS = dict(
     **del_enunciado(3),
     archivo="p03_nacer_en_colombia",
+    trae="Trae la lectura del dato, un primer vistazo, la partición y la línea base. El archivo lo bajas tú a mano de la página del DANE, como explica la celda de la descarga.",
     titulo="Nacer en Colombia",
     objetivo="Clasificar con registros administrativos grandes, excluir las variables que solo se conocen después del desenlace y llevar un modelo individual a una decisión por municipio.",
     enfoque="Machine Learning, clasificación con microdatos y priorización territorial.",
