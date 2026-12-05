@@ -61,8 +61,8 @@ Cómo se bajan: & Con el cuaderno de arranque, que está en la carpeta \texttt{p
 \section{Las trampas de este mundo}
 Estas son las condiciones que salieron al verificar los datos. Un proyecto que las ignore llega a resultados que no se sostienen.
 \begin{itemize}
-    \item La partición de validación que trae el conjunto tiene solo 16 imágenes. Hay que armar una propia.
-    \item Hay varias placas por paciente. La partición se hace por paciente, porque de otro modo el mismo niño queda en entrenamiento y en prueba.
+    \item El conjunto trae solo dos carpetas, entrenamiento y prueba. La validación hay que armarla.
+    \item Hay varias placas por paciente, y el identificador que trae el nombre de cada archivo no deja claro si numera aparte las placas de bacteria y las de virus. Con la lectura prudente, 170 pacientes estarían en entrenamiento y en prueba. El cuaderno de arranque saca sus placas del entrenamiento y te pide decidir si esa lectura es la correcta.
     \item Todas las placas son de niños de un solo hospital. Los datos no dicen nada sobre adultos ni sobre otros equipos de rayos X.
     \item El cuaderno de arranque entrega ya hecha la extracción de variables con una red preentrenada, para que el esfuerzo se vaya en el problema y no en la plomería.
 \end{itemize}
