@@ -232,6 +232,39 @@ def construir_ajedrez() -> pd.DataFrame:
     return tabla.sort_values(["fecha", "hora", "partida"]).reset_index(drop=True)
 
 
+# --------------------------------------------------------------------- Sismos
+USGS = "https://earthquake.usgs.gov/fdsnws/event/1/"
+
+
+def construir_sismos(minlatitud: float = 4.0, maxlatitud: float = 5.9, minlongitud: float = -76.4,
+                     maxlongitud: float = -74.6, desde: str = "1900-01-01", magnitud_minima: float = 2.5) -> pd.DataFrame:
+    """Catálogo de sismos del USGS dentro de una caja de coordenadas, desde `desde` hasta hoy.
+
+    La caja por defecto rodea a Caldas, Risaralda y Quindío. El servicio FDSN entrega a
+    lo sumo 20.000 sismos por consulta, así que si la caja o el periodo dan más, la
+    consulta se parte por décadas.
+    """
+    caja = dict(minlatitude=minlatitud, maxlatitude=maxlatitud, minlongitude=minlongitud,
+                maxlongitude=maxlongitud, minmagnitude=magnitud_minima, eventtype="earthquake")
+    hoy = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
+    total = int(_pedir(USGS + "count", params={**caja, "starttime": desde, "endtime": hoy}, timeout=120).text)
+    tramos = [(desde, hoy)]
+    if total > 18000:
+        cortes = pd.date_range(desde, hoy, freq="10YS").strftime("%Y-%m-%d").tolist()
+        tramos = list(zip([desde] + cortes, cortes + [hoy]))
+    partes = []
+    for inicio, fin in tramos:
+        texto = _pedir(USGS + "query", params={**caja, "starttime": inicio, "endtime": fin, "format": "csv",
+                                                 "orderby": "time-asc"}, timeout=300).text
+        if texto.strip():
+            partes.append(pd.read_csv(io.StringIO(texto)))
+    tabla = pd.concat(partes, ignore_index=True).drop_duplicates("id")
+    _comprobar(tabla, ["time", "latitude", "longitude", "depth", "mag", "magType", "id", "place"], "sismos")
+    if len(tabla) != total:
+        print(f"   Aviso: el conteo del USGS decía {total} sismos y llegaron {len(tabla)}.")
+    return tabla.sort_values("time").reset_index(drop=True)
+
+
 FICHAS = {
     "noticias_falsas": {
         "titulo": "Spanish Fake News Corpus: 1.543 noticias en español, verdaderas y falsas",
@@ -281,5 +314,13 @@ FICHAS = {
         "licencia": "CC0. No exige cita, pero se cita a Lichess.",
         "constructor": construir_ajedrez,
         "md5": None,
+    },
+    "sismos": {
+        "titulo": "USGS: catálogo de sismos dentro de una caja de coordenadas",
+        "fuente": "Servicio Geológico de los Estados Unidos (USGS), servicio FDSN de eventos",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+        "licencia": "Datos públicos del USGS. Citar el catálogo ANSS ComCat del USGS.",
+        "constructor": construir_sismos,
+        "md5": None,    # el catálogo se actualiza y revisa todo el tiempo
     },
 }
