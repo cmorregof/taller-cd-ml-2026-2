@@ -81,6 +81,66 @@ def construir_trm() -> pd.DataFrame:
     return tabla[["vigenciadesde", "vigenciahasta", "valor", "unidad"]].reset_index(drop=True)
 
 
+# ------------------------------------------------------- Nacer en Colombia
+DANE_NACIMIENTOS = {
+    2023: {"catalogo": 876, "archivo": "BD-EEVV-Nacimientos-2023.zip", "filas": 515549},
+    2024: {"catalogo": 878, "archivo": "BD-EEVV-Nacimientos-2024.zip", "filas": 453901},
+}
+NACIMIENTOS_COLUMNAS = ["COD_DPTO", "COD_MUNIC", "AREANAC", "SIT_PARTO", "SEXO", "PESO_NAC", "TALLA_NAC",
+                        "ANO", "MES", "T_GES", "NUMCONSUL", "TIPO_PARTO", "MUL_PARTO", "APGAR1", "APGAR2",
+                        "EDAD_MADRE", "EST_CIVM", "NIV_EDUM", "CODPTORE", "CODMUNRE", "AREA_RES",
+                        "N_HIJOSV", "N_EMB", "SEG_SOCIAL"]
+
+
+def _leer_zip_dane(contenido: bytes) -> pd.DataFrame:
+    """Lee la tabla que trae el ZIP del DANE, sea CSV o archivo de Stata."""
+    import zipfile
+
+    with zipfile.ZipFile(io.BytesIO(contenido)) as archivo:
+        nombres = [n for n in archivo.namelist() if not n.startswith("__MACOSX")]
+        planos = [n for n in nombres if n.lower().endswith((".csv", ".txt"))]
+        if planos:
+            bruto = archivo.read(planos[0])
+            texto = bruto.decode("utf-8-sig") if bruto[:3] == b"\xef\xbb\xbf" else bruto.decode("latin-1")
+            primera = texto.split("\n", 1)[0]
+            separador = max([",", ";", "\t", "|"], key=primera.count)
+            return pd.read_csv(io.StringIO(texto), sep=separador, low_memory=False)
+        stata = [n for n in nombres if n.lower().endswith(".dta")]
+        if stata:
+            return pd.read_stata(io.BytesIO(archivo.read(stata[0])), convert_categoricals=False)
+    raise ValueError(f"El ZIP del DANE no trae un CSV ni un .dta. Trae: {nombres[:10]}")
+
+
+def construir_nacimientos(anio: int = 2023) -> pd.DataFrame:
+    """Microdatos de nacimientos del DANE (Estadísticas Vitales), un nacimiento por fila.
+
+    El DANE pone un reCAPTCHA antes de cada descarga, así que el ZIP no se puede bajar
+    con un programa. Esta función lee el ZIP que bajaste a mano desde la página del
+    catálogo y que guardaste en `datos/dane/` (o en `respaldo/`). Si no lo encuentra,
+    `descargar` usa la copia del profesor en Google Drive.
+    """
+    from pathlib import Path
+
+    anio = int(anio)
+    if anio not in DANE_NACIMIENTOS:
+        raise ValueError(f"Solo hay nacimientos de {sorted(DANE_NACIMIENTOS)}.")
+    datos = DANE_NACIMIENTOS[anio]
+    raiz = Path(__file__).resolve().parent.parent
+    candidatos = [raiz / "datos" / "dane" / datos["archivo"], raiz / "respaldo" / datos["archivo"]]
+    zip_local = next((c for c in candidatos if c.exists()), None)
+    if zip_local is None:
+        raise FileNotFoundError(
+            f"El DANE no deja bajar los microdatos con un programa: pide un reCAPTCHA. Entra a "
+            f"https://microdatos.dane.gov.co/index.php/catalog/{datos['catalogo']}/get-microdata, "
+            f"baja {datos['archivo']} con el navegador y guárdalo en la carpeta datos/dane/ del repositorio.")
+    tabla = _leer_zip_dane(zip_local.read_bytes())
+    tabla.columns = [str(c).strip().upper() for c in tabla.columns]
+    _comprobar(tabla, NACIMIENTOS_COLUMNAS, "nacimientos")
+    if abs(len(tabla) - datos["filas"]) > 0.01 * datos["filas"]:
+        print(f"   Aviso: el archivo trae {len(tabla):,} nacimientos y el catálogo dice {datos['filas']:,}.")
+    return tabla
+
+
 # ---------------------------------------------------------------- Exoplanetas
 KEPLER = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 
@@ -358,6 +418,18 @@ FICHAS = {
         "licencia": "CC BY-SA 4.0. Citar a la Superintendencia Financiera y al portal de datos abiertos.",
         "constructor": construir_trm,
         "md5": None,    # la serie crece cada día hábil
+    },
+    "nacimientos": {
+        "titulo": "Estadísticas Vitales del DANE: microdatos de nacimientos (2023 o 2024)",
+        "fuente": "DANE, Microdatos, Estadísticas Vitales, catálogos 876 (2023) y 878 (2024)",
+        "url": "https://microdatos.dane.gov.co/index.php/catalog/876",
+        "licencia": "Uso con cita al DANE. El DANE no permite republicar los archivos.",
+        "constructor": construir_nacimientos,
+        "md5": None,
+        # Copia del profesor en Google Drive, una por año: el DANE pide un reCAPTCHA y no se
+        # puede bajar con un programa. Los identificadores se llenan cuando el profesor la suba
+        # (archivos nacimientos_anio-2023.csv.gz y nacimientos_anio-2024.csv.gz).
+        "respaldo_drive": {"nacimientos_anio-2023": None, "nacimientos_anio-2024": None},
     },
     "kepler": {
         "titulo": "Kepler: tabla cumulative de los 9.564 objetos de interés (KOI)",
