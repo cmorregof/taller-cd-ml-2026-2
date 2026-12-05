@@ -7,9 +7,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from molde import RAIZ, cuaderno
 from final_molde import celdas
-from final_noticias import NOTICIAS
+import importlib
 
-MUNDOS = [NOTICIAS]
+# Cada mundo vive en su archivo herramientas/final_<mundo>.py, en el orden de los enunciados.
+MODULOS = [("final_dolar", "DOLAR"), ("final_noticias", "NOTICIAS")]
+MUNDOS = [getattr(importlib.import_module(modulo), nombre) for modulo, nombre in MODULOS]
+
+# Para generar uno solo: python herramientas/construir_final.py p02_el_dolar
+if len(sys.argv) > 1:
+    MUNDOS = [m for m in MUNDOS if m["archivo"] in sys.argv[1:]]
 
 destino = RAIZ / "proyectos" / "final"
 destino.mkdir(parents=True, exist_ok=True)

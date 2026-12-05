@@ -130,3 +130,24 @@ Convierte el modelo en una regla que quien decide pueda aplicar, y muestra cuán
 El tablero vive en un archivo aparte de tu repositorio, `tablero.py`, y se despliega con Streamlit. Debe mostrar lo mismo que este cuaderno y dejar cambiar al menos una opción.
 '''),
     ]
+
+
+def del_enunciado(n):
+    """Toma de herramientas/enunciados_final.py el encargo, las preguntas y las trampas del mundo n.
+
+    Así el cuaderno y el PDF dicen lo mismo. Los textos del enunciado están en LaTeX y
+    aquí se pasan a Markdown.
+    """
+    import re
+    from enunciados_final import MUNDOS
+
+    def markdown(texto):
+        texto = re.sub(r"\\texttt\{(.*?)\}", lambda m: "`" + m.group(1).replace("\\_", "_") + "`", texto)
+        texto = re.sub(r"\\textbf\{(.*?)\}", r"**\1**", texto)
+        texto = re.sub(r"\\url\{(.*?)\}", r"\1", texto)
+        return texto.replace("\\_", "_").replace("\\,", " ").replace("\\%", "%")
+
+    mundo = next(m for m in MUNDOS if m["n"] == n)
+    return {"encargo": markdown(mundo["encargo"]), "predecir": markdown(mundo["predecir"]),
+            "explicar": markdown(mundo["explicar"]), "decidir": markdown(mundo["decidir"]),
+            "trampas": [markdown(t) for t in mundo["trampas"]]}

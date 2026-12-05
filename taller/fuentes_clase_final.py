@@ -13,9 +13,10 @@ AGENTE = {"User-Agent": "taller-cd-ml-2026-2"}
 def _pedir(url: str, intentos: int = 4, **opciones) -> requests.Response:
     ultimo = None
     opciones.setdefault("timeout", 300)
+    encabezados = {**AGENTE, **opciones.pop("headers", {})}
     for intento in range(intentos):
         try:
-            respuesta = requests.get(url, headers=AGENTE, **opciones)
+            respuesta = requests.get(url, headers=encabezados, **opciones)
             respuesta.raise_for_status()
             return respuesta
         except Exception as error:
@@ -50,6 +51,36 @@ def construir_noticias_falsas() -> pd.DataFrame:
     return completo[["particion", "id", "category", "topic", "source", "headline", "text", "link"]]
 
 
+def _comprobar(tabla: pd.DataFrame, esperadas, nombre: str) -> None:
+    """Detiene todo con un mensaje claro si la fuente cambió de columnas."""
+    faltan = [c for c in esperadas if c not in tabla.columns]
+    if faltan:
+        raise ValueError(f"La fuente de «{nombre}» cambió: faltan las columnas {faltan}. "
+                         f"Columnas que llegaron: {list(tabla.columns)[:30]}. Avísale al profesor.")
+
+
+# ------------------------------------------------------------------ El dólar
+TRM = "https://www.datos.gov.co/resource/32sa-8pi3.csv"
+
+
+def construir_trm() -> pd.DataFrame:
+    """La TRM tal como la publica el portal de datos abiertos: un intervalo de vigencia por fila.
+
+    El portal entrega mil filas si no se le pide otra cosa. Aquí se le pide un límite de
+    cincuenta mil, que sobra para la serie completa, y se ordena por fecha de inicio. Cada
+    fila trae el valor, la unidad y las fechas de inicio y fin de su vigencia. No se
+    expande a días: eso se hace a la vista en el cuaderno.
+    """
+    respuesta = _pedir(TRM, params={"$limit": 50000, "$order": "vigenciadesde ASC"}, timeout=120)
+    tabla = pd.read_csv(io.StringIO(respuesta.text))
+    _comprobar(tabla, ["valor", "unidad", "vigenciadesde", "vigenciahasta"], "trm")
+    if len(tabla) >= 50000 or len(tabla) < 8000:
+        raise ValueError(f"La TRM llegó con {len(tabla)} filas. Revisa el límite de la consulta.")
+    for columna in ["vigenciadesde", "vigenciahasta"]:
+        tabla[columna] = pd.to_datetime(tabla[columna]).dt.strftime("%Y-%m-%d")
+    return tabla[["vigenciadesde", "vigenciahasta", "valor", "unidad"]].reset_index(drop=True)
+
+
 FICHAS = {
     "noticias_falsas": {
         "titulo": "Spanish Fake News Corpus: 1.543 noticias en español, verdaderas y falsas",
@@ -58,5 +89,13 @@ FICHAS = {
         "licencia": "CC BY 4.0. Citar a los autores del corpus.",
         "constructor": construir_noticias_falsas,
         "md5": None,
+    },
+    "trm": {
+        "titulo": "Tasa Representativa del Mercado (TRM): un intervalo de vigencia por fila, desde 1991",
+        "fuente": "Superintendencia Financiera de Colombia, portal datos.gov.co, conjunto 32sa-8pi3",
+        "url": "https://www.datos.gov.co/d/32sa-8pi3",
+        "licencia": "CC BY-SA 4.0. Citar a la Superintendencia Financiera y al portal de datos abiertos.",
+        "constructor": construir_trm,
+        "md5": None,    # la serie crece cada día hábil
     },
 }
