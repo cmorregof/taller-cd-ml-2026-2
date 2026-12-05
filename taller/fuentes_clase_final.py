@@ -100,6 +100,47 @@ def construir_kepler() -> pd.DataFrame:
     return tabla
 
 
+# --------------------------------------------------------------------- Soplos
+CIRCOR = "https://physionet-open.s3.amazonaws.com/circor-heart-sound/1.0.3/"
+
+
+def construir_soplos() -> pd.DataFrame:
+    """CirCor DigiScope 1.0.3: la tabla de los 942 pacientes y sus 3.163 grabaciones.
+
+    La tabla es `training_data.csv` tal como la publica PhysioNet, con una columna más,
+    `grabaciones`, que lista los archivos de audio de cada paciente según el índice
+    RECORDS del conjunto. Los .wav (4.000 muestras por segundo, 449,5 MB en total) quedan
+    sin tocar en `datos/cache/soplos/`. Se usa el depósito público de PhysioNet en
+    Amazon, el mismo de la clase 8.
+    """
+    from .clase05_imagenes import CACHE, en_paralelo
+
+    tabla = pd.read_csv(io.BytesIO(_pedir(CIRCOR + "training_data.csv", timeout=120).content))
+    _comprobar(tabla, ["Patient ID", "Recording locations:", "Age", "Sex", "Height", "Weight",
+                       "Pregnancy status", "Murmur", "Murmur locations", "Most audible location",
+                       "Systolic murmur timing", "Outcome", "Campaign", "Additional ID"], "soplos")
+    registros = [r.split("/")[-1] for r in _pedir(CIRCOR + "RECORDS", timeout=120).text.split()]
+    por_paciente = {}
+    for r in registros:
+        por_paciente.setdefault(int(r.split("_")[0]), []).append(r)
+    tabla["grabaciones"] = tabla["Patient ID"].map(lambda p: "+".join(por_paciente.get(p, [])))
+    if (tabla["grabaciones"] == "").any() or len(registros) != 3163:
+        print(f"   Aviso: {len(registros)} grabaciones en RECORDS; pacientes sin grabación: "
+              f"{(tabla['grabaciones'] == '').sum()}.")
+    carpeta = CACHE / "soplos"
+    carpeta.mkdir(parents=True, exist_ok=True)
+
+    def bajar(nombre):
+        contenido = _pedir(CIRCOR + f"training_data/{nombre}.wav", timeout=120).content
+        if contenido[:4] != b"RIFF":
+            raise ValueError(f"{nombre}.wav no es un WAV")
+        (carpeta / f"{nombre}.wav").write_bytes(contenido)
+
+    pendientes = [r for r in registros if not (carpeta / f"{r}.wav").exists()]
+    en_paralelo(bajar, pendientes, hilos=16, aviso="grabaciones", cada=500)
+    return tabla
+
+
 FICHAS = {
     "noticias_falsas": {
         "titulo": "Spanish Fake News Corpus: 1.543 noticias en español, verdaderas y falsas",
@@ -123,6 +164,15 @@ FICHAS = {
         "url": "https://exoplanetarchive.ipac.caltech.edu/docs/API_kepcandidate_columns.html",
         "licencia": "Datos públicos de la NASA. Citar al NASA Exoplanet Archive y a la misión Kepler.",
         "constructor": construir_kepler,
+        "md5": None,
+    },
+    "soplos": {
+        "titulo": "CirCor DigiScope 1.0.3: 942 pacientes y 3.163 grabaciones de fonocardiograma",
+        "fuente": "Oliveira y otros (2022), PhysioNet, CirCor DigiScope Phonocardiogram Dataset 1.0.3",
+        "url": "https://physionet.org/content/circor-heart-sound/1.0.3/",
+        "documentacion": "https://doi.org/10.1109/JBHI.2021.3137048",
+        "licencia": "Open Data Commons Attribution (ODC-By) 1.0. Citar a los autores y a PhysioNet.",
+        "constructor": construir_soplos,
         "md5": None,
     },
 }
