@@ -62,10 +62,10 @@ Cómo se bajan: & Con el cuaderno de arranque, que está en la carpeta \texttt{p
 Estas son las condiciones que salieron al verificar los datos. Un proyecto que las ignore llega a resultados que no se sostienen.
 \begin{itemize}
     \item El precio interno sigue de cerca al precio externo convertido a pesos: sus cambios mensuales tienen una correlación de 0,92. No es una variable que se mueva sola, y eso cambia lo que significa explicarla.
-    \item El precio externo que trae el Excel es mensual y es un precio ex dock, no la cotización de Nueva York. Los precios de Nueva York están en otra hoja, con los indicadores de la OIC desde 2000. Hay que decidir cómo se cruza cada uno con el precio diario y decirlo.
-    \item El dólar no viene en el archivo. Se cruza con la TRM, que el cuaderno de arranque también descarga.
+    \item El precio externo que trae el Excel es mensual y es un precio ex dock, no la cotización de Nueva York. Los de Nueva York están en otra hoja, desde 2000. Decide cómo los cruzas con el precio diario.
+    \item El dólar no viene en el archivo. El cuaderno de arranque descarga también la TRM.
     \item La serie trae todos los días del calendario, también los domingos, y en uno de cada tres días el precio repite el del día anterior. Una semana no son siete cambios de precio.
-    \item La Federación cambia la dirección del archivo cada mes. El cuaderno de arranque busca el enlace vigente, y por eso conviene congelar el dato el primer día.
+    \item La Federación cambia la dirección del archivo cada mes. Conviene congelar el dato el primer día.
 \end{itemize}
 
 \section{Lo que entregas}
