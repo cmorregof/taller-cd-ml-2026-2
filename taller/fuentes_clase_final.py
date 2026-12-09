@@ -59,6 +59,77 @@ def _comprobar(tabla: pd.DataFrame, esperadas, nombre: str) -> None:
                          f"Columnas que llegaron: {list(tabla.columns)[:30]}. Avísale al profesor.")
 
 
+# ---------------------------------------------------------- El precio del café
+CAFE_PAGINA = "https://federaciondecafeteros.org/wp/estadisticas-cafeteras/"
+CAFE_HOJA_DIARIA = "1. Precio Interno Diario"
+CAFE_HOJA_EXTERNA = "3. Precio Ex_Dock Mensual"
+
+
+def _cafe_excel() -> tuple[bytes, str]:
+    """Busca en la página de estadísticas el enlace vigente del Excel de precios y lo baja.
+
+    La Federación cambia la dirección del archivo cada mes (el nombre lleva el mes), así
+    que el enlace no se puede dejar fijo: se lee de la página.
+    """
+    import re
+
+    pagina = _pedir(CAFE_PAGINA, timeout=120).text
+    enlaces = sorted(set(re.findall(r'https?://[^"\'\s>]*Precios-area-y-produccion[^"\'\s>]*\.xlsx', pagina)))
+    if not enlaces:
+        raise ValueError(f"No encontré el enlace al Excel «Precios, área y producción de café» en {CAFE_PAGINA}. "
+                         "La Federación pudo haber cambiado la página. Avísale al profesor.")
+    if len(enlaces) > 1:
+        print(f"   La página trae {len(enlaces)} enlaces de precios; uso el primero: {enlaces[0]}")
+    print(f"   Excel vigente: {enlaces[0]}", flush=True)
+    return _pedir(enlaces[0], timeout=300).content, enlaces[0]
+
+
+def _cafe_hoja(contenido: bytes, hoja: str, columnas: list[str]) -> pd.DataFrame:
+    """Lee una hoja del Excel de la Federación: los títulos ocupan las primeras filas y la tabla empieza después."""
+    libro = pd.ExcelFile(io.BytesIO(contenido))
+    if hoja not in libro.sheet_names:
+        raise ValueError(f"El Excel de la Federación ya no trae la hoja «{hoja}». Hojas: {libro.sheet_names}")
+    crudo = pd.read_excel(libro, sheet_name=hoja, header=None)
+    fila = next((i for i, f in crudo.iterrows() if str(columnas[0]) in [str(v).strip() for v in f.values]), None)
+    if fila is None:
+        raise ValueError(f"La hoja «{hoja}» cambió: no encuentro el encabezado «{columnas[0]}».")
+    tabla = pd.read_excel(libro, sheet_name=hoja, header=fila)
+    tabla.columns = [str(c).strip() for c in tabla.columns]
+    _comprobar(tabla, columnas, "cafe")
+    return tabla[columnas].dropna(subset=[columnas[0], columnas[1]])
+
+
+def construir_cafe() -> pd.DataFrame:
+    """Precio interno diario del café, de la hoja «1. Precio Interno Diario» del Excel de la Federación.
+
+    Una fila por fecha, tal como viene: precio interno base de compra en pesos por carga de
+    125 kg de café pergamino seco, y desde 2009 el precio de la almendra sana y el
+    incentivo a la calidad, en pesos por kilo. No se quitan fechas repetidas ni se
+    rellenan huecos: eso se decide a la vista en el cuaderno.
+    """
+    contenido, _ = _cafe_excel()
+    tabla = _cafe_hoja(contenido, CAFE_HOJA_DIARIA, ["Fecha", "Precio Interno ($/125 Kg)",
+                                                    "Precio Almendra Sana ($/Kg)", "Incentivo a la Calidad ($/Kg)"])
+    tabla.columns = ["fecha", "precio_interno", "precio_almendra_sana", "incentivo_calidad"]
+    tabla["fecha"] = pd.to_datetime(tabla["fecha"]).dt.strftime("%Y-%m-%d")
+    if len(tabla) < 8000:
+        raise ValueError(f"La hoja diaria trae solo {len(tabla)} filas. Revisa el Excel de la Federación.")
+    return tabla.reset_index(drop=True)
+
+
+def construir_cafe_externo() -> pd.DataFrame:
+    """Precio externo (ex dock) mensual del café colombiano, en centavos de dólar por libra.
+
+    Sale de la hoja «3. Precio Ex_Dock Mensual» del mismo Excel. Es mensual: para cruzarlo
+    con el precio interno diario hay que decidir cómo.
+    """
+    contenido, _ = _cafe_excel()
+    tabla = _cafe_hoja(contenido, CAFE_HOJA_EXTERNA, ["Mes", "Precio externo"])
+    tabla.columns = ["mes", "precio_externo"]
+    tabla["mes"] = pd.to_datetime(tabla["mes"]).dt.strftime("%Y-%m")
+    return tabla.reset_index(drop=True)
+
+
 # ------------------------------------------------------------------ El dólar
 TRM = "https://www.datos.gov.co/resource/32sa-8pi3.csv"
 
@@ -409,6 +480,22 @@ def construir_sismos(minlatitud: float = 4.0, maxlatitud: float = 5.9, minlongit
 
 
 FICHAS = {
+    "cafe": {
+        "titulo": "Precio interno diario del café colombiano, desde 2003",
+        "fuente": "Federación Nacional de Cafeteros, Excel «Precios, área y producción de café», hoja 1. Precio Interno Diario",
+        "url": "https://federaciondecafeteros.org/wp/estadisticas-cafeteras/",
+        "licencia": "Datos públicos de la Federación Nacional de Cafeteros. Citar la fuente.",
+        "constructor": construir_cafe,
+        "md5": None,    # la Federación actualiza el archivo cada mes
+    },
+    "cafe_externo": {
+        "titulo": "Precio externo (ex dock) mensual del café colombiano, desde 1913",
+        "fuente": "Federación Nacional de Cafeteros, Excel «Precios, área y producción de café», hoja 3. Precio Ex_Dock Mensual",
+        "url": "https://federaciondecafeteros.org/wp/estadisticas-cafeteras/",
+        "licencia": "Datos públicos de la Federación Nacional de Cafeteros. Citar la fuente.",
+        "constructor": construir_cafe_externo,
+        "md5": None,
+    },
     "noticias_falsas": {
         "titulo": "Spanish Fake News Corpus: 1.543 noticias en español, verdaderas y falsas",
         "fuente": "Posadas-Durán y colaboradores, Spanish Fake News Corpus, GitHub jpposadas/FakeNewsCorpusSpanish",
