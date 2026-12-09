@@ -5,6 +5,26 @@ Profesor: Carlos Manuel Orrego Franco
 
 Cada clase tiene dos cuadernos. El primero lo resuelve el profesor en vivo. El segundo, su gemelo, lo resuelve cada estudiante con la misma técnica y otros datos. Todos los datos son reales y se descargan de su fuente oficial.
 
+## Proyecto final
+
+Cada estudiante recibe un mundo de datos y lo lleva a producto. El enunciado de cada mundo trae el encargo, los datos, las tres preguntas, las trampas, las entregas y la rúbrica. El cuaderno de arranque trae el dato descargado y probado, un primer vistazo, la partición y la línea base.
+
+- **Primera entrega:** sábado 12 de diciembre, al cierre de la clase.
+- **Parcial escrito:** lunes 14 de diciembre.
+- **Segunda entrega y sustentación:** martes 15 de diciembre.
+
+| # | Mundo | Tipo de dato | Enunciado | Cuaderno |
+|---|---|---|---|---|
+| 1 | **El precio del café** | Serie de tiempo | [Enunciado (PDF)](documentos/proyecto_final/Enunciado_01_el_precio_del_cafe.pdf) | [Cuaderno de arranque](proyectos/final/p01_el_precio_del_cafe.ipynb) [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cmorregof/taller-cd-ml-2026-2/blob/main/proyectos/final/p01_el_precio_del_cafe.ipynb) |
+| 2 | **El dólar** | Serie de tiempo | [Enunciado (PDF)](documentos/proyecto_final/Enunciado_02_el_dolar.pdf) | [Cuaderno de arranque](proyectos/final/p02_el_dolar.ipynb) [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cmorregof/taller-cd-ml-2026-2/blob/main/proyectos/final/p02_el_dolar.ipynb) |
+| 4 | **Exoplanetas** | Tabla astronómica | [Enunciado (PDF)](documentos/proyecto_final/Enunciado_04_exoplanetas.pdf) | [Cuaderno de arranque](proyectos/final/p04_exoplanetas.ipynb) [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cmorregof/taller-cd-ml-2026-2/blob/main/proyectos/final/p04_exoplanetas.ipynb) |
+| 5 | **Radiografías** | Imágenes médicas | [Enunciado (PDF)](documentos/proyecto_final/Enunciado_05_radiografias.pdf) | [Cuaderno de arranque](proyectos/final/p05_radiografias.ipynb) [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cmorregof/taller-cd-ml-2026-2/blob/main/proyectos/final/p05_radiografias.ipynb) |
+| 6 | **Noticias falsas** | Texto | [Enunciado (PDF)](documentos/proyecto_final/Enunciado_06_noticias_falsas.pdf) | [Cuaderno de arranque](proyectos/final/p06_noticias_falsas.ipynb) [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cmorregof/taller-cd-ml-2026-2/blob/main/proyectos/final/p06_noticias_falsas.ipynb) |
+| 7 | **Soplos** | Audio médico | [Enunciado (PDF)](documentos/proyecto_final/Enunciado_07_soplos.pdf) | [Cuaderno de arranque](proyectos/final/p07_soplos.ipynb) [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cmorregof/taller-cd-ml-2026-2/blob/main/proyectos/final/p07_soplos.ipynb) |
+| 8 | **Variantes** | Vigilancia genómica | [Enunciado (PDF)](documentos/proyecto_final/Enunciado_08_variantes.pdf) | [Cuaderno de arranque](proyectos/final/p08_variantes.ipynb) [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cmorregof/taller-cd-ml-2026-2/blob/main/proyectos/final/p08_variantes.ipynb) |
+| 9 | **Ajedrez** | Secuencias | [Enunciado (PDF)](documentos/proyecto_final/Enunciado_09_ajedrez.pdf) | [Cuaderno de arranque](proyectos/final/p09_ajedrez.ipynb) [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cmorregof/taller-cd-ml-2026-2/blob/main/proyectos/final/p09_ajedrez.ipynb) |
+| 10 | **Sismos** | Eventos en el espacio y el tiempo | [Enunciado (PDF)](documentos/proyecto_final/Enunciado_10_sismos.pdf) | [Cuaderno de arranque](proyectos/final/p10_sismos.ipynb) [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cmorregof/taller-cd-ml-2026-2/blob/main/proyectos/final/p10_sismos.ipynb) |
+
 ## Hoy, sábado 28 de noviembre
 
 1. **El Mundial de Qatar**, en vivo. Cuánto vale un remate: un modelo de goles esperados con los datos abiertos de StatsBomb, un catálogo de modelos que se puede ampliar y una decisión de fichajes.
