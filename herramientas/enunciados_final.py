@@ -120,6 +120,21 @@ Comunicación & 10 & Respetas los 12 minutos y las gráficas se leen solas.\\
 """
 
 MUNDOS = [
+    dict(n=1, archivo="el_precio_del_cafe", titulo="El precio del café", tipo="Serie de tiempo",
+         encargo=r"Una caficultora de Chinchiná tiene la cosecha lista y puede venderla hoy en la cooperativa o guardarla unos días. Cada día de espera cuesta bodega y riesgo. Quiere saber si vale la pena esperar y cuánto puede perder si se equivoca.",
+         fuente=r"Federación Nacional de Cafeteros, archivo de Excel «Precios, área y producción de café» (\url{https://federaciondecafeteros.org/wp/estadisticas-cafeteras/}).",
+         fila=r"Un día, con el precio interno de referencia en pesos por carga de 125 kg de café pergamino seco.",
+         tamano=r"Serie diaria desde el 2 de enero de 2003, en la hoja «1. Precio Interno Diario».",
+         licencia=r"Datos públicos de la Federación. Se cita la fuente.",
+         descarga=r'descargar("cafe")',
+         predecir=r"¿Cuánto valdrá la carga la próxima semana?",
+         explicar=r"¿Cuánto lo mueve el dólar y cuánto el precio externo del café?",
+         decidir=r"Con la cosecha lista, ¿vende hoy o espera?",
+         trampas=[r"El precio interno se calcula con el precio del café en Nueva York y con el dólar. No es una variable que se mueva sola, y eso cambia lo que significa explicarla.",
+                  r"El Excel trae el precio externo en hojas aparte y con otra frecuencia. Hay que decidir cómo se cruza con el precio diario y decirlo.",
+                  r"El dólar no viene en el archivo. Se cruza con la TRM, que el cuaderno de arranque también descarga.",
+                  r"La serie incluye sábados y no tiene domingos ni festivos. Una semana no son siempre siete filas.",
+                  r"La Federación cambia la dirección del archivo cada mes. El cuaderno de arranque busca el enlace vigente, y por eso conviene congelar el dato el primer día."]),
     dict(n=2, archivo="el_dolar", titulo="El dólar", tipo="Serie de tiempo",
          encargo=r"Una empresa de Manizales importa maquinaria y debe pagar una factura en dólares dentro de tres meses. La gerente financiera quiere saber si cubre el pago hoy o si espera, y quiere la respuesta con números.",
          fuente=r"Tasa Representativa del Mercado, portal de datos abiertos del Estado, conjunto \texttt{32sa-8pi3} (\url{https://www.datos.gov.co/d/32sa-8pi3}).",
