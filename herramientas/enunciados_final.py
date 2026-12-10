@@ -28,8 +28,8 @@ PREAMBULO = r"""\documentclass[11pt,letterpaper]{article}
 \usepackage{titlesec}
 \usepackage{setspace}
 \geometry{letterpaper,left=2.2cm,right=2.2cm,top=1.7cm,bottom=1.8cm}
-\setstretch{1.04}
-\setlength{\parskip}{0.45em}
+\setstretch{1.02}
+\setlength{\parskip}{0.4em}
 \setlength{\parindent}{0pt}
 \hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
 \titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
@@ -64,7 +64,7 @@ Fuente: & @FUENTE@\\
 Qué es una fila: & @FILA@\\
 Tamaño: & @TAMANO@\\
 Licencia: & @LICENCIA@\\
-Cómo se bajan: & Con el cuaderno de arranque, que está en la carpeta \texttt{proyectos/final} del repositorio del curso. La primera celda de datos es \texttt{@DESCARGA@}.\\
+Cómo se bajan: & Con el cuaderno de arranque \texttt{proyectos/final/@CUADERNO@.ipynb} del repositorio del curso, \url{https://github.com/cmorregof/taller-cd-ml-2026-2}. El README tiene el botón para abrirlo en Colab. La primera celda de datos es \texttt{@DESCARGA@}.\\
 \end{tabularx}
 
 \section{Las tres preguntas}
@@ -198,7 +198,7 @@ MUNDOS = [
          predecir=r"¿Verdadera o falsa?",
          explicar=r"¿El modelo aprende el estilo o aprende el tema?",
          decidir=r"¿Bloqueas, etiquetas o mandas a un verificador?",
-         trampas=[r"El medio y el enlace delatan la respuesta, porque hay medios que solo publican noticias falsas. Hay que excluir las columnas \texttt{Source} y \texttt{Link}.",
+         trampas=[r"El medio y el enlace delatan la respuesta, porque hay medios que solo publican noticias falsas. Hay que excluir las columnas \texttt{source} y \texttt{link}.",
                   r"El espejo del corpus en Hugging Face trae solo 572 noticias. Se usa el repositorio original.",
                   r"El archivo de prueba trae temas que no aparecen en el de entrenamiento. Conviene medir el acierto por tema antes de creerle al promedio."]),
     dict(n=7, archivo="soplos", titulo="Soplos", tipo="Audio médico",
@@ -266,6 +266,7 @@ def escribir(mundo):
     for clave, valor in {"TITULO": mundo["titulo"], "TIPO": mundo["tipo"], "ENCARGO": mundo["encargo"],
                          "FUENTE": mundo["fuente"], "FILA": mundo["fila"], "TAMANO": mundo["tamano"],
                          "LICENCIA": mundo["licencia"], "DESCARGA": mundo["descarga"],
+                         "CUADERNO": f"p{mundo['n']:02d}\\_{mundo['archivo']}".replace("_", "\\_").replace("\\\\_", "\\_"),
                          "PREDECIR": mundo["predecir"], "EXPLICAR": mundo["explicar"],
                          "DECIDIR": mundo["decidir"], "TRAMPAS": trampas}.items():
         texto = texto.replace(f"@{clave}@", valor)
