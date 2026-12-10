@@ -10,7 +10,7 @@ Cada clase tiene dos cuadernos. El primero lo resuelve el profesor en vivo. El s
 Cada estudiante recibe un mundo de datos y lo lleva a producto. El enunciado de cada mundo trae el encargo, los datos, las tres preguntas, las trampas, las entregas y la rúbrica. El cuaderno de arranque trae el dato descargado y probado, un primer vistazo, la partición y la línea base.
 
 - **Primera entrega:** sábado 12 de diciembre, al cierre de la clase. Vale la cuarta parte de la nota del proyecto.
-- **Segunda entrega y sustentación:** martes 15 de diciembre.
+- **Segunda entrega y sustentación:** martes 15 de diciembre. Cada estudiante sustenta frente a todo el grupo, con diapositivas y con su tablero en Streamlit abierto en vivo. Son 12 minutos de exposición y 8 de preguntas.
 - **Cómo se entrega:** en la tarea de Classroom, con el enlace de tu repositorio de GitHub.
 - **El tablero:** hay una [plantilla en Streamlit](proyectos/final/plantilla_tablero) con las instrucciones para adaptarla y desplegarla.
 
