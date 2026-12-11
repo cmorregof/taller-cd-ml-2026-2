@@ -9,7 +9,7 @@ viajan en dos partes:
 
 `imagenes(nombre)` devuelve esa carpeta. Si la carpeta no existe (porque la fuente
 se cayó y la tabla salió del respaldo), la arma desde `respaldo/<nombre>_imagenes.zip`,
-o la baja antes de la copia del profesor en Google Drive si la ficha la trae.
+o la baja antes de la copia del profesor en Google Drive o en GitHub si la ficha la trae.
 
 Este módulo no importa `torch`: la red neuronal se carga en el cuaderno, a la vista.
 """
@@ -189,6 +189,10 @@ def imagenes(nombre: str, archivos=None) -> Path:
             if ficha.get("respaldo_drive_imagenes"):
                 print(f"[{nombre}] Bajo las fotos de la copia del profesor en Google Drive.")
                 _bajar_zip_drive(ficha["respaldo_drive_imagenes"], copia, ficha.get("sha256_imagenes"))
+            elif ficha.get("respaldo_url_imagenes"):
+                from .datos import _bajar_url
+                print(f"[{nombre}] Bajo las fotos de la copia del profesor en GitHub (puede tardar un par de minutos).")
+                _bajar_url(ficha["respaldo_url_imagenes"], copia, ficha.get("sha256_imagenes"), firma=b"PK")
         if copia.exists():
             print(f"[{nombre}] Faltan fotos en la caché. Las saco de la copia de respaldo.")
             carpeta.mkdir(parents=True, exist_ok=True)
@@ -237,7 +241,7 @@ def empacar_respaldo(nombre: str) -> Path:
     carpeta = CACHE / nombre
     destino = RESPALDO / f"{nombre}_imagenes.zip"
     with zipfile.ZipFile(destino, "w", zipfile.ZIP_STORED) as archivo:
-        for foto in sorted(f for f in carpeta.rglob("*") if f.suffix.lower() in (".jpg", ".png")):
+        for foto in sorted(f for f in carpeta.rglob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".png")):
             archivo.write(foto, foto.relative_to(carpeta).as_posix())
     return destino
 
