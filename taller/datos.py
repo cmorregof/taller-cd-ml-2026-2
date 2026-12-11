@@ -11,9 +11,9 @@ La función busca el dato en tres lugares, en este orden:
 2. La fuente oficial, que es el camino normal.
 3. La carpeta `respaldo/`, donde el profesor deja una copia para el salón
    cuando la fuente oficial se cae.
-4. Una copia en línea del profesor (Google Drive), si la ficha del dato la
-   tiene. Sirve en Colab cuando la fuente oficial no atiende a los
-   servidores de Google, como pasa con el DANE.
+4. Una copia en línea del profesor (Google Drive o un Release de GitHub), si
+   la ficha del dato la tiene. Sirve en Colab cuando la fuente oficial no
+   atiende a los servidores de Google, como pasa con el DANE y con Mendeley.
 
 Cada descarga deja un registro de procedencia (fecha, filas y MD5) en
 `datos/cache/procedencia.json`.
@@ -114,6 +114,30 @@ def _bajar_respaldo(identificador: str, destino: Path) -> bool:
         return False
 
 
+def _bajar_url(url: str, destino: Path, sha256: str | None = None, firma: bytes = b"") -> bool:
+    """Baja una copia del profesor publicada en una dirección directa (un Release de GitHub).
+
+    Solo la guarda si empieza con `firma` y, cuando se da `sha256`, si tiene esa huella.
+    Devuelve True si quedó guardada.
+    """
+    import requests
+
+    try:
+        respuesta = requests.get(url, timeout=600)
+        respuesta.raise_for_status()
+        contenido = respuesta.content
+        if firma and not contenido.startswith(firma):
+            return False
+        if sha256 and hashlib.sha256(contenido).hexdigest() != sha256:
+            print(f"   Aviso: la copia de {url} no tiene la huella SHA-256 esperada. No la uso.")
+            return False
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_bytes(contenido)
+        return True
+    except Exception:
+        return False
+
+
 def procedencia() -> dict:
     """Devuelve el registro de lo descargado en esta sesión."""
     archivo = CACHE / "procedencia.json"
@@ -153,6 +177,9 @@ def descargar(nombre: str, forzar: bool = False, **opciones) -> pd.DataFrame:
         if not en_respaldo.exists() and copia:
             print(f"[{nombre}] Bajo la copia del profesor desde Google Drive.")
             _bajar_respaldo(copia, en_respaldo)
+        if not en_respaldo.exists() and ficha.get("respaldo_url") and not opciones:
+            print(f"[{nombre}] Bajo la copia del profesor desde GitHub.")
+            _bajar_url(ficha["respaldo_url"], en_respaldo, ficha.get("sha256_respaldo"), firma=b"\x1f\x8b")
         if not en_respaldo.exists():
             raise RuntimeError(
                 f"No pude descargar «{nombre}» de {ficha['fuente']} y no hay copia en la "

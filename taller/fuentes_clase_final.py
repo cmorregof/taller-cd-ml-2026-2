@@ -234,6 +234,7 @@ def construir_kepler() -> pd.DataFrame:
 # --------------------------------------------------------------- Radiografías
 RADIOGRAFIAS_API = "https://data.mendeley.com/public-api/datasets/rscbjbr9sj/files?folder_id=root&version=2"
 RADIOGRAFIAS_ZIP = "ChestXRay2017.zip"
+RELEASE_RADIOGRAFIAS = "https://github.com/cmorregof/taller-cd-ml-2026-2/releases/download/datos-radiografias"
 
 
 def _paciente_radiografia(nombre: str, clase: str) -> str:
@@ -540,6 +541,14 @@ FICHAS = {
         "licencia": "CC BY 4.0. Citar a los autores.",
         "constructor": construir_radiografias,
         "md5": None,
+        # Mendeley le niega a Colab la lectura del ZIP (error 403), aunque le responde el
+        # listado. Copia del profesor en un Release del repositorio: la tabla y las 5.856
+        # placas ya reducidas, armadas con este mismo constructor desde un computador
+        # donde Mendeley sí responde.
+        "respaldo_url": f"{RELEASE_RADIOGRAFIAS}/radiografias.csv.gz",
+        "sha256_respaldo": "408998282bbc546e68229000b28279ff0572f29056df24ae5f45586718c92c27",
+        "respaldo_url_imagenes": f"{RELEASE_RADIOGRAFIAS}/radiografias_imagenes.zip",
+        "sha256_imagenes": "cc5830b0b85f056c31f99dc8887e586649f5670090c6830a5a2b2d69751355f0",
     },
     "soplos": {
         "titulo": "CirCor DigiScope 1.0.3: 942 pacientes y 3.163 grabaciones de fonocardiograma",
