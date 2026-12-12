@@ -1,0 +1,131 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,enumitem,xcolor,titlesec,setspace,microtype}
+\usepackage[top=1.9cm,bottom=1.8cm,left=2cm,right=2cm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!50!black,linkcolor=black]{hyperref}
+\definecolor{acento}{HTML}{1F4E79}
+\titleformat{\section}{\large\bfseries\color{acento}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\setstretch{1.0}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\tf}{tf}
+\DeclareMathOperator{\df}{df}
+\DeclareMathOperator{\idf}{idf}
+\DeclareMathOperator{\PMI}{PMI}
+\begin{document}
+
+{\color{acento}\LARGE\bfseries Radiografías: la formulación matemática}\\[0.2em]
+{\small Taller en Ciencia de Datos y Aprendizaje Automático, 2026-II \textbullet{} Complemento del enunciado del mundo 5 \textbullet{} Para Jabes}
+
+\vspace{0.3em}
+Tu clasificador nunca ve una placa. Ve 512 números que una red neuronal calculó a partir de ella. Esta nota formaliza ese paso, los modelos que van encima y las medidas con que se juzgan. Todas las cifras salen de tus datos, con la partición por defecto del cuaderno de arranque.
+
+\section{La placa como objeto matemático}
+Una imagen en escala de grises es una matriz de intensidades, $I\in[0,255]^{h\times w}$. Para entrar a la red se lleva a $224\times224$ píxeles y se repite en tres canales, así que cada placa es un tensor $x\in\R^{3\times224\times224}$ con $150.528$ números. El conjunto es $\mathcal{D}=\{(x_i,y_i)\}_{i=1}^{N}$, con $y_i=1$ si hay neumonía. Tienes $N=5.856$ placas de $3.118$ pacientes, y el 73\,\% es de neumonía.
+
+Los píxeles crudos son malas variables por dos razones. Hay $150.528$ por placa y menos de seis mil placas, que es otra vez el caso $p\gg N$. Además, un píxel no significa nada por sí solo, porque basta que el niño quede dos centímetros más a la derecha para que todos cambien de valor. Hace falta una representación que resuma formas y texturas y que tolere esos desplazamientos.
+
+\section{La red como extractor de variables}
+Una red convolucional construye esa representación por capas. Cada capa aplica filtros pequeños que recorren la imagen, seguidos de una función no lineal:
+\[
+(K\ast z)_{c}(u,v)=\sum_{c'}\sum_{a,b}K_{c,c'}(a,b)\,z_{c'}(u+a,v+b),\qquad \operatorname{ReLU}(t)=\max(0,t).
+\]
+El mismo filtro $K$ se usa en todas las posiciones. Por eso la red tiene pocos parámetros para el tamaño de su entrada y responde igual a un patrón esté donde esté. Las primeras capas detectan bordes, y las últimas, combinaciones de formas.
+
+ResNet18 (He y cols., 2016) apila 18 capas organizadas en \textbf{bloques residuales}. Cada bloque calcula una corrección $F(z)$ y la suma a su entrada, $z_{\ell+1}=\operatorname{ReLU}\bigl(z_\ell+F(z_\ell)\bigr)$. Esa suma deja pasar el gradiente sin atenuarse y permitió entrenar redes profundas. Al final, un \textbf{promedio global} reduce cada uno de los 512 mapas de la última capa a un solo número:
+\[
+\phi(x)\in\R^{512},\qquad \phi_k(x)=\frac{1}{49}\sum_{u=1}^{7}\sum_{v=1}^{7}z^{(L)}_{k}(u,v)\ \ge 0 .
+\]
+\textbf{Aprendizaje por transferencia.} Los pesos de la red se estimaron en ImageNet, una colección de 1,28 millones de fotos de mil categorías de objetos (Deng y cols., 2009). Ninguna es una radiografía. Aun así, las capas de una red entrenada en fotos generales sirven para otras tareas (Yosinski y cols., 2014). En tu proyecto la red queda fija y $\phi$ es una función conocida. Lo único que se estima con tus datos es el clasificador que va encima de la matriz
+\[
+\Phi\in\R^{N\times512},\qquad \Phi_{i\cdot}=\phi(x_i).
+\]
+Esa matriz es densa, pues solo el 1,3\,\% de sus entradas vale cero, y no se deja resumir en pocas dimensiones. Hacen falta 147 componentes principales para conservar el 90\,\% de su varianza, y las dos primeras conservan el 19,7\,\%.
+
+\section{Los modelos sobre $\Phi$ y cómo se juzgan}
+Con 3.790 placas de entrenamiento y 512 variables ya no estás en $p\gg N$, pero las clases siguen siendo casi separables. Convienen modelos con una penalización que se pueda graduar.
+
+\textbf{Regresión logística.} Modela $P(y=1\mid x)=\sigma\bigl(w^{\top}\phi(x)+b\bigr)$, con $\sigma(t)=1/(1+e^{-t})$, y estima los pesos minimizando la pérdida logística más $\frac{1}{2C}\lVert w\rVert_2^2$. Es una frontera lineal en el espacio de la red, que ya es una transformación muy no lineal de la placa.
+\textbf{Máquina de vectores de soporte.} Con el núcleo gaussiano $k(\phi,\phi')=\exp(-\gamma\lVert\phi-\phi'\rVert^2)$ permite fronteras curvas en ese mismo espacio.
+\textbf{Bosque aleatorio.} Promedia árboles que cortan una variable a la vez (Breiman, 2001). En una matriz densa donde la señal está repartida entre muchas variables correlacionadas, cada corte aprovecha poco.
+
+\textbf{Las medidas.} Un clasificador produce un puntaje $s(x)$ y dice «neumonía» cuando $s(x)\ge t$. Para cada umbral $t$,
+\[
+\text{sensibilidad}(t)=P\bigl(s\ge t\mid y=1\bigr),\qquad \text{especificidad}(t)=P\bigl(s<t\mid y=0\bigr),
+\]
+y la \textbf{exactitud balanceada} es su promedio. La curva ROC recorre todos los umbrales, y su área tiene una lectura directa (Fawcett, 2006):
+\[
+\mathrm{AUC}=P\bigl(s(X^{+})>s(X^{-})\bigr),
+\]
+la probabilidad de que una placa con neumonía tomada al azar reciba más puntaje que una normal tomada al azar. El AUC mide si el modelo \emph{ordena} bien y no depende del umbral. La sensibilidad y la especificidad miden si además el umbral está bien puesto. La diferencia entre las dos cosas es la clave de tus resultados.
+
+\section{Lo que dicen tus datos}
+Todos los modelos se entrenaron con las 3.790 placas de entrenamiento, con umbral 0,5 y sin ajuste fino. La validación tiene 985 placas y la prueba es la de los autores, con 624.
+
+\begin{center}
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & Validación & \multicolumn{4}{c}{Prueba}\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-6}
+Modelo & Exact. bal. & Sensibilidad & Especificidad & Exact. bal. & AUC\\
+\midrule
+Línea base: regla del brillo medio & 58,1 & 16,7 & 75,2 & 45,9 & \\
+Bosque aleatorio, 500 árboles & 93,7 & 99,0 & 42,3 & 70,6 & 0,939\\
+Logística, $C=1$ & 96,6 & 99,0 & 48,3 & 73,6 & 0,943\\
+Logística sobre 20 componentes principales & 95,2 & 98,5 & 50,0 & 74,2 & 0,938\\
+Logística, $C=0{,}01$ & 96,8 & 99,0 & 54,3 & 76,6 & 0,957\\
+Vectores de soporte, núcleo gaussiano & 97,2 & 99,5 & 55,1 & 77,3 & 0,952\\
+15 vecinos más cercanos & 94,9 & 97,7 & 57,3 & 77,5 & 0,939\\
+Logística, $C=0{,}01$, clases con igual peso & 97,1 & 98,5 & 63,7 & 81,1 & 0,958\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Porcentajes, salvo el AUC. «Exact. bal.» es la exactitud balanceada. La prueba tiene 390 placas con neumonía y 234 normales.}
+\end{center}
+
+\textbf{Qué modelo.} En validación, la logística y la máquina de vectores de soporte quedan arriba y a menos de un punto entre sí. El bosque queda tres puntos por debajo en validación y es el último en prueba, como anticipa la forma de $\Phi$. La elección razonable es la logística con penalización fuerte, que además entrega probabilidades. Dar el mismo peso a las dos clases ayuda en prueba.
+
+\textbf{Qué pasa entre validación y prueba.} Todos los modelos pierden entre 16 y 23 puntos de exactitud balanceada. La pérdida está en un solo lugar. La sensibilidad se mantiene sobre el 97\,\% y la especificidad cae a valores entre 42\,\% y 64\,\%. El AUC, en cambio, sigue entre 0,94 y 0,96. El modelo todavía ordena bien las placas, pero el umbral 0,5 quedó mal puesto para las normales de la prueba. Con la logística de $C=0{,}01$, la probabilidad mediana que recibe una placa normal es 0,026 en validación y 0,432 en prueba.
+
+\textbf{No es solo la proporción de clases.} La neumonía es el 71,4\,\% del entrenamiento y el 62,5\,\% de la prueba. Si lo único distinto fuera esa proporción, bastaría corregir el logaritmo de la razón de probabilidades (Saerens y cols., 2002):
+\[
+\operatorname{logit}p'(x)=\operatorname{logit}p(x)+\ln\frac{\pi'}{1-\pi'}-\ln\frac{\pi}{1-\pi}=\operatorname{logit}p(x)-0{,}40 ,
+\]
+que equivale a subir el umbral de 0,50 a 0,60. Con ese umbral la especificidad en prueba pasa de 54,3\,\% a 59,4\,\%. La corrección explica una parte pequeña. Lo que cambió son las placas normales mismas, que en la prueba se parecen menos a las del entrenamiento. Los datos no dicen por qué, pues las dos particiones vienen del mismo hospital y las armaron los autores. Es el mismo tipo de caída que la literatura documenta cuando un modelo de neumonía se evalúa con placas de otro origen (Zech y cols., 2018), y es evidencia directa para tu pregunta «Decidir».
+
+\textbf{El umbral es una decisión.} Si un falso negativo cuesta $c_{\mathrm{FN}}$ y un falso positivo cuesta $c_{\mathrm{FP}}$, y las probabilidades están bien calibradas, la regla que minimiza el costo esperado es decir «neumonía» cuando $p(x)\ge c_{\mathrm{FP}}/(c_{\mathrm{FP}}+c_{\mathrm{FN}})$. Tus probabilidades no están calibradas en la prueba, así que esa fórmula no se puede aplicar a ciegas. Como diagnóstico, con umbral 0,95 la misma logística daría 91,8\,\% de sensibilidad y 87,2\,\% de especificidad en prueba. Ese número no es un resultado tuyo, porque el umbral se habría escogido mirando la prueba. Sirve para mostrar cuánto se gana si el umbral se recalibra con placas del lugar donde se va a usar el modelo.
+
+\textbf{La calibración, medida.} Un modelo está calibrado si entre las placas a las que asigna probabilidad $p$ hay una fracción $p$ con neumonía. La puntuación de Brier, $\frac{1}{n}\sum_i\bigl(p(x_i)-y_i\bigr)^2$, resume ese ajuste, y vale 0,019 en validación y 0,136 en prueba. El detalle es más elocuente. Entre las placas con probabilidad de 0,5 a 0,9, el 84\,\% tiene neumonía en validación (55 placas) y solo el 21\,\% en prueba (80 placas). En la prueba, una probabilidad de 0,7 no significa lo que significaba en la validación. Una recalibración estándar ajusta una logística de un solo predictor sobre el puntaje, $p'(x)=\sigma\bigl(a\,s(x)+b\bigr)$, con datos del lugar donde se va a usar el modelo.
+
+\textbf{Los pacientes y la independencia.} Las fórmulas de error estándar suponen observaciones independientes, y dos placas del mismo niño no lo son. En tu entrenamiento y validación hay 4.775 placas de 2.691 pacientes, a razón de 1,77 placas por paciente. Por eso la validación se hace por grupos, de modo que todas las placas de un paciente caigan en el mismo pliegue. En tus datos el efecto resulta pequeño. Con cinco pliegues al azar la logística da 96,6\,\% de exactitud balanceada, y con cinco pliegues por paciente da 96,8\,\%. La fuga entre placas de un mismo niño no infla el resultado en este caso. La partición por paciente sigue siendo la correcta, porque esa conclusión solo se conoce después de medirla.
+
+\textbf{La incertidumbre.} La prueba tiene 234 placas normales. El error estándar de una especificidad cercana al 55\,\% es entonces $\sqrt{0{,}55\cdot0{,}45/234}\approx3{,}3$ puntos. Las diferencias entre la logística, los vectores de soporte y los vecinos caben en ese margen. La desventaja del bosque y la ventaja de igualar los pesos de las clases son mayores que él.
+
+\vspace{-0.2em}
+\section*{\normalsize\color{acento}Referencias}
+\vspace{-0.3em}
+{\footnotesize\setlength{\parskip}{0.15em}
+Breiman, L. (2001). Random forests. \emph{Machine Learning}, 45(1), 5--32.
+
+Deng, J., Dong, W., Socher, R., Li, L.-J., Li, K. y Fei-Fei, L. (2009). ImageNet: a large-scale hierarchical image database. \emph{IEEE Conference on Computer Vision and Pattern Recognition}, 248--255.
+
+Fawcett, T. (2006). An introduction to ROC analysis. \emph{Pattern Recognition Letters}, 27(8), 861--874.
+
+He, K., Zhang, X., Ren, S. y Sun, J. (2016). Deep residual learning for image recognition. \emph{IEEE Conference on Computer Vision and Pattern Recognition}, 770--778.
+
+Kermany, D. S., Goldbaum, M., Cai, W. y cols. (2018). Identifying medical diagnoses and treatable diseases by image-based deep learning. \emph{Cell}, 172(5), 1122--1131.
+
+Saerens, M., Latinne, P. y Decaestecker, C. (2002). Adjusting the outputs of a classifier to new a priori probabilities: a simple procedure. \emph{Neural Computation}, 14(1), 21--41.
+
+Yosinski, J., Clune, J., Bengio, Y. y Lipson, H. (2014). How transferable are features in deep neural networks? \emph{Advances in Neural Information Processing Systems}, 27.
+
+Zech, J. R., Badgeley, M. A., Liu, M., Costa, A. B., Titano, J. J. y Oermann, E. K. (2018). Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: a cross-sectional study. \emph{PLoS Medicine}, 15(11), e1002683.
+}
+\end{document}

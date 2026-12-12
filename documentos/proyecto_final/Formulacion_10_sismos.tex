@@ -1,0 +1,136 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,enumitem,xcolor,titlesec,setspace,microtype}
+\usepackage[top=1.9cm,bottom=1.8cm,left=2cm,right=2cm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!50!black,linkcolor=black]{hyperref}
+\definecolor{acento}{HTML}{1F4E79}
+\titleformat{\section}{\large\bfseries\color{acento}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\setstretch{1.0}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\tf}{tf}
+\DeclareMathOperator{\df}{df}
+\DeclareMathOperator{\idf}{idf}
+\DeclareMathOperator{\PMI}{PMI}
+\begin{document}
+
+{\color{acento}\LARGE\bfseries Sismos: la formulación matemática}\\[0.2em]
+{\small Taller en Ciencia de Datos y Aprendizaje Automático, 2026-II \textbullet{} Complemento del enunciado del mundo 10 \textbullet{} Para Maximiliam}
+
+\vspace{0.3em}
+Tu proyecto responde cuántos sismos habrá y renuncia a decir cuándo. Esa renuncia tiene una justificación matemática, y esta nota la reúne con la de los modelos de conteo que comparas. Las cifras salen de tu catálogo congelado y de tu módulo \texttt{sismos.py}, con la caja base y sus opciones por defecto.
+
+\section{El catálogo como proceso puntual}
+Un catálogo sísmico es una realización de un \textbf{proceso puntual marcado}. Cada sismo es un punto en el tiempo con sus marcas, $\{(t_i,\ \text{lat}_i,\ \text{lon}_i,\ h_i,\ m_i)\}_{i=1}^{n}$, donde $h_i$ es la profundidad y $m_i$ la magnitud. Tu caja base tiene $n=288$ sismos entre 1935 y 2026, y 173 de ellos tienen magnitud 4 o más. El \textbf{proceso de conteo} $N(t)$ cuenta los sismos ocurridos hasta el instante $t$. Tu variable de trabajo es el conteo anual
+\[
+Y_a=N(a+1)-N(a),\qquad a=1973,\dots,2025,
+\]
+que da una serie de 53 observaciones. Ese tamaño condiciona todo lo demás, porque con 53 datos solo se pueden estimar modelos de uno o dos parámetros.
+
+\section{El proceso de Poisson: cuántos sí, cuándo no}
+El modelo de referencia es el \textbf{proceso de Poisson homogéneo} de tasa $\lambda$. Lo definen dos propiedades. Los conteos en intervalos disjuntos son independientes, y el conteo en un intervalo de longitud $\tau$ cumple
+\[
+P\bigl(N(t+\tau)-N(t)=k\bigr)=e^{-\lambda\tau}\frac{(\lambda\tau)^{k}}{k!},\qquad \mathbb{E}=\operatorname{Var}=\lambda\tau .
+\]
+De ahí se deduce que el tiempo de espera $W$ entre dos sismos consecutivos es exponencial, $P(W>w)=e^{-\lambda w}$, y la exponencial es la única distribución continua \textbf{sin memoria}:
+\[
+P(W>s+w\mid W>s)=\frac{e^{-\lambda(s+w)}}{e^{-\lambda s}}=P(W>w).
+\]
+Haber esperado $s$ años no cambia la distribución de lo que falta. Por eso el modelo permite estimar bien la tasa y no permite anticipar la fecha. Las dos cantidades que usa tu memo salen de la misma tasa:
+\[
+P\bigl(\text{al menos un sismo en }H\text{ años}\bigr)=1-e^{-\lambda H},\qquad \text{periodo de retorno}=\frac{1}{\lambda}.
+\]
+\textbf{Qué tan bien se cumple en tus datos.} Entre los sismos principales de magnitud 4,5 o más desde 1973 hay 71 esperas, con media de 257,9 días y coeficiente de variación 1,05. Una exponencial tiene coeficiente de variación 1. La prueba de Kolmogorov y Smirnov contra la exponencial da un valor $p$ de 0,97, así que los datos no la contradicen. El conteo anual de esos mismos sismos tiene media 1,36 y varianza 1,35, como pide una Poisson.
+
+\section{Réplicas y sobredispersión}
+El supuesto de independencia falla con las réplicas, porque un sismo grande dispara otros cerca de él en el espacio y en el tiempo. El método de Gardner y Knopoff (1974) las separa. Recorre el catálogo de mayor a menor magnitud y asigna a cada sismo una ventana de distancia $L(m)$ y de tiempo $T(m)$ que crecen con la magnitud. Los sismos menores que caen dentro de la ventana se marcan como dependientes. En tu caja quedan 134 sismos principales de los 288.
+
+Si las réplicas se dejan, como hace tu conteo por defecto, la varianza supera a la media. En tu entrenamiento (1973 a 2010) el conteo anual de magnitud 4 o más tiene media 2,50 y varianza 3,66, de modo que el índice de dispersión es
+\[
+\hat{\varphi}=\frac{s^{2}}{\bar{y}}=\frac{3{,}66}{2{,}50}=1{,}46 .
+\]
+La \textbf{Binomial Negativa} conserva la media $\mu$ y admite esa varianza mayor, $\operatorname{Var}(Y)=\varphi\mu$. Surge como una Poisson cuya tasa varía de un año a otro según una distribución Gamma (Cameron y Trivedi, 2013). Tus intervalos de predicción la usan, y por eso son más anchos que los de una Poisson.
+
+\section{Magnitudes: la ley de Gutenberg y Richter}
+Las magnitudes siguen la relación $\log_{10}N(\ge m)=a-bm$ (Gutenberg y Richter, 1944). Equivale a decir que, por encima de la magnitud de completitud $M_c$, la magnitud es exponencial con parámetro $\beta=b\ln 10$. El estimador de máxima verosimilitud es el de Aki (1965), con la corrección por el redondeo $\Delta M$ de las magnitudes:
+\[
+\hat{b}=\frac{\log_{10}e}{\bar{m}-\bigl(M_c-\Delta M/2\bigr)} .
+\]
+Con tus datos desde 1973, $\hat{b}=0{,}60\pm0{,}03$ si $M_c=4{,}0$ y $\hat{b}=0{,}99\pm0{,}11$ si $M_c=4{,}5$. Un valor cercano a 1 es el habitual en catálogos completos. El valor bajo con $M_c=4{,}0$ indica que al catálogo le faltan sismos entre 4,0 y 4,5, y eso obliga a leer con cautela el conteo de magnitud 4 o más.
+
+\section{Los modelos de conteo y lo que dicen tus datos}
+Todos tus modelos estiman la tasa $\lambda_a$ del año siguiente con los años anteriores. El promedio acumulado es el estimador de máxima verosimilitud de una tasa constante. La media móvil de $k$ años supone que la tasa cambia despacio y descarta el pasado lejano. La regresión de Poisson supone una tendencia, $\ln\lambda_a=\alpha+\beta a$. Se comparan con \textbf{origen móvil}: el pronóstico de cada año usa solo los años previos (Hyndman y Athanasopoulos, 2021). Las medidas son el error absoluto medio y la devianza de Poisson, $D=\frac{2}{T}\sum_a\bigl[y_a\ln(y_a/\mu_a)-(y_a-\mu_a)\bigr]$, que es la pérdida natural para conteos.
+
+\begin{center}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Validación, 2011 a 2018} & \multicolumn{2}{c}{Prueba, 2019 a 2025}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Modelo & Error absoluto & Devianza & Error absoluto & Devianza\\
+\midrule
+Línea base: promedio del entrenamiento & 1,88 & 1,92 & 2,36 & 1,88\\
+Línea base: igual que el año anterior & 2,00 & 33,97 & 1,00 & 0,37\\
+Mediana acumulada & 2,12 & 2,43 & 2,50 & 2,35\\
+Promedio acumulado & 1,87 & 1,92 & 2,06 & 1,41\\
+Media móvil, $k=5$ & 1,92 & 2,23 & 1,09 & 0,39\\
+Media móvil, $k=10$ & 1,75 & 1,76 & 1,00 & 0,46\\
+Media móvil, $k=15$ & 1,68 & 1,70 & 1,19 & 0,57\\
+Poisson con tendencia & 1,70 & 1,77 & 0,95 & 0,40\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Sismos de magnitud 4 o más por año, con réplicas. Error absoluto medio en sismos por año.}
+\end{center}
+
+\textbf{Qué se puede afirmar.} La media móvil de 15 años gana en validación, y esa es la regla honesta para escogerla. Su ventaja sobre la Poisson con tendencia es de 0,02 sismos por año medidos en ocho años, así que no hay un ganador claro entre las dos. En prueba el orden cambia, y la tendencia y la regla «igual que el año anterior» quedan mejor. La razón está en los datos. El conteo promedio fue 2,5 en el entrenamiento, 3,4 en la validación y 4,9 en la prueba. Cuando el nivel sube, ganan los modelos que olvidan rápido o que extrapolan. La devianza de 33,97 de la regla del año anterior muestra su riesgo, porque pronosticó cero sismos para un año que tuvo seis.
+
+\textbf{Qué no se puede afirmar.} Los datos no dicen si la tasa de sismos aumentó o si el catálogo detecta más. El valor de $b$ de la sección anterior apunta a lo segundo. Tampoco tiene sentido probar aquí modelos con muchos parámetros, porque con 53 años cualquier modelo flexible ajusta ruido.
+
+\textbf{El sismo fuerte.} Desde 1930 hay 9 sismos principales de magnitud 6 o más en $T=96{,}9$ años. La tasa estimada es $\hat\lambda=9/96{,}9=0{,}093$ por año, con periodo de retorno de 10,8 años. El intervalo exacto de Garwood (1936) para una tasa de Poisson con $n$ eventos es
+\[
+\frac{\chi^{2}_{\alpha/2}(2n)}{2T}\ \le\ \lambda\ \le\ \frac{\chi^{2}_{1-\alpha/2}(2n+2)}{2T},
+\]
+y al 90\,\% da de 0,048 a 0,162 por año. Entonces $P(\text{al menos uno en 30 años})=1-e^{-0{,}093\cdot30}=0{,}938$, es decir 93,8\,\%, con intervalo de 76,6\,\% a 99,2\,\%. Solo 2 de los 9 fueron superficiales. Con ellos la probabilidad a 30 años baja a 46\,\%, y con dos eventos su intervalo es muy ancho. Este cálculo es la versión más simple del análisis de amenaza sísmica de Cornell (1968).
+
+\textbf{Un segundo camino al sismo fuerte.} La ley de Gutenberg y Richter permite estimar la tasa de sismos grandes a partir de los medianos, que son más numerosos. Si los principales de magnitud 4,5 o más ocurren a razón de 1,36 por año y $b=0{,}99$, la tasa de magnitud 6 o más sería
+\[
+\lambda_{6}=\lambda_{4{,}5}\cdot10^{-b\,(6-4{,}5)}=1{,}36\cdot10^{-1{,}485}\approx0{,}045\ \text{por año},
+\]
+que corresponde a un periodo de retorno de unos 22 años y a una probabilidad de 74\,\% en 30 años. El conteo directo dio 93,8\,\%. Los dos métodos usan supuestos distintos, y la distancia entre sus resultados es una medida franca de la incertidumbre del modelo, que el intervalo de Garwood no recoge. Este cálculo mezcla un $b$ estimado con todos los sismos y una tasa de sismos principales, así que es una aproximación.
+
+\textbf{La regresión de Poisson por dentro.} El modelo con tendencia es un modelo lineal generalizado con enlace logarítmico, $\ln\lambda_a=x_a^{\top}\beta$. Su log-verosimilitud es $\ell(\beta)=\sum_a\bigl[y_a x_a^{\top}\beta-e^{x_a^{\top}\beta}\bigr]$ más una constante, y es cóncava. El método de Newton que programaste itera
+\[
+\beta\leftarrow\beta+\bigl(X^{\top}WX\bigr)^{-1}X^{\top}(y-\mu),\qquad W=\operatorname{diag}(\mu_a),\quad \mu_a=e^{x_a^{\top}\beta},
+\]
+hasta que el paso es despreciable. Con dos parámetros y 38 años de entrenamiento converge en pocas iteraciones. Su riesgo está en la extrapolación, porque una tendencia exponencial ajustada a un cambio de nivel sigue creciendo aunque el nivel se estabilice.
+
+\textbf{Los intervalos.} Casi todos los modelos cubren el 100\,\% de los años de validación y de prueba con su intervalo al 90\,\%. Con ocho y siete años no se puede distinguir una cobertura correcta de una excesiva. Lo que sí se ve es que los intervalos no pecan de estrechos.
+
+\textbf{La decisión operativa.} Si quedarse corto de capacidad cuesta $c_u$ por sismo y sobrar cuesta $c_o$, la capacidad que minimiza el costo esperado es el cuantil $F^{-1}\bigl(c_u/(c_u+c_o)\bigr)$ de la distribución predictiva. Con la Binomial Negativa ese cuantil queda por encima de la media, y por eso conviene reservar capacidad para más sismos de los que se esperan en promedio.
+
+\vspace{-0.2em}
+\section*{\normalsize\color{acento}Referencias}
+\vspace{-0.3em}
+{\footnotesize\setlength{\parskip}{0.15em}
+Aki, K. (1965). Maximum likelihood estimate of $b$ in the formula $\log N=a-bM$ and its confidence limits. \emph{Bulletin of the Earthquake Research Institute}, 43, 237--239.
+
+Cameron, A. C. y Trivedi, P. K. (2013). \emph{Regression Analysis of Count Data} (2.ª ed.). Cambridge University Press.
+
+Cornell, C. A. (1968). Engineering seismic risk analysis. \emph{Bulletin of the Seismological Society of America}, 58(5), 1583--1606.
+
+Gardner, J. K. y Knopoff, L. (1974). Is the sequence of earthquakes in Southern California, with aftershocks removed, Poissonian? \emph{Bulletin of the Seismological Society of America}, 64(5), 1363--1367.
+
+Garwood, F. (1936). Fiducial limits for the Poisson distribution. \emph{Biometrika}, 28(3--4), 437--442.
+
+Gutenberg, B. y Richter, C. F. (1944). Frequency of earthquakes in California. \emph{Bulletin of the Seismological Society of America}, 34(4), 185--188.
+
+Hyndman, R. J. y Athanasopoulos, G. (2021). \emph{Forecasting: Principles and Practice} (3.ª ed.). OTexts.
+}
+\end{document}
