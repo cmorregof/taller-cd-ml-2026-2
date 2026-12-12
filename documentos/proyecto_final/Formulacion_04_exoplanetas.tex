@@ -1,0 +1,121 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,enumitem,xcolor,titlesec,setspace,microtype}
+\usepackage[top=1.9cm,bottom=1.8cm,left=2cm,right=2cm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!50!black,linkcolor=black]{hyperref}
+\definecolor{acento}{HTML}{1F4E79}
+\titleformat{\section}{\large\bfseries\color{acento}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\setstretch{1.0}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\AUC}{AUC}
+\DeclareMathOperator{\Prec}{Prec}
+\begin{document}
+
+{\color{acento}\LARGE\bfseries Exoplanetas: la formulación matemática}\\[0.2em]
+{\small Taller en Ciencia de Datos y Aprendizaje Automático, 2026-II \textbullet{} Complemento del enunciado del mundo 4 \textbullet{} Para Luis Alberto}
+
+\vspace{0.3em}
+Kepler no ve planetas. Ve una estrella que pierde un poco de brillo cada cierto tiempo, y de esa caída se deducen el periodo, la profundidad y la duración del tránsito. Muchas cosas distintas de un planeta producen caídas parecidas. Esta nota formaliza la tabla como un problema de clasificación, explica qué huellas físicas dejan los impostores en sus columnas y deduce de ahí qué modelos conviene probar. Todas las cifras salen de tu tabla \texttt{kepler} y de la partición del cuaderno de arranque.
+
+\section{La tabla como matriz de rasgos}
+La tabla tiene 9.564 objetos de interés y 153 columnas, de las cuales 133 son numéricas. Cada fila es una señal periódica que el pipeline de Kepler encontró en la curva de luz de una estrella. Su disposición final es confirmado (2.748), falso positivo (4.839) o candidato (1.977). Solo las dos primeras tienen respuesta, así que el problema supervisado usa $N=7.587$ objetos etiquetados
+\[
+\mathcal{D}=\{(x_i,y_i,s_i)\}_{i=1}^{N},\qquad x_i\in\R^{p},\qquad y_i=\begin{cases}1&\text{si el objeto es falso positivo},\\0&\text{si está confirmado},\end{cases}
+\]
+donde $s_i$ es la estrella (\texttt{kepid}). Los 1.977 candidatos forman un conjunto aparte, sin $y$, sobre el que se toma la decisión de las 20 noches.
+
+\textbf{Desbalance.} El 63,8\,\% de los etiquetados son falsos positivos. Por eso decir siempre «falso positivo» ya acierta cerca de dos de cada tres veces, y la exactitud sola dice poco.
+
+\textbf{Dependencia por estrella.} Los objetos salen de 8.214 estrellas. De ellas, 938 tienen más de un objeto y una llega a 7. Los objetos de una misma estrella comparten el radio, la temperatura y la densidad estelar, de modo que no son observaciones independientes. El cuaderno parte por grupos con \texttt{GroupShuffleSplit} sobre \texttt{kepid}, en proporción 60, 20 y 20. Resultan 4.563 objetos de entrenamiento, 1.496 de validación y 1.528 de prueba, con 63,1\,\%, 66,4\,\% y 63,4\,\% de falsos positivos.
+
+\textbf{Columnas prohibidas y columnas de procedencia.} Una columna está prohibida cuando se calculó con la respuesta o con el mismo proceso que la produjo. Es el caso de \texttt{koi\_score}, de las cuatro banderas \texttt{koi\_fpflag\_*}, de \texttt{koi\_pdisposition}, de \texttt{koi\_comment} y de \texttt{kepler\_name}, que solo existe para planetas confirmados. Hay un segundo grupo más sutil. Las columnas de procedencia, como \texttt{kepoi\_name}, \texttt{koi\_tce\_delivname} o \texttt{koi\_vet\_date}, no miden la señal, pero registran cuándo y cómo se catalogó el objeto. El número del KOI, extraído de \texttt{kepoi\_name}, separa las clases por sí solo con un área bajo la curva ROC de 0,856 en los etiquetados. Ese número sigue el orden de descubrimiento, y un modelo que lo use aprende la historia del catálogo y no la física. Para esta nota tomé $p=25$ rasgos de la señal, del centroide y de la estrella (periodo, duración, profundidad, $R_p/R_\ast$, radio, parámetro de impacto, $a/R_\ast$, señal sobre ruido, número de tránsitos, estadísticos de evento único y múltiple, prueba de profundidades pares e impares, temperatura de equilibrio, insolación, densidad estelar del ajuste, número de objetos del sistema, tres desplazamientos del centroide y seis parámetros estelares). El 23,2\,\% de las filas tiene al menos uno de ellos faltante.
+
+\section{La física del tránsito y las huellas del impostor}
+Sea $k=R_p/R_\ast$ el cociente de radios, $a$ el semieje de la órbita, $P$ el periodo y $b$ el parámetro de impacto, que mide en radios estelares qué tan lejos del centro cruza el planeta. Para una órbita circular y despreciando el oscurecimiento hacia el borde (Seager y Mallén-Ornelas, 2003),
+\[
+\delta\approx k^{2},\qquad T\approx\frac{P}{\pi}\,\frac{R_\ast}{a}\sqrt{(1+k)^{2}-b^{2}},\qquad \rho_\ast=\frac{3\pi}{GP^{2}}\Bigl(\frac{a}{R_\ast}\Bigr)^{3}.
+\]
+La primera dice que la profundidad es la fracción del disco estelar tapada. En tu tabla, la profundidad viene en partes por millón, y la mediana del cociente entre \texttt{koi\_depth} y $10^{6}\,\texttt{koi\_ror}^{2}$ es 1,08, de modo que la relación se cumple en el objeto típico. La tercera dice que la curva de luz sola fija la densidad de la estrella. La señal sobre ruido crece como $\delta\sqrt{n}/\sigma$, con $n$ el número de puntos dentro del tránsito y $\sigma$ el ruido por punto.
+
+Los impostores violan estas relaciones de maneras reconocibles, y cada violación cae en una columna.
+\begin{itemize}
+    \item \textbf{Binaria eclipsante.} Una estrella que eclipsa a otra tapa una fracción grande del disco. Entre los etiquetados, 1.365 objetos tienen $k>0{,}3$, y el 99,7\,\% de ellos es falso positivo. Del mismo modo, el 28,5\,\% de los etiquetados declara un radio mayor que 15 radios terrestres, y de esos el 98,9\,\% es falso positivo. Las binarias también producen eclipses en V, con $b$ alto, y profundidades distintas en los eclipses pares e impares.
+    \item \textbf{Contaminación por una fuente de fondo.} Si la binaria es otra estrella del mismo píxel, su eclipse se diluye a $\delta_{\text{obs}}=\delta\,F_{\text{fondo}}/F_{\text{total}}$ y parece un planeta pequeño. La delata el centroide, que se mueve durante el tránsito (Bryson y cols., 2013). Hay 2.623 objetos con un desplazamiento \texttt{koi\_dikco\_msky} mayor que un segundo de arco, y el 93,1\,\% es falso positivo.
+    \item \textbf{Densidad incoherente.} Si la señal no viene de la estrella catalogada, la densidad $\rho_\ast$ deducida del tránsito no coincide con la de los parámetros estelares. En 1.961 objetos las dos difieren en más de un orden de magnitud, y el 86,3\,\% de ellos es falso positivo.
+    \item \textbf{Sistemas múltiples.} Es la huella inversa. Lissauer y cols. (2012) argumentaron que casi todos los candidatos en sistemas con varios tránsitos son planetas. En tu tabla, los objetos con $\texttt{koi\_count}>1$ son falsos positivos en el 19,1\,\% de los casos, contra el 77,8\,\% de los solitarios.
+\end{itemize}
+
+\textbf{La escala logarítmica.} Casi todos estos rasgos son positivos, muy asimétricos y se relacionan entre sí por productos y potencias. El radio tiene asimetría 53,7 y $k$ llega a 99,9, un valor sin sentido físico que delata un ajuste fallido. Al tomar logaritmos, las leyes de arriba se vuelven lineales. Por ejemplo, $\log\delta=2\log R_p-2\log R_\ast$. Por eso el modelo lineal recibe $\log_{10}$ de los 16 rasgos positivos y $\log_{10}(1+z)$ del impacto y de los desplazamientos del centroide.
+
+\section{Los modelos y por qué convienen}
+Los tres modelos estiman $\hat p(x)=\widehat{P}(y=1\mid x)$, la probabilidad de que el objeto sea falso positivo.
+
+\textbf{Regresión logística regularizada.} Modela $\ln\frac{p}{1-p}=b+w^{\top}z$, donde $z$ son los rasgos en logaritmo, estandarizados. Se estima minimizando la pérdida logística más $\frac{1}{2C}\lVert w\rVert_2^{2}$, con $C=1$. Con rasgos en logaritmo, un coeficiente se lee como el cambio en el logit cuando el rasgo se multiplica por un factor fijo. Esa lectura es valiosa para la pregunta «Explicar». Los faltantes se imputan con la mediana del entrenamiento y se añade una indicadora por cada columna con faltantes, porque que falte una medida puede ser información.
+
+\textbf{Bosque aleatorio.} Promedia $B=500$ árboles entrenados en muestras \emph{bootstrap}, y en cada nodo sortea las variables candidatas (Breiman, 2001). Cada corte es una pregunta del tipo «¿$k>0{,}3$?» o «¿el centroide se movió más de un segundo?», que son las reglas de la sección anterior. Además el bosque solo usa el orden de cada variable, así que el logaritmo no le cambia nada y captura interacciones sin pedirlas. McCauliff y cols. (2015) usaron un bosque aleatorio para clasificar las señales de Kepler a partir de atributos del pipeline como estos.
+
+\textbf{Gradient boosting.} Construye $F_M(x)=\sum_{m=1}^{M}\nu\,h_m(x)$, donde cada árbol $h_m$ se ajusta al gradiente negativo de la pérdida logística evaluado en $F_{m-1}$ (Friedman, 2001). El bosque reduce varianza promediando árboles profundos e independientes. El boosting, en cambio, reduce sesgo sumando árboles pequeños que corrigen los errores de los anteriores. Usé \texttt{HistGradientBoostingClassifier} con sus valores por defecto, que acepta faltantes sin imputar.
+
+\textbf{Las métricas.} El área bajo la curva ROC tiene una lectura probabilística (Fawcett, 2006). Es la probabilidad de que un falso positivo elegido al azar reciba un puntaje mayor que un confirmado elegido al azar,
+\[
+\AUC=P\bigl(\hat p(X)>\hat p(X')\mid Y=1,\ Y'=0\bigr),
+\]
+y por eso no depende del umbral ni del desbalance. La decisión de las 20 noches, en cambio, solo mira la cabeza de la lista. Si se ordenan los objetos de menor a mayor $\hat p$, la precisión en los $k$ primeros es $\Prec@k=\frac1k\sum_{j\le k}(1-y_{(j)})$, y el número de noches perdidas es $k\,(1-\Prec@k)$. Por último, si el comité va a leer $\hat p$ como una probabilidad, esta debe estar \textbf{calibrada}. Eso significa que, entre los objetos con $\hat p\approx 0{,}2$, cerca del 20\,\% debe ser falso positivo. Lo resume la puntuación de Brier, $\frac1n\sum_i(\hat p_i-y_i)^2$, y lo detalla la comparación por deciles de $\hat p$ (Niculescu-Mizil y Caruana, 2005).
+
+\section{Lo que dicen tus datos}
+La tabla compara las dos líneas base del cuaderno con los tres modelos, todos con la partición por estrella del cuaderno y los 25 rasgos de la sección~1. Los modelos se entrenaron con valores razonables y sin ajuste fino. Tu trabajo incluye ajustarlos con la validación.
+
+\begin{center}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+& \multicolumn{3}{c}{AUC} & \multicolumn{2}{c}{Prueba} & \multicolumn{2}{c}{Falsos positivos entre}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Modelo & Ent. & Val. & Prueba & Exactitud & Brier & 20 primeros & 500 primeros\\
+ & & & & & & (val. / pru.) & (pru.)\\
+\midrule
+Siempre la mayoritaria & --- & --- & --- & 63,4 & --- & --- & ---\\
+Regla del radio & 0,677 & 0,658 & 0,665 & 65,2 & --- & 18 / 18 & 290\\
+Regresión logística, rasgos en log & 0,990 & 0,985 & 0,987 & 94,8 & 0,037 & 0 / 0 & 16\\
+Bosque aleatorio & 1,000 & 0,993 & 0,993 & 96,9 & 0,028 & 0 / 0 & 10\\
+Gradient boosting & 1,000 & 0,992 & 0,995 & 96,7 & 0,026 & 0 / 0 & 10\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Exactitud en porcentaje con umbral 0,5. La lista ordena de menor a mayor probabilidad de falso positivo. La regla del radio ordena de menor a mayor radio, como en el cuaderno. Prueba: 1.528 objetos, de ellos 559 confirmados.}
+\end{center}
+
+\textbf{Qué se puede afirmar.} Los tres modelos superan con holgura a las dos líneas base. En prueba le ganan a la regla del radio por entre 29,6 y 31,7 puntos de exactitud y por más de 0,3 de AUC. Los dos modelos de árboles superan a la logística en AUC. Con un \emph{bootstrap} de 1.000 réplicas por estrella sobre la prueba, el intervalo del 95\,\% para la diferencia entre bosque y logística es $[0{,}0016;\ 0{,}0104]$, y entre boosting y logística es $[0{,}0030;\ 0{,}0119]$. Entre boosting y bosque el intervalo es $[0{,}0000;\ 0{,}0028]$, así que no hay un ganador claro entre ellos. Los rasgos que pesan coinciden con la física. En la logística los dos coeficientes mayores son los estadísticos de evento único ($+5{,}20$, hacia falso positivo) y de evento múltiple ($-4{,}25$). Eso sugiere que una señal concentrada en pocos eventos sueltos delata al impostor. En el bosque las variables más importantes son los dos desplazamientos del centroide, el número de objetos del sistema y el radio.
+
+\textbf{Qué no se puede afirmar.} Primero, la métrica de las 20 noches no distingue a los modelos. Los tres ponen cero falsos positivos entre sus 20 primeros, tanto en validación como en prueba, y hay que llegar a 500 puestos para ver diferencias. Segundo, la calibración es buena en los etiquetados pero no se puede comprobar donde importa. El error medio de calibración por deciles en prueba es 0,014 para la logística y el boosting, y 0,035 para el bosque, cuyo peor decil se desvía 0,109. Esos números valen para objetos parecidos a los etiquetados. Tercero, los candidatos no se parecen a los etiquetados. Su señal sobre ruido mediana es 11, contra 28,6 en los confirmados y 34,25 en los falsos positivos, y el 70,2\,\% tiene una señal sobre ruido menor que 15. En los 346 objetos de prueba con esa señal débil, el AUC baja a 0,954 en la logística, 0,979 en el bosque y 0,985 en el boosting. Además, las etiquetas del catálogo salieron de un proceso de revisión que usa estas mismas columnas (Thompson y cols., 2018), y en parte el modelo aprende a imitar esa revisión. Los modelos asignan $\hat p<0{,}5$ al 41,0\,\%, 31,0\,\% y 32,3\,\% de los candidatos, pero ninguna de esas cifras se puede validar con tu tabla. Cuarto, \texttt{koi\_smet} separa las clases por sí sola con AUC 0,717, porque los falsos positivos tienen menor metalicidad. No pude establecer si eso es física o un efecto de cómo se midieron las estrellas, y te toca decidir si la columna entra.
+
+\vspace{-0.2em}
+\section*{\normalsize\color{acento}Referencias}
+\vspace{-0.3em}
+{\footnotesize\setlength{\parskip}{0.15em}
+Breiman, L. (2001). Random forests. \emph{Machine Learning}, 45(1), 5--32.
+
+Bryson, S. T., Jenkins, J. M., Gilliland, R. L. y cols. (2013). Identification of background false positives from Kepler data. \emph{Publications of the Astronomical Society of the Pacific}, 125, 889.
+
+Fawcett, T. (2006). An introduction to ROC analysis. \emph{Pattern Recognition Letters}, 27(8), 861--874.
+
+Friedman, J. H. (2001). Greedy function approximation: a gradient boosting machine. \emph{The Annals of Statistics}, 29(5), 1189--1232.
+
+Lissauer, J. J., Marcy, G. W., Rowe, J. F. y cols. (2012). Almost all of Kepler's multiple-planet candidates are planets. \emph{The Astrophysical Journal}, 750, 112.
+
+McCauliff, S. D., Jenkins, J. M., Catanzarite, J. y cols. (2015). Automatic classification of Kepler planetary transit candidates. \emph{The Astrophysical Journal}, 806, 6.
+
+Niculescu-Mizil, A. y Caruana, R. (2005). Predicting good probabilities with supervised learning. \emph{Proceedings of the 22nd International Conference on Machine Learning}, 625--632.
+
+Seager, S. y Mallén-Ornelas, G. (2003). A unique solution of planet and star parameters from an extrasolar planet transit light curve. \emph{The Astrophysical Journal}, 585, 1038--1055.
+
+Thompson, S. E., Coughlin, J. L., Hoffman, K. y cols. (2018). Planetary candidates observed by Kepler. VIII. A fully automated catalog with measured completeness and reliability based on Data Release 25. \emph{The Astrophysical Journal Supplement Series}, 235, 38.
+}
+\end{document}

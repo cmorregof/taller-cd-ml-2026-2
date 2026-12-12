@@ -1,0 +1,133 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,enumitem,xcolor,titlesec,setspace,microtype}
+\usepackage[top=1.9cm,bottom=1.8cm,left=2cm,right=2cm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!50!black,linkcolor=black]{hyperref}
+\definecolor{acento}{HTML}{1F4E79}
+\titleformat{\section}{\large\bfseries\color{acento}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\setstretch{1.0}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\R}{\mathbb{R}}
+\begin{document}
+
+{\color{acento}\LARGE\bfseries Ajedrez: la formulación matemática}\\[0.2em]
+{\small Taller en Ciencia de Datos y Aprendizaje Automático, 2026-II \textbullet{} Complemento del enunciado del mundo 9 \textbullet{} Para Edwin}
+
+\vspace{0.3em}
+Una partida de ajedrez es una comparación entre dos jugadores, y la estadística tiene una teoría para eso desde hace más de setenta años. Esta nota muestra que el Elo es una regresión logística disfrazada, deduce de ahí qué modelos conviene probar y mide cuánto del resultado está decidido antes de la primera jugada. Todas las cifras salen de tu tabla y de la partición del cuaderno de arranque.
+
+\section{Las partidas como comparaciones por pares}
+Tu tabla tiene $N=121.332$ partidas entre $4.922$ jugadores distintos. Cada partida $i$ enfrenta a un jugador con blancas, $b(i)$, y a uno con negras, $n(i)$. El resultado $Y_i\in\{\text{0-1},\text{½-½},\text{1-0}\}$ da a las blancas la puntuación $S_i\in\{0,\tfrac12,1\}$. Las blancas ganan el 51,2\,\%, las negras el 45,5\,\% y el 3,3\,\% termina en tablas. Los datos forman un grafo cuyos vértices son jugadores y cuyas aristas son partidas. Es muy desigual, porque la mediana es de 9 partidas por jugador, 795 jugadores aparecen una sola vez y el más activo jugó 1.729. Cada partida trae la puntuación de los dos jugadores, $R_{b}$ y $R_{n}$, y la variable que organiza todo es su diferencia $d_i=R_{b(i)}-R_{n(i)}$. En tus datos $d$ tiene media 10 y desviación estándar 202. En las 218 partidas sin la puntuación de algún jugador, los modelos de abajo usan $d=0$ y una indicadora. El ritmo divide la tabla en blitz (46.284 partidas), clásicas (41.796), bala (32.986) y correspondencia (266). Además están el control de tiempo exacto, con 396 valores como \texttt{60+0} o \texttt{300+8}, y la apertura, con 411 códigos ECO y 1.846 nombres.
+
+\section{Del Elo a la regresión logística}
+\textbf{Bradley--Terry.} Bradley y Terry (1952) propusieron que cada objeto comparado tiene una fuerza $\pi_j>0$ y que $P(j\text{ vence a }k)=\pi_j/(\pi_j+\pi_k)$. Si escribes $\pi_j=e^{\theta_j}$, esto es $P(j\text{ vence a }k)=\sigma(\theta_j-\theta_k)$ con $\sigma(z)=1/(1+e^{-z})$. Es una regresión logística sin intercepto cuyas variables valen $+1$ para un jugador, $-1$ para el otro y 0 para el resto.
+
+\textbf{Elo.} El sistema de Elo (1978) le asigna a cada jugador una puntuación y define la puntuación esperada de las blancas como
+\[
+E=\frac{1}{1+10^{-(R_b-R_n)/400}}=\sigma\!\Bigl(\tfrac{\ln 10}{400}\,d\Bigr).
+\]
+Es el modelo de Bradley--Terry con $\theta_j=R_j\ln 10/400$, de modo que 400 puntos de diferencia multiplican por 10 la razón de probabilidades. La actualización $R_b\leftarrow R_b+K(S-E)$ también tiene lectura estadística. La log-verosimilitud de una partida es $\ell=S\ln E+(1-S)\ln(1-E)$ y su derivada respecto a $R_b$ es $\tfrac{\ln 10}{400}(S-E)$. Por eso la regla de Elo es un paso de descenso de gradiente estocástico, partida por partida.
+
+\textbf{Glicko-2.} Lo que Lichess llama Elo es en realidad la puntuación de Glicko-2 (Glickman, 2001), heredero de Glicko (Glickman, 1999). Cada jugador tiene una puntuación $r$, una desviación $RD$ que mide cuánto se desconoce su fuerza y una volatilidad $\sigma$. En la escala interna, $\mu=(r-1500)/173{,}7178$, y como $173{,}7178=400/\ln 10$ es la misma escala de Elo. La probabilidad esperada contra un rival $j$ es
+\[
+E=\sigma\bigl(g(\phi_j)(\mu-\mu_j)\bigr),\qquad g(\phi)=\frac{1}{\sqrt{1+3\phi^2/\pi^2}},\qquad \phi=RD/173{,}7178 .
+\]
+El factor $g(\phi_j)\le 1$ encoge la diferencia cuando el rival es incierto (Glickman, 2022). En la descripción de Glickman, un jugador sin historia arranca con $r=1500$ y $RD=350$. Por eso su puntuación se mueve mucho en sus primeras partidas. Tu tabla no trae $RD$, así que esta corrección no se puede reproducir con tus datos.
+
+\textbf{Las tablas.} El modelo binario no tiene lugar para el empate. Davidson (1970) lo agrega con un solo parámetro $\nu$. Con $s=\alpha+\beta d/400$, donde $\alpha$ recoge la ventaja de mover primero,
+\[
+P(\text{1-0})=\frac{e^{s/2}}{Z},\qquad P(\text{0-1})=\frac{e^{-s/2}}{Z},\qquad P(\text{½-½})=\frac{\nu}{Z},\qquad Z=e^{s/2}+e^{-s/2}+\nu .
+\]
+Condicionado a que la partida sea decisiva, $P(\text{1-0}\mid\text{decisiva})=\sigma(s)$, que es otra vez Bradley--Terry. La alternativa más flexible es la regresión logística multinomial, con un vector de coeficientes por resultado. Le sirve una variable que Davidson no tiene, el nivel medio $(R_b+R_n)/2$. En tu tabla las tablas pasan del 2,8\,\% cuando el nivel medio es menor que 1.300 al 6,4\,\% cuando supera 2.100.
+
+\textbf{Qué se sabe y cuándo.} Antes de la primera jugada se conocen $d$, el nivel medio, el color y el control de tiempo. La apertura se conoce unas jugadas después, y la pregunta «¿cuánto mejora la predicción cuando ya se conoce la apertura?» se responde agregando \texttt{eco} o \texttt{apertura} a un modelo que ya tiene lo anterior. Hay tres columnas que se conocen solo al final y que no pueden entrar. El signo de \texttt{cambio\_elo\_blancas} coincide con el ganador en el 99,8\,\% de las partidas decisivas. Las tablas duran en promedio 115 jugadas, contra 64 y 67 de las partidas decisivas, así que \texttt{jugadas} también delata el resultado, igual que \texttt{terminacion}. Además, en 2.080 partidas de menos de diez jugadas la columna \texttt{primeras} contiene la partida entera.
+
+\textbf{Jugadores repetidos.} La partición del cuaderno sigue al calendario, con 76.958 partidas de entrenamiento (hasta el 20 de enero), 19.869 de validación y 24.505 de prueba (del 26 en adelante). El 95,6\,\% de las partidas de prueba tiene al menos un jugador que ya aparece en entrenamiento. Un modelo con efectos por jugador puede entonces acertar por reconocerlos, y por eso se reporta aparte la subprueba de 1.090 partidas con los dos jugadores nuevos.
+
+\section{Los modelos y por qué convienen}
+Con dos clases dominantes y una variable que lo explica casi todo, el modelo natural es la logística en $d$, $P(\text{1-0}\mid d)=\sigma(\beta_0+\beta_1\,d/400)$. Si Lichess y Elo tuvieran razón, $\beta_1$ valdría $\ln 10\approx2{,}303$, y $\beta_0$ mediría la ventaja de las blancas. El segundo modelo agrega el ritmo $r\in\{\text{bala, blitz, clásica, correspondencia}\}$ con sus interacciones, $\sigma(\beta_0+\gamma_r+(\beta_1+\delta_r)\,d/400)$. Así cada ritmo tiene su propia pendiente, y la pregunta «Explicar» se vuelve una prueba sobre los $\gamma_r$ y los $\delta_r$. El tercero es la multinomial con tablas y nivel medio, y el cuarto es el modelo de Davidson ajustado por máxima verosimilitud. El quinto es un \emph{boosting} de árboles (Hastie, Tibshirani y Friedman, 2009, cap.~10) con $d$, nivel medio, ritmo y tiempo, con la apertura y sin ella. El \emph{boosting} encuentra interacciones y umbrales que la logística no ve, y la apertura con 411 categorías es la variable en que esa flexibilidad podría pagar.
+
+\textbf{Calibración.} La exactitud solo mira de qué lado de 0,5 cae $\hat p_i$, y la decisión de emparejar necesita que $\hat p_i$ sea una probabilidad en la que se pueda confiar. Para eso se usan dos reglas de puntuación propias (Gneiting y Raftery, 2007), la pérdida logarítmica y la de Brier (1950),
+\[
+\mathrm{LL}=-\frac1m\sum_{i=1}^{m}\bigl[y_i\ln\hat p_i+(1-y_i)\ln(1-\hat p_i)\bigr],\qquad \mathrm{BS}=\frac1m\sum_{i=1}^{m}(\hat p_i-y_i)^2 ,
+\]
+con $y_i=1$ si ganan las blancas. Las dos se minimizan en esperanza cuando $\hat p$ es la probabilidad verdadera. El diagrama de confiabilidad agrupa las partidas por $\hat p_i$ y compara en cada grupo la probabilidad media predicha con la frecuencia observada.
+
+\textbf{La decisión.} Emparejar bien es buscar rivales con $P(\text{1-0})$ cerca de 0,5. En la logística esto ocurre en $d^\ast=-400\,\beta_0/\beta_1$, y la banda $0{,}45\le\hat p\le0{,}55$ es un intervalo de diferencias de puntuación que se calcula con los coeficientes estimados.
+
+\section{Lo que dicen tus datos}
+La tabla usa la partición del cuaderno. Los modelos se entrenaron con el periodo de entrenamiento y sin ajuste fino. La logística con apertura usa \texttt{eco} en indicadoras con penalización $C=1$, y el \emph{boosting} usa 300 árboles con tasa 0,05. Tu trabajo incluye ajustarlos con validación.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{4}{c}{Exactitud (\%)} & \multicolumn{2}{c}{Prueba} & Nuevos\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}
+Modelo & Valid. & Prueba & Decisivas & Nuevos & LL & Brier & LL\\
+\midrule
+Línea base: siempre ganan las blancas & 50,9 & 51,3 & 53,0 & 53,7 & 0,6928 & 0,2498 & 0,6916\\
+Línea base: gana el de mayor puntuación & 63,6 & 64,1 & 66,2 & 66,2 & -- & -- & --\\
+Fórmula de Elo, sin ajustar nada & 63,6 & 64,0 & 66,1 & 66,0 & 0,6180 & 0,2145 & 0,6164\\
+Logística en $d$ & 63,7 & 64,1 & 66,2 & 66,2 & 0,6146 & 0,2136 & 0,6066\\
+Logística en $d$ y ritmo & 63,7 & 64,1 & 66,3 & 66,6 & 0,6143 & 0,2135 & 0,6047\\
+Multinomial con tablas y nivel medio & 63,7 & 64,1 & 66,3 & 66,2 & 0,6143 & 0,2134 & 0,6046\\
+Davidson en $d$ & 63,7 & 64,1 & 66,2 & 66,3 & 0,6146 & 0,2135 & 0,6066\\
+Logística en $d$, ritmo y apertura (\texttt{eco}) & 63,7 & 64,1 & 66,3 & 66,4 & 0,6147 & 0,2136 & 0,6027\\
+\emph{Boosting} sin apertura & 63,2 & 64,0 & 66,2 & 66,0 & 0,6163 & 0,2143 & 0,6113\\
+\emph{Boosting} con apertura (\texttt{eco}) & 63,2 & 63,5 & 65,7 & 64,8 & 0,6205 & 0,2160 & 0,6141\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Se predice 1-0 si $\hat p>0{,}5$ y las tablas cuentan como error. «Decisivas» es la exactitud en prueba sin las tablas. «Nuevos» son las 1.090 partidas de prueba con los dos jugadores nuevos. LL y Brier tratan el evento «ganan las blancas». La primera línea base predice 0,512, la frecuencia de entrenamiento.}
+\end{center}
+
+\textbf{La escala de Elo no es la de tus datos.} La logística estima $\hat\beta_1=1{,}801$ por cada 400 puntos, con intervalo de 95\,\% entre 1,764 y 1,838, lejos de $\ln 10=2{,}303$. En tus datos hacen falta unos 511 puntos, y no 400, para multiplicar por 10 la razón de probabilidades. La fórmula de Elo es entonces demasiado confiada, y el diagrama de confiabilidad en prueba lo confirma. Cuando la fórmula dice 0,938, las blancas ganan el 88,6\,\% de las veces, y cuando dice 0,063 ganan el 9,8\,\%. La logística ajustada queda cerca de la diagonal (0,928 contra 0,941 y 0,070 contra 0,062).
+
+\textbf{La ventaja de las blancas es pequeña.} En la logística en $d$, $\hat\beta_0=0{,}013$ con $p=0{,}10$, que equivale a unos 3 puntos. El 51,2\,\% de victorias blancas se explica en buena parte porque en tus datos las blancas llegan con 10 puntos más en promedio.
+
+\section{Qué se puede afirmar y qué no}
+\textbf{Casi todo lo predecible está en $d$.} Ningún modelo le gana a «gana el de mayor puntuación» en exactitud de prueba. Con 24.505 partidas, el error estándar de una exactitud del 64\,\% es de 0,31 puntos, y todos los modelos sensatos quedan dentro de esa franja. La diferencia aparece en las probabilidades. La logística baja la pérdida logarítmica de 0,6928 a 0,6146, y lo que se agrega después mueve la cuarta cifra decimal. El acierto depende de la distancia entre jugadores. Con $|d|\le50$ la regla del mayor acierta el 50,5\,\% y con $|d|>400$ el 89,8\,\%.
+
+\textbf{El ritmo pesa poco frente a $d$.} La razón de verosimilitudes entre la logística con ritmo y la logística en $d$ vale 32,7 con 7 grados de libertad, así que el efecto existe. Su tamaño es modesto. La pendiente por 400 puntos es 1,887 en bala, 1,808 en blitz y 1,713 en clásicas, de modo que la diferencia de puntuación pesa un poco más cuanto más rápido se juega. Esa es la materia prima de tu pregunta «Explicar».
+
+\textbf{La apertura no agregó nada medible.} Con \texttt{eco} la logística queda igual en prueba (0,6147 contra 0,6143) y el \emph{boosting} empeora (0,6205 contra 0,6163), que es lo que se espera de 411 categorías con pocas partidas cada una. No se midieron el nombre completo de la apertura ni las jugadas de \texttt{primeras}.
+
+\textbf{Reconocer jugadores no ayudó.} Una logística con un efecto de Bradley--Terry por jugador, penalizado con $C=0{,}1$, obtuvo 0,6159 en prueba, peor que sin él. En la subprueba de nuevos todos los modelos aciertan más, porque ahí $d$ tiene desviación estándar 234 contra 200. Con 1.090 partidas el error estándar es de 1,5 puntos, y sus diferencias no permiten ordenar los modelos.
+
+\textbf{Las tablas no se pueden predecir como clase.} La multinomial les da entre 1,3\,\% y 5,6\,\% de probabilidad en el 98\,\% central de la prueba, así que nunca son la clase más probable. Su aporte está en la pérdida logarítmica de tres clases, que baja de 0,8122 con frecuencias fijas a 0,7307 con la multinomial y 0,7315 con Davidson ($\hat\nu=0{,}075$).
+
+\textbf{Para emparejar.} Con la logística en $d$, la banda $0{,}45\le\hat p\le0{,}55$ corresponde a $-47\le d\le42$ puntos, y el 20,4\,\% de las partidas de prueba cae en ella. No se pudo medir el efecto de $RD$, que Glicko-2 usa para tratar distinto a un jugador nuevo y a uno estable con la misma puntuación.
+
+\vspace{-0.2em}
+\section*{\normalsize\color{acento}Referencias}
+\vspace{-0.3em}
+{\footnotesize\setlength{\parskip}{0.15em}
+Bradley, R. A. y Terry, M. E. (1952). Rank analysis of incomplete block designs: I. The method of paired comparisons. \emph{Biometrika}, 39(3/4), 324--345.
+
+Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. \emph{Monthly Weather Review}, 78, 1--3.
+
+Davidson, R. R. (1970). On extending the Bradley--Terry model to accommodate ties in paired comparison experiments. \emph{Journal of the American Statistical Association}, 65, 317--328.
+
+Elo, A. E. (1978). \emph{The Rating of Chessplayers, Past and Present}. Arco.
+
+Glickman, M. E. (1999). Parameter estimation in large dynamic paired comparison experiments. \emph{Applied Statistics}, 48, 377--394.
+
+Glickman, M. E. (2001). Dynamic paired comparison models with stochastic variances. \emph{Journal of Applied Statistics}, 28(6), 673--689.
+
+Glickman, M. E. (2022). \emph{Example of the Glicko-2 system}. \url{http://www.glicko.net/glicko/glicko2.pdf}
+
+Gneiting, T. y Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. \emph{Journal of the American Statistical Association}, 102(477), 359--378.
+
+Hastie, T., Tibshirani, R. y Friedman, J. (2009). \emph{The Elements of Statistical Learning} (2.ª ed.). Springer.
+
+Lichess. Preguntas frecuentes, sistema de puntuación. \url{https://lichess.org/faq}
+}
+\end{document}
