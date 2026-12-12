@@ -1,0 +1,139 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,enumitem,xcolor,titlesec,setspace,microtype}
+\usepackage[top=1.9cm,bottom=1.8cm,left=2cm,right=2cm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!50!black,linkcolor=black]{hyperref}
+\definecolor{acento}{HTML}{1F4E79}
+\titleformat{\section}{\large\bfseries\color{acento}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\setstretch{1.0}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var}
+\begin{document}
+
+{\color{acento}\LARGE\bfseries El dólar: la formulación matemática}\\[0.2em]
+{\small Taller en Ciencia de Datos y Aprendizaje Automático, 2026-II \textbullet{} Complemento del enunciado del mundo 2 \textbullet{} Para Hans}
+
+\vspace{0.3em}
+El pronóstico más difícil de superar para el dólar de mañana es el dólar de hoy. Esta nota pone esa afirmación en lenguaje de procesos estocásticos, la contrasta con tus datos y deduce de ella qué modelos conviene probar y cómo compararlos. Todas las cifras salen de la tabla \texttt{trm}, con la partición y las líneas base del cuaderno de arranque.
+
+\section{De los intervalos de vigencia a una serie}
+Tu tabla tiene 8.401 filas. Cada fila $k$ es un intervalo de días $[a_k,b_k]$ en el que rige una tasa $v_k$, en pesos por dólar, desde el 2 de diciembre de 1991 hasta el 9 de diciembre de 2026. De esos intervalos, 6.449 duran un día y 1.295 duran tres, que son los fines de semana. Los demás duran dos, cuatro, cinco o seis días por los festivos. Con esa tabla se construyen dos series.
+\begin{itemize}
+    \item La \textbf{serie publicada} $\{P_k\}_{k=1}^{8401}$, con $P_k=v_k$, cuenta una observación por certificación. Es la escala del pronóstico a un día.
+    \item La \textbf{serie diaria} $\{S_t\}$, con $S_t=v_k$ si $t\in[a_k,b_k]$, tiene 12.792 días del calendario. Es la escala del pronóstico a tres meses, porque la factura vence en una fecha del calendario.
+\end{itemize}
+Las dos son trayectorias de un \textbf{proceso estocástico}, una familia de variables aleatorias indexada por el tiempo de la que observas una sola realización. La serie diaria repite el valor en los días sin publicación y por eso tiene cambios nulos artificiales. Esa es la razón por la que el cuaderno pronostica a un día de una publicación a la siguiente. El nivel pasó de 643,42 pesos en la primera fila a un máximo de 5.061,21 el 5 de noviembre de 2022, y vale 3.490,52 en la última.
+
+\section{Retornos logarítmicos y hechos estilizados}
+El nivel no sirve para comparar épocas, porque un cambio de 30 pesos pesa distinto a 700 que a 5.000. Por eso se trabaja con el \textbf{retorno logarítmico}
+\[
+r_k=\ln P_k-\ln P_{k-1}\approx\frac{P_k-P_{k-1}}{P_{k-1}},\qquad \ln P_{k+h}-\ln P_k=\sum_{j=1}^{h} r_{k+j}.
+\]
+La segunda igualdad dice que los retornos se suman en el tiempo, y eso permite pasar de un día a tres meses. Tus 8.400 retornos tienen media 0,020\,\% y desviación estándar 0,676\,\% por publicación. Muestran los hechos estilizados que Cont (2001) documenta en muchos mercados financieros.
+\begin{itemize}
+    \item \textbf{Colas pesadas.} La curtosis en exceso es 6,29, cuando la de la normal es cero. Hay 51 retornos a más de cuatro desviaciones de la media, y una normal daría 0,53. La prueba de Jarque y Bera rechaza la normalidad con $p<0{,}001$. El mayor movimiento, de 5,93\,\%, es el del 10 de marzo de 2020.
+    \item \textbf{Agrupamiento de volatilidad.} Los retornos al cuadrado tienen autocorrelaciones entre 0,19 y 0,29 en los cinco primeros rezagos, y la de $|r_k|$ todavía vale 0,20 en el rezago 20. El estadístico de Ljung y Box con diez rezagos es 3.160 para $r_k^2$. Los días agitados llegan en rachas.
+    \item \textbf{Una autocorrelación de primer orden.} La de $r_k$ en el rezago 1 es $\hat\rho_1=0{,}176$, muy por fuera de la banda $\pm2/\sqrt{8400}=\pm0{,}022$, y se repite en los tres periodos (0,180, 0,165 y 0,162). La TRM es el promedio ponderado por monto de las operaciones pactadas entre las 7:30 y la 1:00 de la tarde (Banco de la República, 2020). Working (1960) mostró que promediar una caminata aleatoria induce correlación positiva entre las primeras diferencias. Con el promedio sobre todo el intervalo esa correlación tiende a $1/4$, lo que confirmamos con una simulación. Entonces es probable que buena parte de $\hat\rho_1$ venga de cómo se construye el índice.
+\end{itemize}
+
+\textbf{Estacionariedad.} La prueba de Dickey y Fuller (1979) aumentada ajusta $\Delta y_k=\alpha+\beta k+\gamma y_{k-1}+\sum_{j}\delta_j\Delta y_{k-j}+e_k$ y contrasta $H_0:\gamma=0$, que es la raíz unitaria. Con el logaritmo del nivel en el entrenamiento, el estadístico vale $-2{,}11$ con constante ($p=0{,}24$) y $-1{,}83$ con tendencia ($p=0{,}69$), así que no se rechaza la raíz unitaria. Con los retornos vale $-15{,}9$ ($p<0{,}001$). El nivel se comporta como un proceso integrado de orden uno y los retornos como un proceso estacionario, de modo que se modelan los retornos.
+
+\textbf{La escala del riesgo.} Si los retornos fueran independientes, la desviación a $h$ publicaciones sería $\sigma\sqrt{h}$. En 91 días caben unas 60 publicaciones, y $0{,}676\cdot\sqrt{60}=5{,}23\,\%$. Con correlación $\rho$ de primer orden, la varianza de largo plazo se multiplica por $(1+\rho)/(1-\rho)$, y la desviación sube a $5{,}23\cdot1{,}19=6{,}25\,\%$. La desviación observada de los cambios a 91 días es 6,32\,\%. Esa cifra mide lo que arriesga la importadora si espera.
+
+\section{La caminata aleatoria y sus rivales}
+\textbf{Caminata aleatoria.} El modelo de referencia es $\ln S_{t+1}=\ln S_t+\mu+\varepsilon_{t+1}$, con $\E[\varepsilon_{t+1}\mid\mathcal{F}_t]=0$, donde $\mathcal{F}_t$ es la información disponible en $t$. Su pronóstico a $h$ pasos es $\hat S_{t+h\mid t}=S_t\,e^{h\mu}$. Con $\mu=0$ es «igual que hoy», y con $\mu$ estimado es la caminata con deriva. Meese y Rogoff (1983) compararon modelos estructurales del tipo de cambio con esta caminata entre uno y doce meses adelante. Los modelos no la superaron fuera de muestra, aunque recibieron los valores observados de sus variables explicativas. La razón es estadística. Si la parte predecible es pequeña, el error cuadrático medio de un modelo es $\sigma^2$ más su sesgo más la varianza de sus parámetros estimados. Con un AR(1), la fracción de la varianza que se puede predecir es $\rho^2$, y en tus datos $0{,}176^2=0{,}031$. Eso pone un techo cercano al 3\,\% de reducción del error cuadrático a un día.
+
+\textbf{AR y ARIMA sobre los retornos.} El AR(1) es $r_k=c+\phi\,r_{k-1}+u_k$, con pronóstico $\hat P_{k+1}=P_k\exp(c+\phi\,r_k)$. Un ARIMA$(p,1,q)$ sobre $\ln P_k$ es un ARMA$(p,q)$ sobre $r_k$. A 91 días el AR(1) se itera, y su pronóstico converge a la deriva porque $\phi^h\to0$. Como alternativa medimos una regresión directa del cambio de los próximos 91 días sobre el de los últimos 91.
+
+\textbf{Suavizamiento exponencial.} El simple es $\ell_t=\alpha y_t+(1-\alpha)\ell_{t-1}$, con pronóstico $\ell_t$, y equivale a un ARIMA(0,1,1). Con $\alpha=1$ coincide con la caminata. El de Holt con tendencia amortiguada (Gardner y McKenzie, 1985) agrega una pendiente $b_t$ y pronostica $\ell_t+(\phi+\dots+\phi^h)\,b_t$.
+
+\textbf{GARCH para la varianza.} El modelo GARCH(1,1) escribe $u_k=\sigma_k z_k$, con $\sigma_k^2=\omega+\alpha u_{k-1}^2+\beta\sigma_{k-1}^2$ (Engle, 1982; Bollerslev, 1986). No cambia el pronóstico puntual. Cambia el ancho del intervalo, que es lo que importa para decidir cuánto riesgo se corre.
+
+\textbf{Origen móvil y Diebold-Mariano.} Cada pronóstico usa solo información anterior a su origen. Los parámetros se reestiman el 1 de enero de cada año con todos los datos previos, y el origen avanza día a día. Es la validación con origen móvil de Hyndman y Athanasopoulos (2021, sec.~5.10). Para comparar un modelo $A$ con «igual que hoy» se usa $d_t=|e^A_t|-|e^{\text{igual}}_t|$ y el estadístico de Diebold y Mariano (1995),
+\[
+DM=\frac{\bar d}{\sqrt{\hat\Omega/T}},\qquad \hat\Omega=\hat\gamma_0+2\sum_{j=1}^{h-1}\Bigl(1-\frac{j}{h}\Bigr)\hat\gamma_j ,
+\]
+que es asintóticamente normal estándar bajo igual precisión. Un $DM$ negativo favorece al modelo. A 91 días los pronósticos de días vecinos comparten casi toda su ventana, y los $h-1=90$ rezagos de $\hat\Omega$ corrigen esa dependencia.
+
+\section{Lo que dicen tus datos}
+La tabla usa los cortes del cuaderno: entrenamiento hasta 2019, validación de 2020 a 2022 y prueba desde 2023. Cada pronóstico se asigna al periodo de la fecha que pronostica, y todos los modelos de un panel se miden sobre los mismos pronósticos. Las dos primeras filas de cada panel reproducen la línea base del cuaderno.
+
+\begin{center}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Modelo & Validación (\%) & Prueba (\%) & Prueba (pesos) & $DM$ en prueba ($p$)\\
+\midrule
+\multicolumn{5}{l}{\emph{Un día, de una publicación a la siguiente (714 y 927 pronósticos)}}\\
+Igual que hoy (línea base) & 0,668 & 0,639 & 25,55 & \\
+Promedio de las últimas 20 tasas (línea base) & 2,087 & 1,832 & 72,63 & $24{,}7$ ($<0{,}001$)\\
+Caminata con deriva & 0,669 & 0,642 & 25,66 & $3{,}40$ ($<0{,}001$)\\
+Suavizamiento simple ($\hat\alpha=1$) & 0,668 & 0,639 & 25,55 & idéntico\\
+AR(1) sobre retornos & 0,660 & 0,636 & 25,41 & $-0{,}78$ ($0{,}44$)\\
+ARMA(1,1) sobre retornos & 0,660 & 0,635 & 25,35 & $-1{,}08$ ($0{,}28$)\\
+\midrule
+\multicolumn{5}{l}{\emph{Tres meses, 91 días del calendario (1.096 y 1.439 pronósticos)}}\\
+Igual que hoy (línea base) & 5,887 & 5,052 & 196,95 & \\
+Promedio de los últimos 20 días (línea base) & 5,969 & 5,275 & 204,96 & $1{,}68$ ($0{,}09$)\\
+Caminata con deriva & 5,573 & 5,821 & 226,43 & $3{,}25$ ($0{,}001$)\\
+AR(1) iterado & 5,572 & 5,822 & 226,47 & $3{,}26$ ($0{,}001$)\\
+Regresión directa sobre los últimos 91 días & 5,722 & 5,772 & 224,64 & $3{,}11$ ($0{,}002$)\\
+Holt amortiguado & 5,899 & 5,053 & 197,12 & $0{,}22$ ($0{,}83$)\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Error relativo medio en por ciento y error absoluto medio en pesos. $DM$ contra «igual que hoy» con pérdida absoluta.}
+\end{center}
+
+Los parámetros estimados confirman la sección 2. Con datos hasta 2019, el AR(1) da $\hat\phi=0{,}180$ y el suavizamiento simple da $\hat\alpha=1$, que es la caminata misma. Holt da $\hat\alpha=1$ y $\hat\phi=0{,}80$, y su error en prueba queda a 0,17 pesos del de «igual que hoy». El GARCH(1,1) da $\hat\alpha+\hat\beta=1{,}000$, una volatilidad tan persistente que cada choque deja huella casi permanente.
+
+\section{Qué se puede afirmar y qué no}
+\textbf{A un día.} El AR(1) y el ARMA(1,1) bajan el error relativo cerca de 1\,\% en validación y en prueba. La mejora va en la dirección que predice $\hat\rho_1$ y está por debajo del techo de la sección 3. La prueba de Diebold y Mariano no la distingue del azar ($p=0{,}15$ y $0{,}17$ en validación, $0{,}44$ y $0{,}28$ en prueba). Puedes decir que hay una dependencia medible y que su valor práctico es casi nulo. La deriva empeora el pronóstico en prueba ($p<0{,}001$).
+
+\textbf{A tres meses.} Ningún modelo le gana a «igual que hoy» en prueba. La deriva ganó en validación (5,57 contra 5,89; $p=0{,}13$) y perdió en prueba (5,82 contra 5,05; $p=0{,}001$). El cambio medio a 91 días fue $+1{,}5\,\%$ en el entrenamiento, $+2{,}9\,\%$ en la validación y $-2{,}4\,\%$ en la prueba, y el dólar subió solo en el 31\,\% de las ventanas de prueba. Un modelo que apuesta por una dirección hereda la del pasado, y en 2023 la dirección cambió. Es el resultado de Meese y Rogoff en tus datos.
+
+\textbf{La varianza sí se pronostica.} Con la media del AR(1), el intervalo normal del 95\,\% cubre el 86,1\,\% de los retornos de validación si la varianza es la constante del entrenamiento, y el 93,6\,\% con el GARCH. En prueba las coberturas son 89,6\,\% y 92,9\,\%. El GARCH también mejora la log-verosimilitud predictiva media ($-1{,}252$ contra $-1{,}496$ en validación). Una desviación móvil de 250 publicaciones logra lo mismo en prueba (95,4\,\% de cobertura, $-1{,}228$ contra $-1{,}235$), así que el GARCH no domina en todos los periodos.
+
+\textbf{La decisión.} La importadora puede fijar hoy el precio con un contrato a plazo. Por paridad cubierta de tasas de interés, el precio a plazo que no deja arbitraje es
+\[
+F_{t,\tau}=S_t\,\frac{1+i_{\text{COP}}\,\tau}{1+i_{\text{USD}}\,\tau},\qquad \tau=\tfrac{91}{360},
+\]
+porque pedir pesos prestados, comprar dólares hoy e invertirlos en dólares replica el contrato (Hull, 2022, cap.~5). Cubrirse cuesta $F_{t,\tau}$ con certeza. Esperar cuesta $S_{t+91}$, cuyo valor esperado es cercano a $S_t$ según la tabla. La prima esperada de cubrirse es entonces $F_{t,\tau}-S_t\approx S_t\,(i_{\text{COP}}-i_{\text{USD}})\,\tau$, y lo que compra es eliminar una dispersión de 5,8\,\% (la desviación de los cambios a 91 días en prueba, cuyo rango del 5\,\% al 95\,\% va de $-12{,}8\,\%$ a $+6{,}8\,\%$). Las tasas $i_{\text{COP}}$ e $i_{\text{USD}}$ y el margen del banco no vienen en tus datos. Son un supuesto que debes declarar con su fuente, y la decisión debe mostrarse para varios valores del diferencial.
+
+\textbf{Lo que no se puede afirmar.} No puedes anunciar hacia dónde irá el dólar en tres meses. La prueba es una sola trayectoria de 2023 a 2026, y sus 1.439 pronósticos a 91 días equivalen a unas 16 ventanas que no se solapan. Los $p$ a tres meses descansan en esas pocas ventanas. Tampoco se midieron modelos con variables externas, como el petróleo o las tasas de interés. Si los pruebas, la comparación honesta es contra la fila «igual que hoy» de esta tabla.
+
+\vspace{-0.2em}
+\section*{\normalsize\color{acento}Referencias}
+\vspace{-0.3em}
+{\footnotesize\setlength{\parskip}{0.15em}
+Banco de la República (2020). Circular Reglamentaria Externa DOAM-146, asunto 8: metodología de cálculo de la tasa de cambio representativa del mercado. 4 de noviembre de 2020.
+
+Bollerslev, T. (1986). Generalized autoregressive conditional heteroskedasticity. \emph{Journal of Econometrics}, 31(3), 307--327.
+
+Cont, R. (2001). Empirical properties of asset returns: stylized facts and statistical issues. \emph{Quantitative Finance}, 1(2), 223--236.
+
+Dickey, D. A. y Fuller, W. A. (1979). Distribution of the estimators for autoregressive time series with a unit root. \emph{Journal of the American Statistical Association}, 74(366), 427--431.
+
+Diebold, F. X. y Mariano, R. S. (1995). Comparing predictive accuracy. \emph{Journal of Business \& Economic Statistics}, 13(3), 253--263.
+
+Engle, R. F. (1982). Autoregressive conditional heteroscedasticity with estimates of the variance of United Kingdom inflation. \emph{Econometrica}, 50(4), 987--1007.
+
+Gardner, E. S. y McKenzie, E. (1985). Forecasting trends in time series. \emph{Management Science}, 31(10), 1237--1246.
+
+Hull, J. C. (2022). \emph{Options, Futures, and Other Derivatives} (11.ª ed.). Pearson.
+
+Hyndman, R. J. y Athanasopoulos, G. (2021). \emph{Forecasting: Principles and Practice} (3.ª ed.). OTexts. \url{https://otexts.com/fpp3/}
+
+Meese, R. A. y Rogoff, K. (1983). Empirical exchange rate models of the seventies: do they fit out of sample? \emph{Journal of International Economics}, 14(1--2), 3--24.
+
+Working, H. (1960). Note on the correlation of first differences of averages in a random chain. \emph{Econometrica}, 28(4), 916--918.
+}
+\end{document}
