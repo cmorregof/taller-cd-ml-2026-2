@@ -45,21 +45,38 @@ plt.tight_layout(); plt.show()
 X = rasgos_radiografias(radiografias)
 print("Matriz de variables:", X.shape)
 ''',
-    base_md="La prueba es la partición `test` de los autores, que se mira una sola vez al final. La validación sale del `train` de los autores: el 20 por ciento de los pacientes, con todas sus placas. Si un paciente aparece en las dos particiones de los autores, la celda lo avisa y lo saca del entrenamiento. La respuesta es neumonía (1) o normal (0). Se reportan la exactitud, la sensibilidad, la especificidad y su promedio, la exactitud balanceada, porque las clases no están equilibradas y la proporción cambia entre `train` y `test`. Hay dos líneas base que no usan la red: decir siempre la clase más frecuente y una regla con el brillo medio de la placa, con el umbral de mejor exactitud balanceada en entrenamiento.",
+    base_md="La variable `PARTICION` escoge entre dos maneras de partir, y en las dos ningún paciente queda en dos partes. Con `\"autores\"`, la prueba es la partición `test` de los autores y la validación es el 20 por ciento de los pacientes de su `train`. Las placas de `train` cuyo paciente también está en `test` se sacan, así que se usan 5.399 de las 5.856. El resultado se puede comparar con los artículos que usan esa prueba. Con `\"por_paciente\"`, la celda reparte a los pacientes en 60, 20 y 20 por ciento, cada uno con todas sus placas. Se usan las 5.856, pero la prueba ya no es la de los autores. En los dos casos la prueba se mira una sola vez al final. La respuesta es neumonía (1) o normal (0). Se reportan la exactitud, la sensibilidad, la especificidad y su promedio, la exactitud balanceada, porque las clases no están equilibradas y la proporción cambia entre `train` y `test`. Hay dos líneas base que no usan la red: decir siempre la clase más frecuente y una regla con el brillo medio de la placa, con el umbral de mejor exactitud balanceada en entrenamiento.",
     base='''
 from sklearn.model_selection import GroupShuffleSplit
 
 radiografias["neumonia"] = (radiografias["clase"] == "PNEUMONIA").astype(int)
 radiografias["brillo"] = [np.asarray(Image.open(carpeta / a).convert("L"), dtype=np.float32).mean() for a in radiografias["archivo"]]
 
-prueba = radiografias[radiografias["particion_original"] == "test"]
-autores_train = radiografias[(radiografias["particion_original"] == "train") & ~radiografias["paciente"].isin(prueba["paciente"])]
-print("Placas de train sacadas por tener al paciente también en test:",
-      ((radiografias["particion_original"] == "train") & radiografias["paciente"].isin(prueba["paciente"])).sum())
-i_ent, i_val = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=2026)
-                    .split(autores_train, groups=autores_train["paciente"]))
-partes = {"entrenamiento": autores_train.iloc[i_ent], "validación": autores_train.iloc[i_val], "prueba": prueba}
-assert not set(partes["entrenamiento"]["paciente"]) & set(partes["validación"]["paciente"]), "un paciente quedó en dos partes"
+PARTICION = "autores"        # CAMBIA a "por_paciente" para usar las 5.856 placas con una partición propia
+
+def partir(tabla, fraccion):
+    """Separa una fracción de los pacientes, cada uno con todas sus placas."""
+    i_a, i_b = next(GroupShuffleSplit(n_splits=1, test_size=fraccion, random_state=2026)
+                    .split(tabla, groups=tabla["paciente"]))
+    return tabla.iloc[i_a], tabla.iloc[i_b]
+
+if PARTICION == "autores":
+    # La prueba es la de los autores. Del train salen las placas de pacientes que también están en esa prueba.
+    prueba = radiografias[radiografias["particion_original"] == "test"]
+    repetidas = (radiografias["particion_original"] == "train") & radiografias["paciente"].isin(prueba["paciente"])
+    print("Placas de train sacadas por tener al paciente también en test:", repetidas.sum())
+    entrenamiento, validacion = partir(radiografias[(radiografias["particion_original"] == "train") & ~repetidas], 0.2)
+elif PARTICION == "por_paciente":
+    # Partición propia: 60, 20 y 20 por ciento de los pacientes. No se pierde ninguna placa.
+    resto, prueba = partir(radiografias, 0.2)
+    entrenamiento, validacion = partir(resto, 0.25)
+else:
+    raise ValueError('PARTICION debe ser "autores" o "por_paciente"')
+
+partes = {"entrenamiento": entrenamiento, "validación": validacion, "prueba": prueba}
+pacientes = [set(t["paciente"]) for t in partes.values()]
+assert not (pacientes[0] & pacientes[1] or pacientes[0] & pacientes[2] or pacientes[1] & pacientes[2]), "un paciente quedó en dos partes"
+print("Placas en uso:", sum(len(t) for t in partes.values()), "de", len(radiografias))
 print({n: len(t) for n, t in partes.items()})
 indices = {n: t.index.to_numpy() for n, t in partes.items()}     # filas de X que van a cada parte
 
